@@ -1,0 +1,2008 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:pointer}
+#ball{position:absolute;overflow:visible}
+</style></head><body>
+<svg id="ball" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -50 480 490">
+<defs>
+<linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2e8"/><stop offset=".7" stop-color="#ffe0cc"/><stop offset="1" stop-color="#fbcdb4"/></linearGradient>
+<linearGradient id="hgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8823e"/><stop offset=".55" stop-color="#c4602b"/><stop offset="1" stop-color="#8f3d1a"/></linearGradient>
+<linearGradient id="hgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46589c"/><stop offset=".55" stop-color="#27346a"/><stop offset="1" stop-color="#141a3a"/></linearGradient>
+<linearGradient id="irF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4f46"/><stop offset=".45" stop-color="#1fae86"/><stop offset="1" stop-color="#b8ffe0"/></linearGradient>
+<linearGradient id="irM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2e00"/><stop offset=".5" stop-color="#e29a1c"/><stop offset="1" stop-color="#fff0a6"/></linearGradient>
+<linearGradient id="scG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd5ea"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="scarfF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee5a4f"/><stop offset="1" stop-color="#b92f2f"/></linearGradient>
+<linearGradient id="scarfM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9c9c"/><stop offset="1" stop-color="#1f6470"/></linearGradient>
+<radialGradient id="Y_g1" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FFF4A0"/><stop offset=".4" stop-color="#FFD21F"/><stop offset="1" stop-color="#DE8F00"/></radialGradient>
+<clipPath id="Y_clip"><circle cx="200" cy="200" r="168"/></clipPath>
+<clipPath id="headclip"><path id="headClipP"/></clipPath>
+<clipPath id="eclip"><path id="eclipP"/></clipPath>
+<clipPath id="mclip"><path id="mclipP"/></clipPath>
+</defs>
+<ellipse id="shadow" cx="200" cy="424" rx="120" ry="10" fill="#000" opacity=".16"/>
+<circle id="halo" cx="200" cy="215" r="196" fill="none" stroke="#ffd37a" stroke-width="7" opacity="0"/>
+<g id="body">
+ <g id="anime">
+ <!-- ahoge (sways) -->
+ <g id="ahoge"><path id="ahogeO" fill="none" stroke="#2a120c" stroke-width="15" stroke-linecap="round"/><path id="ahogeI" fill="none" stroke="url(#hgF)" stroke-width="8" stroke-linecap="round"/></g>
+ <!-- back hair -->
+ <g id="hbF">
+  <path d="M318 112 C376 82 430 152 410 244 C402 298 372 342 336 366 C352 318 358 264 346 214 C338 180 326 152 312 134Z" fill="url(#hgF)" stroke="#2a120c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M368 130 C392 176 394 232 376 292" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="9" stroke-linecap="round"/>
+  <path d="M62 215 C36 120 100 44 200 42 C300 44 364 120 338 215 C352 270 348 324 332 364 C306 342 292 308 296 278 L104 278 C108 308 94 342 68 364 C52 324 48 270 62 215Z" fill="url(#hgF)" stroke="#2a120c" stroke-width="6" stroke-linejoin="round"/>
+ </g>
+ <g id="hbM">
+  <path d="M62 222 C38 120 100 40 200 38 C300 40 362 120 338 222 C346 262 336 292 322 306 C316 280 306 262 296 256 L104 256 C94 262 84 280 78 306 C64 292 54 262 62 222Z" fill="url(#hgM)" stroke="#111530" stroke-width="6" stroke-linejoin="round"/>
+ </g>
+ <!-- scarf (behind chin) -->
+ <g id="scarf">
+  <path id="scarfP" d="M80 372 C88 342 144 336 200 336 C256 336 312 342 320 372 C326 400 292 418 200 418 C108 418 74 400 80 372Z" stroke="#2a120c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M110 362 C150 380 250 380 290 362" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/>
+  <path id="knotP" d="M226 364 C242 348 280 352 286 374 C290 396 258 404 238 396 C222 388 220 374 226 364Z" stroke="#2a120c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M240 372 C252 381 266 381 277 372" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+  <path d="M130 392 C170 404 230 404 270 392" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <!-- ears (male) -->
+ <g id="ears"><ellipse cx="62" cy="240" rx="14" ry="22" fill="#ffdcc6" stroke="#3a1a14" stroke-width="5"/><ellipse cx="338" cy="240" rx="14" ry="22" fill="#ffdcc6" stroke="#3a1a14" stroke-width="5"/></g>
+ <!-- head -->
+ <path id="head" fill="url(#skinG)" stroke="#3a1a14" stroke-width="6" stroke-linejoin="round"/>
+ <g id="face">
+  <g id="fringeShadow" clip-path="url(#headclip)"><path id="fsP" fill="#e2a28e" opacity=".5"/></g>
+  <g id="blushes">
+   <ellipse id="cL" cx="108" cy="276" rx="28" ry="15" fill="#ff7f93" opacity="0"/>
+   <ellipse id="cR" cx="292" cy="276" rx="28" ry="15" fill="#ff7f93" opacity="0"/>
+   <path id="chL" d="M92 268 l8 14 M104 266 l8 14 M116 266 l8 14" stroke="#ff5a78" stroke-width="3" stroke-linecap="round" fill="none" opacity="0"/>
+   <path id="chR" d="M276 266 l8 14 M288 266 l8 14 M300 268 l8 14" stroke="#ff5a78" stroke-width="3" stroke-linecap="round" fill="none" opacity="0"/>
+  </g>
+  <path id="nose" d="M196 276 Q200 280 205 276" fill="none" stroke="#a8604e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- eyes -->
+  <g id="eL" transform="translate(142 220)">
+   <g id="eLs">
+    <path id="scL" fill="url(#scG)"/>
+    <g clip-path="url(#eclip)">
+     <g id="irL">
+      <ellipse id="iL" cx="0" cy="4" rx="25" ry="31" fill="url(#irF)"/>
+      <ellipse id="pL" cx="0" cy="5" rx="11" ry="15" fill="#06201b"/>
+      <path id="hL" d="M0 9 C-15 -2 -15 -15 -7 -15 C-3 -15 0 -11 0 -8 C0 -11 3 -15 7 -15 C15 -15 15 -2 0 9Z" fill="#ff3d78" stroke="#2a120c" stroke-width="2" opacity="0"/>
+      <path id="stL" d="M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z" fill="#fff2a0" stroke="#2a120c" stroke-width="2" opacity="0"/>
+      <ellipse id="pLh" cx="-9" cy="-8" rx="8.5" ry="9.5" fill="#fff"/>
+      <circle id="pLh2" cx="10" cy="16" r="3.8" fill="#fff" opacity=".9"/>
+     </g>
+     <rect x="-50" y="-52" width="100" height="30" fill="#1a0c10" opacity=".18"/>
+    </g>
+    <path id="lidL" fill="none" stroke="#2a120c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="flkL" fill="#2a120c"/>
+    <path id="loL" fill="none" stroke="#2a120c" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+   </g>
+   <path id="aL" d="M-32 10 Q0 -34 32 10" fill="none" stroke="#2a120c" stroke-width="9" stroke-linecap="round" opacity="0"/>
+   <path id="sL" fill="none" stroke="#2a120c" stroke-width="4" stroke-linecap="round" opacity="0"/>
+  </g>
+  <g id="eR" transform="translate(258 220) scale(-1 1)">
+   <g id="eRs">
+    <path id="scR" fill="url(#scG)"/>
+    <g clip-path="url(#eclip)">
+     <g id="irR">
+      <ellipse id="iR" cx="0" cy="4" rx="25" ry="31" fill="url(#irF)"/>
+      <ellipse id="pR" cx="0" cy="5" rx="11" ry="15" fill="#06201b"/>
+      <path id="hR" d="M0 9 C-15 -2 -15 -15 -7 -15 C-3 -15 0 -11 0 -8 C0 -11 3 -15 7 -15 C15 -15 15 -2 0 9Z" fill="#ff3d78" stroke="#2a120c" stroke-width="2" opacity="0"/>
+      <path id="stR" d="M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z" fill="#fff2a0" stroke="#2a120c" stroke-width="2" opacity="0"/>
+      <ellipse id="pRh" cx="-9" cy="-8" rx="8.5" ry="9.5" fill="#fff"/>
+      <circle id="pRh2" cx="10" cy="16" r="3.8" fill="#fff" opacity=".9"/>
+     </g>
+     <rect x="-50" y="-52" width="100" height="30" fill="#1a0c10" opacity=".18"/>
+    </g>
+    <path id="lidR" fill="none" stroke="#2a120c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="flkR" fill="#2a120c"/>
+    <path id="loR" fill="none" stroke="#2a120c" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+   </g>
+   <path id="aR" d="M-32 10 Q0 -34 32 10" fill="none" stroke="#2a120c" stroke-width="9" stroke-linecap="round" opacity="0"/>
+   <path id="sR" fill="none" stroke="#2a120c" stroke-width="4" stroke-linecap="round" opacity="0"/>
+  </g>
+  <path id="tear" d="M112 262 Q102 288 112 300 Q124 288 112 262Z" fill="#9bdcff" stroke="#2a120c" stroke-width="3" opacity="0"/>
+  <path id="tearR" d="M288 262 Q278 288 288 300 Q300 288 288 262Z" fill="#9bdcff" stroke="#2a120c" stroke-width="3" opacity="0"/>
+  <path id="tongueOut" d="M186 312 Q202 362 222 312Z" fill="#ff7f8f" stroke="#2a120c" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+  <path id="mouth" fill="#7a2432" stroke="#2a120c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#mclip)"><ellipse id="tongue" cx="200" cy="318" rx="14" ry="7" fill="#ff8c9c" opacity="0"/></g>
+  <g id="bandaid" opacity="0" transform="translate(292 300) rotate(-28)"><rect x="-16" y="-6" width="32" height="12" rx="6" fill="#f3c98b" stroke="#2a120c" stroke-width="2.5"/><rect x="-5" y="-6" width="10" height="12" fill="#e2ab63"/></g>
+ </g>
+ <!-- front hair -->
+ <g id="hfF">
+  <path d="M54 246 C30 130 104 32 200 32 C296 32 370 130 346 246 Q344 272 330 288 Q318 262 314 236 C312 204 308 186 298 176 Q282 160 270 138 Q264 156 248 166 Q236 148 222 134 Q214 156 198 170 Q188 150 170 136 Q166 158 142 166 Q128 152 114 138 Q108 164 94 190 C88 206 84 224 84 240 Q80 266 70 288 Q58 270 54 246Z" fill="url(#hgF)" stroke="#2a120c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M270 138 C268 112 262 90 250 70 M222 134 C222 108 214 86 204 66 M170 136 C170 110 164 90 154 70 M114 138 C112 112 104 94 92 80" fill="none" stroke="#7a3418" stroke-opacity=".65" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M104 96 C134 62 186 52 236 62" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="13" stroke-linecap="round"/>
+  <path d="M96 190 C90 214 90 238 86 262 M312 200 C314 222 318 244 322 268" fill="none" stroke="#7a3418" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+  <g id="bowF"><path d="M318 108 C292 84 276 118 302 130Z" fill="#e0453f" stroke="#2a120c" stroke-width="4.5" stroke-linejoin="round"/><path d="M318 108 C346 84 360 120 334 132Z" fill="#e0453f" stroke="#2a120c" stroke-width="4.5" stroke-linejoin="round"/><circle cx="318" cy="114" r="9" fill="#c1302d" stroke="#2a120c" stroke-width="4"/></g>
+  <path d="M112 84 l12 -10 l8 12 l-12 10z" fill="#ffd45c" stroke="#2a120c" stroke-width="3.5" stroke-linejoin="round"/>
+ </g>
+ <g id="hfM">
+  <path d="M58 242 C36 130 100 30 200 28 C300 30 364 130 342 242 L338 268 L322 250 L318 214 L308 176 L292 190 L286 138 L262 172 L244 128 L226 164 L204 122 L186 164 L164 130 L148 172 L120 140 L112 182 L92 196 L82 228 L76 262 L62 266Z" fill="url(#hgM)" stroke="#111530" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M286 138 C284 108 272 82 256 60 M244 128 C240 100 228 80 214 56 M204 122 C200 96 188 76 172 54 M164 130 C158 106 144 88 128 70" fill="none" stroke="#0b0f26" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M96 100 C130 64 190 50 244 62" fill="none" stroke="#9bb0ff" stroke-opacity=".34" stroke-width="12" stroke-linecap="round"/>
+ </g>
+ <!-- brows, shades, effects on top of hair -->
+ <g id="bL" transform="translate(142 160)"><path id="bLp" d="M-28 3 Q0 -7 28 -1" fill="none" stroke="#2a120c" stroke-width="6" stroke-linecap="round"/></g>
+ <g id="bR" transform="translate(258 160)"><path id="bRp" d="M-28 -1 Q0 -7 28 3" fill="none" stroke="#2a120c" stroke-width="6" stroke-linecap="round"/></g>
+ <g id="shades" opacity="0">
+  <path d="M96 180 Q96 170 108 170 L182 170 Q194 170 194 184 L190 234 Q186 258 162 258 L118 258 Q100 258 98 232Z" fill="#101018" stroke="#2a120c" stroke-width="4"/>
+  <path d="M206 184 Q206 170 218 170 L292 170 Q304 170 304 180 L302 232 Q300 258 282 258 L238 258 Q214 258 210 234Z" fill="#101018" stroke="#2a120c" stroke-width="4"/>
+  <path d="M194 188 Q200 180 206 188" stroke="#2a120c" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M112 186 L156 186 M230 186 L274 186" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <path id="sweat" d="M326 150 Q316 174 326 186 Q338 174 326 150Z" fill="#9bdcff" stroke="#2a120c" stroke-width="3" opacity="0"/>
+ </g>
+ <g id="yel" style="display:none">
+ <circle cx="200" cy="200" r="168" fill="url(#Y_g1)"/>
+ <g clip-path="url(#Y_clip)">
+  <g id="Y_facets">
+   <polygon points="30,120 210,40 260,180 90,260" fill="#FFF6B0" opacity=".30"/>
+   <polygon points="240,30 400,140 330,260 250,170" fill="#E58E00" opacity=".24"/>
+   <polygon points="60,300 200,230 330,330 220,400" fill="#C46F00" opacity=".24"/>
+   <polygon points="150,80 300,70 280,150 170,170" fill="#FFFFFF" opacity=".14"/>
+   <polygon points="10,200 90,160 120,290 20,300" fill="#FFB800" opacity=".34"/>
+   <polygon points="300,250 400,230 390,330 310,350" fill="#8a4b00" opacity=".18"/>
+   <path d="M50 255 Q150 212 345 272" stroke="#7a4a00" stroke-opacity=".28" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <path d="M70 90 L150 60 M80 105 L170 72 M92 122 L190 84" stroke="#1b1206" stroke-opacity=".16" stroke-width="3" fill="none"/>
+   <path d="M290 330 L350 290 M275 345 L345 305 M262 358 L330 322" stroke="#1b1206" stroke-opacity=".2" stroke-width="3" fill="none"/>
+  </g>
+  <g id="Y_speckle" fill="#7a4a00" opacity=".13"></g>
+ </g>
+ <path id="Y_o2" fill="none" stroke="#4a2c00" stroke-width="3" opacity=".6"/>
+ <path id="Y_o1" fill="none" stroke="#1b1206" stroke-width="7" stroke-linejoin="round"/>
+ <g id="Y_face">
+  <circle id="Y_cL" cx="104" cy="240" r="24" fill="#ff6f4d" opacity="0"/>
+  <circle id="Y_cR" cx="306" cy="226" r="26" fill="#ff6f4d" opacity="0"/>
+  <path id="Y_nose" d="M214 150 Q232 205 196 232 Q212 244 238 236" fill="none" stroke="#1b1206" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="Y_eL" transform="translate(140 172)">
+   <g id="Y_eLs"><path d="M-42 0 Q0 -32 42 0 Q0 32 -42 0Z" fill="#fffbe8" stroke="#1b1206" stroke-width="5" stroke-linejoin="round"/>
+    <circle id="Y_pL" r="13" fill="#1b1206"/><circle id="Y_pLh" r="4" fill="#fff"/>
+    <path id="Y_hL" d="M0 7 C-15 -4 -15 -17 -7 -17 C-3 -17 0 -13 0 -10 C0 -13 3 -17 7 -17 C15 -17 15 -4 0 7Z" fill="#e0245e" stroke="#1b1206" stroke-width="2" opacity="0"/>
+    <path id="Y_stL" d="M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z" fill="#fff2a0" stroke="#1b1206" stroke-width="2" opacity="0"/></g>
+   <path id="Y_aL" d="M-38 10 Q0 -30 38 10" fill="none" stroke="#1b1206" stroke-width="8" stroke-linecap="round" opacity="0"/>
+   <path id="Y_sL" fill="none" stroke="#1b1206" stroke-width="4" stroke-linecap="round" opacity="0"/>
+  </g>
+  <g id="Y_eR" transform="translate(284 146) rotate(-14)">
+   <g id="Y_eRs"><path d="M-54 0 Q0 -42 54 0 Q0 42 -54 0Z" fill="#fffbe8" stroke="#1b1206" stroke-width="5" stroke-linejoin="round"/>
+    <circle id="Y_pR" r="17" fill="#1b1206"/><circle id="Y_pRh" r="5" fill="#fff"/>
+    <path id="Y_hR" d="M0 7 C-15 -4 -15 -17 -7 -17 C-3 -17 0 -13 0 -10 C0 -13 3 -17 7 -17 C15 -17 15 -4 0 7Z" fill="#e0245e" stroke="#1b1206" stroke-width="2" opacity="0"/>
+    <path id="Y_stR" d="M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z" fill="#fff2a0" stroke="#1b1206" stroke-width="2" opacity="0"/></g>
+   <path id="Y_aR" d="M-50 12 Q0 -40 50 12" fill="none" stroke="#1b1206" stroke-width="8" stroke-linecap="round" opacity="0"/>
+   <path id="Y_sR" fill="none" stroke="#1b1206" stroke-width="4" stroke-linecap="round" opacity="0"/>
+  </g>
+  <g id="Y_shades" opacity="0">
+   <path d="M92 150 Q92 142 102 142 L180 142 Q192 142 192 154 L190 186 Q188 204 170 204 L112 204 Q94 204 92 186Z" fill="#0f0d0a" stroke="#1b1206" stroke-width="4"/>
+   <path d="M226 118 Q226 108 238 108 L322 112 Q338 114 338 128 L334 168 Q330 190 308 190 L250 186 Q230 182 228 160Z" fill="#0f0d0a" stroke="#1b1206" stroke-width="4"/>
+   <path d="M192 160 Q210 146 228 142" stroke="#1b1206" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <path d="M104 152 L150 152 M246 118 L300 120" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="Y_bL" transform="translate(140 124)"><line x1="-36" y1="0" x2="36" y2="0" stroke="#1b1206" stroke-width="9" stroke-linecap="round"/></g>
+  <g id="Y_bR" transform="translate(284 90)"><line x1="-44" y1="0" x2="44" y2="0" stroke="#1b1206" stroke-width="10" stroke-linecap="round"/></g>
+  <path id="Y_tear" d="M104 206 Q96 230 104 242 Q114 230 104 206Z" fill="#7ec8ff" stroke="#1b1206" stroke-width="3" opacity="0"/>
+  <path id="Y_tearR" d="M312 188 Q304 212 312 224 Q322 212 312 188Z" fill="#7ec8ff" stroke="#1b1206" stroke-width="3" opacity="0"/>
+  <path id="Y_sweat" d="M96 112 Q86 134 96 146 Q108 134 96 112Z" fill="#7ec8ff" stroke="#1b1206" stroke-width="3" opacity="0"/>
+  <path id="Y_tongueOut" d="M186 296 Q205 362 238 296Z" fill="#ff7b7b" stroke="#1b1206" stroke-width="5" stroke-linejoin="round" opacity="0"/>
+  <path id="Y_mouth" fill="#5a1414" stroke="#1b1206" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse id="Y_tongue" cx="205" cy="318" rx="24" ry="11" fill="#ff7b7b" opacity="0"/>
+ </g>
+ </g>
+</g>
+<g id="orbit"><circle r="9" fill="#2a120c"/><circle r="9" fill="#2a120c"/><circle r="9" fill="#2a120c"/></g>
+<text id="glyph" x="356" y="52" font-size="58" text-anchor="middle" font-family="Avenir Next,system-ui" font-weight="800" fill="#2a120c" opacity="0"></text>
+</svg>
+<script>
+(()=>{
+const V=window.Orby={};
+const $=id=>document.getElementById(id);
+const N=o=>{try{webkit.messageHandlers.native.postMessage(o)}catch(e){}};
+const ui=e=>N({cmd:'ui',event:e});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ───────── 28 emotions ───────── */
+const BASE={blY:0,blR:0,brY:0,brR:0,eo:1,smile:.2,mw:84,pup:1,blush:0,arc:0,tilt:0,glyph:'',bounce:1,mo:0,tear:0,wink:0,shades:0,dizzy:0,tongue:0,sweat:0,jit:0,heart:0,star:0,gox:0,goy:0};
+const E=o=>Object.assign({},BASE,o);
+const EMO={
+ neutral:E({}),
+ happy:E({blY:-8,blR:-6,brY:-8,brR:6,eo:.92,smile:1,mw:122,pup:1.05,blush:.6,tilt:-3,bounce:1.7,mo:.08}),
+ excited:E({blY:-16,blR:-8,brY:-18,brR:8,eo:1.25,smile:1,mw:132,pup:1.2,blush:.7,tilt:2,glyph:'✦',bounce:2.8,mo:.3,star:1}),
+ curious:E({blY:-10,blR:-10,brY:2,brR:10,eo:1.1,smile:.1,mw:60,pup:1.15,tilt:7}),
+ thinking:E({blY:-4,blR:-4,brY:-8,brR:8,eo:.85,smile:-.1,mw:50,pup:.95,tilt:-5,glyph:'…',bounce:.8}),
+ sad:E({blY:2,blR:20,brY:2,brR:-18,eo:.75,smile:-.9,mw:80,pup:1.25,tilt:4,bounce:.45,tear:1}),
+ surprised:E({blY:-20,blR:-4,brY:-24,brR:4,eo:1.4,smile:0,mw:44,pup:.6,glyph:'!',mo:.7}),
+ angry:E({blY:10,blR:24,brY:12,brR:-24,eo:.7,smile:-.6,mw:100,pup:.85,glyph:'💢',bounce:1.4,mo:.05,jit:.6}),
+ sleepy:E({blY:6,blR:6,brY:8,brR:-6,eo:.2,smile:0,mw:60,glyph:'z z',bounce:.35,tilt:6,mo:.12}),
+ love:E({blY:-6,blR:-4,brY:-6,brR:4,eo:.95,smile:1,mw:118,pup:1.35,blush:1,arc:0,tilt:-4,glyph:'♥',bounce:1.6,mo:.1,heart:1}),
+ smug:E({blR:8,brY:-10,brR:12,eo:.55,smile:.8,mw:92,blush:.1,tilt:-7,bounce:.9}),
+ confused:E({blY:-6,blR:-16,brY:-4,brR:16,smile:-.2,mw:60,glyph:'?',tilt:-9,bounce:.9}),
+ worried:E({blY:-4,blR:16,brY:-6,brR:-16,eo:1.1,smile:-.5,mw:70,pup:1.2,glyph:'💧',bounce:1.1,tilt:3}),
+ laughing:E({blY:-10,blR:-8,brY:-10,brR:8,eo:.5,smile:1,mw:136,arc:1,blush:.8,tilt:-4,bounce:3.4,mo:.75,tear:1,jit:1.2,glyph:'ha!'}),
+ shy:E({blY:4,blR:-8,brY:2,brR:8,eo:.7,smile:.5,mw:60,pup:.9,blush:1,tilt:8,bounce:.8,gox:-.8,goy:.8}),
+ cool:E({blY:-2,brY:-4,eo:.9,smile:.55,mw:96,shades:1,tilt:-4,bounce:.8}),
+ dizzy:E({blY:-4,brY:-4,smile:-.1,mw:60,dizzy:1,tilt:10,bounce:1.2,jit:1,glyph:'@'}),
+ annoyed:E({blY:6,blR:12,brY:6,brR:-12,eo:.55,smile:-.1,mw:70,pup:.9,tilt:-3,bounce:.7}),
+ scared:E({blY:-12,blR:18,brY:-14,brR:-18,eo:1.35,smile:-.5,mw:76,pup:.55,sweat:1,jit:1.8,bounce:2.4,mo:.35,glyph:'!!'}),
+ proud:E({blY:-4,blR:4,brY:-12,brR:10,eo:.8,smile:.9,mw:104,blush:.2,tilt:-5,bounce:1.2,glyph:'✦',goy:-.3}),
+ bored:E({blY:6,brY:8,eo:.45,smile:-.15,mw:64,pup:.9,tilt:5,bounce:.4,glyph:'…',gox:.5,goy:.3}),
+ determined:E({blY:8,blR:14,brY:8,brR:-14,eo:.8,smile:.3,mw:90,pup:1.1,bounce:1.3,glyph:'💪'}),
+ mischievous:E({blY:6,blR:12,brY:-14,brR:14,eo:.75,smile:.95,mw:110,tilt:-6,bounce:1.2,glyph:'~'}),
+ silly:E({blY:-6,blR:-8,brY:-10,brR:8,eo:1.1,smile:.8,mw:100,pup:1.1,tongue:1,tilt:8,bounce:2,mo:.1,glyph:'♪'}),
+ wink:E({blY:2,brY:-8,brR:6,smile:.9,mw:104,wink:1,tilt:-6,bounce:1.3,blush:.3,glyph:'✦'}),
+ tired:E({blY:6,brY:8,eo:.3,smile:-.2,mw:70,pup:.9,tilt:6,bounce:.3,glyph:'z',goy:.4}),
+ grateful:E({blY:-8,blR:-6,brY:-8,brR:6,eo:.8,smile:.9,mw:100,pup:1.35,blush:.8,tear:1,arc:.3,tilt:-3,glyph:'♥'}),
+ nervous:E({blY:-6,blR:12,brY:-8,brR:-12,eo:1.15,smile:-.3,mw:64,pup:.8,sweat:1,jit:.8,bounce:1.6,gox:.6,goy:-.2,glyph:'…'})
+};
+const EMOS=Object.keys(EMO);
+const ACTS=['jump','spin','shake','nod','dance','roll','wobble'];
+const tagRe=new RegExp('\\[('+EMOS.concat(ACTS).join('|')+')\\]','gi');
+let cur=Object.assign({},EMO.neutral),tgt=Object.assign({},EMO.neutral),emo='neutral',emoT=0,glyphTxt='';
+function applyEmo(e){e=(e||'').toLowerCase();if(!EMO[e])return;emo=e;tgt=Object.assign({},EMO[e]);glyphTxt=EMO[e].glyph;emoT=performance.now();ui({type:'emotion',name:e})}
+V.emote=applyEmo;
+
+/* ───────── body motion effects ───────── */
+let fx=null;
+const FXD={jump:700,spin:1000,shake:850,nod:850,dance:3200,roll:1600,wobble:950};
+V.fx=n=>{if(FXD[n])fx={name:n,t0:performance.now(),dur:FXD[n]}};
+function fxCalc(now){
+ const o={x:0,y:0,rot:0,sx:1,sy:1,roll:0};if(!fx)return o;
+ const p=(now-fx.t0)/fx.dur;if(p>=1){fx=null;return o}
+ const k=mode==='idle'?3.5:1,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ switch(fx.name){
+  case 'jump':o.y=-70*k*Math.sin(Math.PI*p);o.sy=1+.12*Math.sin(Math.PI*p);o.sx=1/o.sy;break;
+  case 'spin':o.rot=360*ease(p);break;
+  case 'shake':o.rot=10*Math.sin(p*Math.PI*6)*(1-p);o.x=14*k*Math.sin(p*Math.PI*6)*(1-p);break;
+  case 'nod':o.y=16*k*Math.sin(p*Math.PI*4);o.sy=1-.05*Math.sin(p*Math.PI*4);o.sx=1/o.sy;break;
+  case 'dance':{const t=p*fx.dur/1000;o.rot=13*Math.sin(t*8);o.y=-14*k*Math.abs(Math.sin(t*8));o.x=16*k*Math.sin(t*4);break}
+  case 'roll':o.x=(p<.5?p*2:(1-p)*2)*120*k*(mode==='idle'?.6:1);if(curChar==='yellow')o.roll=720*ease(p);else o.rot=360*ease(p);break;
+  case 'wobble':{const w=Math.sin(p*Math.PI*5)*(1-p)*.16;o.sx=1+w;o.sy=1-w;break}
+ }
+ return o;
+}
+
+let state='idle',mode='stage',geo={notchW:0,h:30,hasNotch:false};
+let gaze={x:0,y:0},cg={x:0,y:0},wander={x:0,y:0,t:0};
+let mouthE=0,mouthOpen=0,lvl=0,blinkT=2,blink=0,rollA=0,orbA=0;
+let W=innerWidth,H=innerHeight;
+let lastAct=performance.now(),boredAt=60000;
+const L={size:300,left:0,top:0};
+/* ───────── the two characters ───────── */
+const CH={
+ sara:{name:'Sara',g:'f',pron:'she',accent:'#ff9a5c',hairG:'hgF',irisG:'irF',scarf:'scarfF',ink:'#2a120c',halo:'#ffc08a',
+  head:'M58 205 C58 120 120 84 200 84 C280 84 342 120 342 205 C342 270 300 330 252 346 C226 354 174 354 148 346 C100 330 58 270 58 205Z',
+  eye:'M-34 -6 C-33 -34 -16 -46 4 -46 C24 -46 36 -32 36 -8 C36 22 20 42 0 42 C-22 42 -35 24 -34 -6Z',
+  lid:'M-37 -4 C-36 -34 -18 -48 4 -48 C26 -48 38 -34 38 -10',
+  flick:'M-36 -8 C-42 -14 -46 -22 -52 -26 C-44 -27 -40 -22 -33 -18Z M-34 0 C-42 -2 -48 -6 -55 -6 C-47 -1 -42 4 -34 8Z',
+  lower:'M-24 33 Q0 45 24 33',iy:4,irx:25,iry:31,prx:11,pry:15,pivot:-30,
+  browY:160,browW:6,brow:'#7a3418',blushBase:.28,
+  fs:'M84 196 Q110 172 142 174 Q172 168 200 182 Q228 168 258 174 Q290 172 316 196 L316 110 L84 110Z',
+  ahoge:'M200 50 C176 8 212 -14 238 12',ahogeCol:'#c4602b',
+  test:h=>`Hello, ${h}. This is how I sound. Do you like it?`,
+  intro:h=>`Sara, reporting for duty, ${h}!`},
+ sha:{name:'Sha',g:'m',pron:'he',accent:'#7fa0ff',hairG:'hgM',irisG:'irM',scarf:'scarfM',ink:'#2a120c',halo:'#9bb4ff',
+  head:'M60 208 C60 122 120 86 200 86 C280 86 340 122 340 208 C340 262 306 318 260 340 C232 352 168 352 140 340 C94 318 60 262 60 208Z',
+  eye:'M-34 -2 C-32 -26 -14 -34 6 -33 C26 -32 36 -20 36 -2 C36 20 20 32 0 32 C-22 32 -35 18 -34 -2Z',
+  lid:'M-37 0 C-30 -28 -12 -37 8 -36 C28 -35 40 -22 40 -4',
+  flick:'',lower:'M-24 26 Q0 36 24 26',iy:2,irx:23,iry:27,prx:10,pry:13,pivot:-24,
+  browY:156,browW:9,brow:'#0b0f26',blushBase:.04,
+  fs:'M84 196 Q110 168 142 170 Q172 164 200 178 Q228 164 258 170 Q290 168 316 196 L316 110 L84 110Z',
+  ahoge:'M204 46 C198 22 206 6 224 -4',ahogeCol:'#27346a',
+  test:h=>`Good to meet you, ${h}. This is my voice. Is it alright?`,
+  intro:h=>`Sha, at your service, ${h}.`},
+ yellow:{name:'Yellow',g:'y',pron:'it',accent:'#ffd21f',halo:'#FFE066',
+  test:h=>`Hey ${h}! This is my voice. Pretty good, right?`,
+  intro:h=>`Yellow here, ${h}! Let's go!`}
+};
+let curChar='sara';
+let VOICES={f:[],m:[],y:[]};
+const honor=()=>(S.honorific||'Sir');
+function sendVoice(){
+ const g=CH[curChar].g;
+ N({cmd:'voice',gender:g,id:(g==='m'?S.voiceM:g==='y'?S.voiceY:S.voiceF)||'',rate:+S.rate||1,pitch:+(g==='m'?S.pitchM:g==='y'?S.pitchY:S.pitchF)||0});
+}
+function setChar(n,announce){
+ if(!CH[n])n='sara';const C=CH[n];curChar=n;S.character=n;
+ const show=(id,on)=>{$(id).style.display=on?'':'none'};
+ const Y=(n==='yellow');
+ $('anime').style.display=Y?'none':'';$('yel').style.display=Y?'':'none';
+ $('halo').setAttribute('cy',Y?200:215);$('shadow').setAttribute('cy',Y?398:424);
+ if(!Y){
+ show('hbF',C.g==='f');show('hfF',C.g==='f');show('hbM',C.g==='m');show('hfM',C.g==='m');show('ears',C.g==='m');
+ $('bandaid').setAttribute('opacity',C.g==='m'?.95:0);
+ $('head').setAttribute('d',C.head);$('headClipP').setAttribute('d',C.head);$('fsP').setAttribute('d',C.fs);
+ $('scarfP').setAttribute('fill','url(#'+C.scarf+')');$('knotP').setAttribute('fill','url(#'+C.scarf+')');
+ $('eclipP').setAttribute('d',C.eye);
+ for(const sd of ['L','R']){
+  $('sc'+sd).setAttribute('d',C.eye);$('lid'+sd).setAttribute('d',C.lid);$('flk'+sd).setAttribute('d',C.flick);$('lo'+sd).setAttribute('d',C.lower);
+  const ir=$('i'+sd);ir.setAttribute('fill','url(#'+C.irisG+')');ir.setAttribute('rx',C.irx);ir.setAttribute('ry',C.iry);ir.setAttribute('cy',C.iy);
+  $('p'+sd).setAttribute('cy',C.iy+1);
+  $('b'+sd+'p').setAttribute('stroke',C.brow);$('b'+sd+'p').setAttribute('stroke-width',C.browW);
+ }
+ $('ahogeO').setAttribute('d',C.ahoge);$('ahogeI').setAttribute('d',C.ahoge);$('ahogeI').setAttribute('stroke',C.ahogeCol);
+ }
+ $('halo').setAttribute('stroke',C.halo);
+ sysCache.key='';history=[];
+ ui({type:'char',id:n,name:C.name,accent:C.accent,pron:C.pron});
+ if(announce){
+  sendVoice();warmup();
+  ui({type:'note',text:`${C.name} is here now. Say “${C.name}” first if you use the wake word.`});
+  applyEmo('excited');V.fx('jump');N({cmd:'stopSpeak'});emoQ.length=0;speakLine(LN('intro'),{emo:'happy',act:'nod'});
+ }
+}
+function setState(s){if(state===s)return;state=s;if(s!=='idle')lastAct=performance.now();ui({type:'status',text:{idle:'ready',listening:'listening…',thinking:'thinking…',speaking:'speaking'}[s]||s})}
+
+/* ───────── outline, mouth, spirals ───────── */
+function blob(r,seed,amp,n){n=n||44;const pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const rr=r+amp*(Math.sin(a*3+seed)+.6*Math.sin(a*7+seed*1.7)+.4*Math.sin(a*13+seed*2.3));pts.push([200+rr*Math.cos(a),200+rr*Math.sin(a)])}
+ const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];const m0=mid(pts[n-1],pts[0]);let d='M'+m0[0].toFixed(1)+' '+m0[1].toFixed(1);
+ for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n],m=mid(p,q);d+='Q'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '+m[0].toFixed(1)+' '+m[1].toFixed(1)}return d+'Z'}
+let lastOutline=0;
+function spiral(rMax,turns){let d='M0 0';const n=60;for(let i=1;i<=n;i++){const a=i/n*turns*Math.PI*2,r=i/n*rMax;d+='L'+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}return d}
+$('sL').setAttribute('d',spiral(26,3));$('sR').setAttribute('d',spiral(26,3));
+$('Y_sL').setAttribute('d',spiral(22,3));$('Y_sR').setAttribute('d',spiral(30,3));
+(function(){const g=$('Y_speckle');let r=7;const rn=()=>{r=(r*16807)%2147483647;return r/2147483647};for(let i=0;i<110;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',40+rn()*320);c.setAttribute('cy',40+rn()*320);c.setAttribute('r',(.8+rn()*2.2).toFixed(1));g.appendChild(c)}})();
+function mouthPathY(smile,open,w){
+ const cx=205,cy=290;const Lx=cx-w/2,Ly=cy-smile*14+4,Rx=cx+w/2,Ry=cy-smile*14-6;const avg=(Ly+Ry)/2;
+ const topY=cy+smile*20-open*6,botY=cy+smile*20+open*72+Math.max(0,smile)*4;
+ return `M${Lx} ${Ly}Q${cx} ${2*topY-avg} ${Rx} ${Ry}Q${cx} ${2*botY-avg} ${Lx} ${Ly}Z`}
+function mouthPath(smile,open,w){
+ w=w*.52;const cx=200,cy=302;
+ const Lx=cx-w/2,Rx=cx+w/2,ly=cy-smile*7+1,ry=cy-smile*7-1,avg=(ly+ry)/2;
+ const topY=cy+smile*9-open*3,botY=cy+smile*9+open*26+Math.max(0,smile)*2;
+ return `M${Lx.toFixed(1)} ${ly.toFixed(1)}Q${cx} ${(2*topY-avg).toFixed(1)} ${Rx.toFixed(1)} ${ry.toFixed(1)}Q${cx} ${(2*botY-avg).toFixed(1)} ${Lx.toFixed(1)} ${ly.toFixed(1)}Z`}
+
+/* ───────── the notch orbit (idle mode) ───────── */
+const bs=34;let PATH=[],SEG=[],PL=0,STOPS=[0,0,0,0,0,0,0];
+const idle={s:0,ts:0,vs:0,wait:2,px:60,py:20,vx:0};
+function buildPath(){
+ W=innerWidth;H=innerHeight;
+ const nw=geo.notchW||0,bar=geo.h||30,cx=W/2,m=bs/2+4;
+ const Lx=cx-nw/2-m,Rx=cx+nw/2+m,topY=Math.min(bar/2,bs/2+2),botY=bar+m-2,ext=Math.max(24,Lx-bs/2-3);
+ PATH=[[Lx-ext,topY],[Lx,topY],[Lx,botY],[Rx,botY],[Rx,topY],[Rx+ext,topY]];
+ SEG=[];PL=0;for(let i=0;i<PATH.length-1;i++){const d=Math.hypot(PATH[i+1][0]-PATH[i][0],PATH[i+1][1]-PATH[i][1]);SEG.push(d);PL+=d}
+ const c=[0];let a=0;for(const d of SEG){a+=d;c.push(a)}
+ STOPS=[0,c[1],c[2],(c[2]+c[3])/2,c[3],c[4],PL];
+}
+function pathAt(s){s=Math.max(0,Math.min(PL,s));for(let i=0;i<SEG.length;i++){if(s<=SEG[i]||i===SEG.length-1){const f=SEG[i]?s/SEG[i]:0;return [PATH[i][0]+(PATH[i+1][0]-PATH[i][0])*f,PATH[i][1]+(PATH[i+1][1]-PATH[i][1])*f]}s-=SEG[i]}return PATH[0]}
+function idleTick(dt,t){
+ if(!PATH.length)buildPath();
+ const busy=state!=='idle'||hoverOn;
+ if(busy)idle.ts=idle.s;
+ idle.wait-=dt;
+ if(!busy&&idle.wait<=0&&Math.abs(idle.ts-idle.s)<6){
+  idle.ts=pick(STOPS.filter(x=>Math.abs(x-idle.s)>40));idle.wait=rnd(2.5,7);
+  const r=Math.random();
+  if(r<.32)applyEmo(pick(['happy','sleepy','curious','smug','cool','silly','wink','bored','proud','neutral']));
+  else if(r<.5)V.fx(pick(['jump','wobble','spin','nod']));
+ }
+ const ds=idle.ts-idle.s;
+ const sp=Math.abs(ds)<2?0:Math.sign(ds)*Math.min(Math.abs(ds)*2.2+14,170);
+ idle.vs+=(sp-idle.vs)*(1-Math.exp(-dt*6));idle.s=Math.max(0,Math.min(PL,idle.s+idle.vs*dt));
+ const tp=pathAt(idle.s),ox=idle.px,oy=idle.py,kk=1-Math.exp(-dt*16);
+ idle.px+=(tp[0]-idle.px)*kk;idle.py+=(tp[1]-idle.py)*kk;
+ idle.vx=(idle.px-ox)/Math.max(dt,.001);
+ const side=idle.px<W/2?-1:1;
+ rollA+=((idle.px-ox)+side*(idle.py-oy)*(Math.abs(idle.px-ox)<.5?1:.3))/(bs/2)*57.3;
+}
+
+/* ───────── per-frame render ───────── */
+let hoverOn=false,hoverT=0,petted=false,cursorSpeed=0,dizzyAcc=0,lastRect=0;
+function frame(ts){
+ const gap=(mode==='idle'&&state==='idle'&&!hoverOn&&!fx)?33:16;
+ if(frame.l&&ts-frame.l<gap-2){requestAnimationFrame(frame);return}
+ const now=performance.now(),t=ts/1000,dt=Math.min(.06,(ts-(frame.l||ts))/1000);frame.l=ts;
+ W=innerWidth;H=innerHeight;
+ const k=1-Math.exp(-dt*9);
+ for(const key in tgt){if(typeof tgt[key]==='number')cur[key]+=(tgt[key]-cur[key])*k}
+ /* mood settles; boredom; sleep */
+ if(state==='idle'&&emo!=='neutral'&&now-emoT>(mode==='idle'?9000:16000)){applyEmo(now-lastAct>240000&&mode==='stage'?'sleepy':'neutral')}
+ if(mode==='stage'&&state==='idle'&&now-lastAct>boredAt){doBored();lastAct=now-5000;boredAt=rnd(40000,90000)}
+ if(hoverOn&&mode==='stage'&&state==='idle'){
+  if(!petted&&now-hoverT>1500&&cursorSpeed<1.5){petted=true;applyEmo(pick(['love','grateful','shy','happy']));V.fx('wobble')}
+  if(cursorSpeed>6)dizzyAcc+=dt;else dizzyAcc=Math.max(0,dizzyAcc-dt*.6);
+  if(dizzyAcc>2.2){dizzyAcc=0;applyEmo('dizzy');V.fx('spin')}
+ }
+ cursorSpeed*=Math.exp(-dt*3);
+ /* blink */
+ blinkT-=dt;if(blinkT<=0){blink=.14;blinkT=2+Math.random()*4}
+ if(blink>0)blink-=dt;const blinkMul=blink>0?Math.max(.08,Math.abs(blink-.07)/.07):1;
+ /* mood modifiers from state */
+ let eo0=cur.eo,blY=cur.blY,brY=cur.brY,tilt0=cur.tilt;
+ if(state==='listening'){eo0+=.14;blY-=5;brY-=5;tilt0+=5}
+ tilt0+=Math.sin(t*3.5)*9*cur.dizzy;
+ /* gaze */
+ wander.t-=dt;if(wander.t<=0){wander.x=(Math.random()-.5)*.6;wander.y=(Math.random()-.5)*.4;wander.t=1.2+Math.random()*2.5}
+ let gx=gaze.x*.9+wander.x*.4+cur.gox,gy=gaze.y*.7+wander.y*.4+cur.goy;
+ if(state==='thinking'){gx=.7;gy=-.8}
+ if(mode==='idle'&&!hoverOn){gx=gaze.x*.6+Math.max(-1,Math.min(1,idle.vx/80))*.4;gy=gaze.y*.5+.1}
+ cg.x+=(gx-cg.x)*(1-Math.exp(-dt*10));cg.y+=(gy-cg.y)*(1-Math.exp(-dt*10));
+ /* mouth */
+ mouthE*=Math.exp(-dt*7);
+ const talk=state==='speaking'?(mouthE*(.55+.45*Math.sin(t*22))):0;
+ mouthOpen+=((cur.mo+talk)-mouthOpen)*(1-Math.exp(-dt*22));
+ /* body + fx */
+ const f=fxCalc(now);
+ const bounce=Math.sin(t*2.2*cur.bounce)*(state==='speaking'?7:5);
+ const sq=1+Math.sin(t*2.2*cur.bounce+1)*.018+lvl*.03;
+ const jx=cur.jit?(Math.random()-.5)*cur.jit*5:0,jy=cur.jit?(Math.random()-.5)*cur.jit*3:0;
+ const lean=(mode==='stage'&&state!=='thinking')?cg.x*10:0;
+ $('body').setAttribute('transform',`translate(${(jx+f.x+lean).toFixed(1)} ${(bounce+jy+f.y).toFixed(1)}) rotate(${(tilt0+f.rot+(mode==='idle'?idle.vx*.04:0)).toFixed(1)} 200 200) translate(200 200) scale(${(f.sx/sq).toFixed(3)} ${(f.sy*sq).toFixed(3)}) translate(-200 -200)`);
+ $('shadow').setAttribute('rx',(120-bounce*2).toFixed(1));$('shadow').setAttribute('opacity',(.16-bounce*.004).toFixed(3));
+ if(curChar==='yellow'){
+ rollA+=f.roll*dt*3;
+ $('Y_facets').setAttribute('transform',`rotate(${rollA.toFixed(1)} 200 200)`);
+ /* eyes */
+ const eo=Math.max(.04,eo0*blinkMul);
+ const arcL=Math.max(cur.arc,cur.wink),vis=(1-cur.dizzy)*(1-cur.shades);
+ $('Y_eLs').setAttribute('transform',`scale(1 ${eo.toFixed(3)})`);$('Y_eRs').setAttribute('transform',`scale(1 ${(eo*1.04).toFixed(3)})`);
+ $('Y_eLs').style.opacity=(1-arcL)*vis;$('Y_eRs').style.opacity=(1-cur.arc)*vis;
+ $('Y_aL').style.opacity=arcL*vis;$('Y_aR').style.opacity=cur.arc*vis;
+ $('Y_sL').style.opacity=cur.dizzy*(1-cur.shades);$('Y_sR').style.opacity=cur.dizzy*(1-cur.shades);
+ $('Y_sL').setAttribute('transform',`rotate(${(t*420).toFixed(0)})`);$('Y_sR').setAttribute('transform',`rotate(${(-t*420).toFixed(0)})`);
+ const ps=cur.pup,pl=[cg.x*15,cg.y*9],pr=[cg.x*20,cg.y*11],pv=1-Math.max(cur.heart,cur.star);
+ $('Y_pL').setAttribute('r',13*ps);$('Y_pR').setAttribute('r',17*ps);
+ $('Y_pL').setAttribute('cx',pl[0]);$('Y_pL').setAttribute('cy',pl[1]);$('Y_pLh').setAttribute('cx',pl[0]+4);$('Y_pLh').setAttribute('cy',pl[1]-4);
+ $('Y_pR').setAttribute('cx',pr[0]);$('Y_pR').setAttribute('cy',pr[1]);$('Y_pRh').setAttribute('cx',pr[0]+5);$('Y_pRh').setAttribute('cy',pr[1]-5);
+ for(const id of ['pL','pLh','pR','pRh'])$('Y_'+id).style.opacity=pv;
+ $('Y_hL').setAttribute('transform',`translate(${pl[0]} ${pl[1]}) scale(${ps*.95})`);$('Y_hR').setAttribute('transform',`translate(${pr[0]} ${pr[1]}) scale(${ps*1.25})`);
+ $('Y_stL').setAttribute('transform',`translate(${pl[0]} ${pl[1]}) scale(${ps*.9}) rotate(${t*60})`);$('Y_stR').setAttribute('transform',`translate(${pr[0]} ${pr[1]}) scale(${ps*1.2}) rotate(${-t*60})`);
+ $('Y_hL').style.opacity=cur.heart;$('Y_hR').style.opacity=cur.heart;$('Y_stL').style.opacity=cur.star;$('Y_stR').style.opacity=cur.star;
+ $('Y_shades').style.opacity=cur.shades;
+ $('Y_nose').setAttribute('transform',`translate(${cg.x*5} ${cg.y*3})`);
+ $('Y_bL').setAttribute('transform',`translate(140 ${124+blY}) rotate(${cur.blR})`);
+ $('Y_bR').setAttribute('transform',`translate(284 ${90+brY}) rotate(${cur.brR})`);
+ $('Y_cL').setAttribute('opacity',cur.blush*.55);$('Y_cR').setAttribute('opacity',cur.blush*.55);
+ const ty=(t*14)%22;
+ $('Y_tear').setAttribute('opacity',cur.tear);$('Y_tear').setAttribute('transform',`translate(0 ${ty*cur.tear})`);
+ $('Y_tearR').setAttribute('opacity',cur.tear*.9);$('Y_tearR').setAttribute('transform',`translate(0 ${((t*14+9)%22)*cur.tear})`);
+ $('Y_sweat').setAttribute('opacity',cur.sweat);$('Y_sweat').setAttribute('transform',`translate(0 ${(t*10)%16*cur.sweat})`);
+ /* mouth */
+ const op=Math.max(0,Math.min(1,mouthOpen));
+ const m=$('Y_mouth');m.setAttribute('d',mouthPathY(cur.smile,op,cur.mw*(1-op*.18)));m.setAttribute('fill-opacity',Math.min(1,op*9));
+ $('Y_tongue').setAttribute('cy',290+cur.smile*20+op*54);$('Y_tongue').setAttribute('opacity',op>.35?.9:0);
+ $('Y_tongueOut').setAttribute('opacity',cur.tongue);$('Y_tongueOut').setAttribute('transform',`translate(${Math.sin(t*5)*4*cur.tongue} ${cur.smile*20-8+op*40})`);
+ if(ts-lastOutline>95){lastOutline=ts;const sd=Math.floor(t*10)*.9;$('Y_o1').setAttribute('d',blob(168,sd,1.6));$('Y_o2').setAttribute('d',blob(173,sd+4,2.4))}
+ } else {
+ /* face */
+ const C=CH[curChar];
+ const eo=Math.max(.04,eo0*blinkMul);
+ const arcL=Math.max(cur.arc,cur.wink),vis=(1-cur.dizzy)*(1-cur.shades);
+ const evs=`translate(0 ${C.pivot}) scale(1 ${eo.toFixed(3)}) translate(0 ${-C.pivot})`;
+ $('eLs').setAttribute('transform',evs);$('eRs').setAttribute('transform',evs);
+ $('eLs').style.opacity=(1-arcL)*vis;$('eRs').style.opacity=(1-cur.arc)*vis;
+ $('aL').style.opacity=arcL*vis;$('aR').style.opacity=cur.arc*vis;
+ $('sL').style.opacity=cur.dizzy*(1-cur.shades);$('sR').style.opacity=cur.dizzy*(1-cur.shades);
+ $('sL').setAttribute('transform',`rotate(${(t*420).toFixed(0)})`);$('sR').setAttribute('transform',`rotate(${(-t*420).toFixed(0)})`);
+ const ps=cur.pup,gxo=cg.x*9,gyo=cg.y*7,pv=1-Math.max(cur.heart,cur.star);
+ $('irL').setAttribute('transform',`translate(${gxo.toFixed(1)} ${gyo.toFixed(1)})`);
+ $('irR').setAttribute('transform',`translate(${(-gxo).toFixed(1)} ${gyo.toFixed(1)})`);
+ for(const sd of ['L','R']){
+  const p=$('p'+sd);p.setAttribute('rx',(C.prx*ps).toFixed(1));p.setAttribute('ry',(C.pry*ps).toFixed(1));p.style.opacity=pv;
+  $('h'+sd).setAttribute('transform',`translate(0 ${C.iy+2}) scale(${(ps*.95).toFixed(2)})`);$('h'+sd).style.opacity=cur.heart;
+  $('st'+sd).setAttribute('transform',`translate(0 ${C.iy+2}) scale(${(ps*.9).toFixed(2)}) rotate(${(t*60).toFixed(0)})`);$('st'+sd).style.opacity=cur.star;
+ }
+ $('shades').style.opacity=cur.shades;
+ $('nose').setAttribute('transform',`translate(${(cg.x*4).toFixed(1)} ${(cg.y*2).toFixed(1)})`);
+ $('bL').setAttribute('transform',`translate(142 ${C.browY+blY}) rotate(${cur.blR})`);
+ $('bR').setAttribute('transform',`translate(258 ${C.browY+brY}) rotate(${cur.brR})`);
+ const bl=Math.min(1,cur.blush+C.blushBase);
+ $('cL').setAttribute('opacity',(bl*.5).toFixed(2));$('cR').setAttribute('opacity',(bl*.5).toFixed(2));
+ const chk=Math.max(0,Math.min(1,cur.blush-.15)).toFixed(2);$('chL').setAttribute('opacity',chk);$('chR').setAttribute('opacity',chk);
+ const ty=(t*14)%22;
+ $('tear').setAttribute('opacity',cur.tear);$('tear').setAttribute('transform',`translate(0 ${ty*cur.tear})`);
+ $('tearR').setAttribute('opacity',cur.tear*.9);$('tearR').setAttribute('transform',`translate(0 ${((t*14+9)%22)*cur.tear})`);
+ $('sweat').setAttribute('opacity',cur.sweat);$('sweat').setAttribute('transform',`translate(0 ${(t*10)%16*cur.sweat})`);
+ $('ahoge').setAttribute('transform',`rotate(${(Math.sin(t*2.1)*5+cg.x*7+(state==='speaking'?Math.sin(t*9)*2:0)).toFixed(1)} 200 56)`);
+ /* mouth */
+ const op=Math.max(0,Math.min(1,mouthOpen));
+ const mdd=mouthPath(cur.smile,op,cur.mw*(1-op*.18));
+ $('mouth').setAttribute('d',mdd);$('mclipP').setAttribute('d',mdd);$('mouth').setAttribute('fill-opacity',Math.min(1,op*9));
+ $('tongue').setAttribute('cy',(302+cur.smile*9+op*18).toFixed(1));$('tongue').setAttribute('opacity',op>.35?.9:0);
+ $('tongueOut').setAttribute('opacity',cur.tongue);$('tongueOut').setAttribute('transform',`translate(${(Math.sin(t*5)*3*cur.tongue).toFixed(1)} ${(cur.smile*7-12+op*16).toFixed(1)})`);
+ }
+ /* glyph, orbit, halo */
+ const g=$('glyph');if(g.textContent!==glyphTxt)g.textContent=glyphTxt;g.setAttribute('opacity',glyphTxt?1:0);g.setAttribute('transform',`translate(0 ${Math.sin(t*3)*4})`);
+ orbA+=dt*(state==='thinking'?4:0);const oo=$('orbit').children;
+ for(let i=0;i<3;i++){const a=orbA+i*2.094;oo[i].setAttribute('cx',200+Math.cos(a)*196);oo[i].setAttribute('cy',200+Math.sin(a)*196*.5-40);oo[i].setAttribute('opacity',state==='thinking'?1:0)}
+ lvl*=Math.exp(-dt*4);
+ const hl=(mode==='stage')?(state==='listening'?.35+lvl*.65:(state==='idle'&&S.mic?.12+lvl*.5:0)):0;
+ $('halo').setAttribute('opacity',hl);$('halo').setAttribute('r',186+lvl*22+Math.sin(t*3)*2);
+
+ /* layout */
+ let size,left,top;
+ if(mode==='idle'){idleTick(dt,t);size=bs;left=idle.px-bs/2;top=idle.py-bs/2+(Math.abs(idle.s-STOPS[3])<5?Math.sin(t*2)*1.2:0);
+  if(now-lastRect>100){lastRect=now;N({cmd:'ballRect',x:left,y:top,w:bs,h:bs})}}
+ else{size=Math.min(W,H)*.98;left=(W-size)/2+cg.x*5;top=(H-size)/2+cg.y*3}
+ const lk=1-Math.exp(-dt*(mode==='idle'?30:9));
+ L.size+=(size-L.size)*lk;L.left+=(left-L.left)*lk;L.top+=(top-L.top)*lk;
+ const b=$('ball');b.style.width=L.size+'px';b.style.height=L.size+'px';b.style.left=L.left+'px';b.style.top=L.top+'px';
+ requestAnimationFrame(frame);
+}
+function doBored(){
+ const a=pick([()=>applyEmo('bored'),()=>{applyEmo('sleepy');V.fx('nod')},()=>{applyEmo('happy');V.fx('wobble')},()=>{applyEmo('silly');V.fx('dance')},()=>{applyEmo('curious');wander.x=(Math.random()-.5)*1.6;wander.y=(Math.random()-.5)},()=>{applyEmo('proud');V.fx('jump')},()=>{applyEmo('cool')}]);a();
+}
+
+/* ───────── native hooks + physical interaction ───────── */
+V.setMode=m=>{
+ const was=mode;mode=m.mode;geo=m;W=innerWidth;H=innerHeight;lastAct=performance.now();
+ if(mode==='idle'){buildPath();idle.s=idle.ts=STOPS[3];const p=pathAt(idle.s);idle.px=p[0];idle.py=p[1];idle.wait=2;if(was==='stage')applyEmo('happy')}
+ else if(was==='idle'){applyEmo('excited');V.fx('jump')}
+ ui({type:'mode',mode});
+};
+addEventListener('resize',()=>{if(mode==='idle'&&PL){const fr=idle.s/PL;buildPath();idle.s=idle.ts=fr*PL}});
+V.gaze=g=>{const d=Math.hypot(g.x-gaze.x,g.y-gaze.y);cursorSpeed=cursorSpeed*.7+d*20*.3;gaze=g};
+V.hover=({on})=>{
+ hoverOn=on;hoverT=performance.now();petted=false;lastAct=hoverT;
+ if(on){if(mode==='idle'){applyEmo(pick(['happy','excited','curious','wink']));V.fx('jump')}else if(mode==='stage'&&state==='idle'&&Math.random()<.04){petSay()}else if(state==='idle'){applyEmo(emo==='sleepy'?'surprised':'curious')}}
+ else setTimeout(()=>{if(!hoverOn&&state==='idle'&&['love','dizzy','grateful','shy','curious'].includes(emo))applyEmo('neutral')},1800);
+};
+let pttOn=false;
+V.level=o=>{lvl=Math.max(lvl,Math.min(1,o.v*9));if(pttOn)V._lp=Date.now()};
+V.listenDenied=()=>{ui({type:'note',text:'Microphone or speech permission was denied. Enable Orby in System Settings > Privacy & Security > Microphone and Speech Recognition. You can still type to me (⌥Space).'});S.mic=false;N({cmd:'saveSettings',settings:{mic:false}});V.pushState()};
+let clicks=[],clickT=null;
+function poke(){
+ const now=performance.now();clicks=clicks.filter(c=>now-c<1800);clicks.push(now);const n=clicks.length;
+ if(n>=8){applyEmo('dizzy');V.fx('spin')}else if(n>=5){applyEmo('angry');V.fx('shake')}else if(n>=3){applyEmo('annoyed');V.fx('wobble')}
+ else{applyEmo(pick(['surprised','happy','laughing','silly','wink','shy']));V.fx(pick(['wobble','jump','nod','shake']))}
+ mouthE=.6;pokeSay(n);
+}
+document.addEventListener('click',()=>{
+ lastAct=performance.now();
+ if(mode==='idle'){if(clickT){clearTimeout(clickT);clickT=null;N({cmd:'stage'});return}V.fx('jump');clickT=setTimeout(()=>{clickT=null;N({cmd:'chatToggle'})},260);return}
+ if(state==='speaking'){V.stopAll();return}
+ poke();
+});
+document.addEventListener('dblclick',()=>{if(mode==='stage')N({cmd:'chatShow'})});
+
+/* ───────── brain ───────── */
+let S={model:'',visionModel:'',userName:'friend',numCtx:12288,speakChat:false,mic:false,wake:false,host:'http://localhost:11434',character:'sara',honorific:'Sir',voiceF:'',voiceM:'',voiceY:'',rate:1,pitchF:0,pitchM:0,pitchY:0,lastSeen:0,timers:[]};
+let memory=[],HOME='',models=[],caps={},ollamaOK=false;
+let history=[],turn=0,turnActive=false,turnStart=0,abortCtl=null,emoQ=[],pendingImages=[];
+let curVoice=false,engagedUntil=0,speechCount=0,lastSpeakEv=Date.now();
+const LOG=(...a)=>{try{N({cmd:'log',text:a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ')})}catch(e){}};
+window.addEventListener('error',e=>LOG('JS error',e.message,'line',e.lineno));
+window.addEventListener('unhandledrejection',e=>LOG('rejection',String(e.reason)));
+
+/*ORBY3_BEGIN*/
+/*PURE_BEGIN*/
+const clip=(s,n)=>{s=String(s==null?'':s);return s.length<=n?s:s.slice(0,Math.floor(n*2/3))+'\n…[truncated]…\n'+s.slice(-Math.floor(n/3))};
+const shq=s=>"'"+String(s==null?'':s).replace(/'/g,"'\\''")+"'";
+const pad2=n=>String(n).padStart(2,'0');
+const WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const addDays=(d,n)=>{const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x};
+function fmtDur(sec){
+ sec=Math.round(sec);if(!(sec>=1))return 'a moment';
+ const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60,o=[];
+ const u=(n,w)=>n+' '+w+(n===1?'':'s');
+ if(d)o.push(u(d,'day'));if(h)o.push(u(h,'hour'));if(m)o.push(u(m,'minute'));if(s&&!d&&!h)o.push(u(s,'second'));
+ return o.slice(0,2).join(' and ');
+}
+function fmtStamp(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())}
+
+/* natural-language time → Date (local). Returns null if it can't tell. */
+function parseClock(s){
+ s=String(s).toLowerCase();let m;
+ if(/\bnoon\b/.test(s))return{h:12,m:0};
+ if(/\bmidnight\b/.test(s))return{h:0,m:0};
+ m=s.match(/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b/);
+ if(m){let h=(+m[1])%12;if(m[3]==='p')h+=12;return{h,m:+(m[2]||0)}}
+ m=s.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+ if(m)return{h:+m[1],m:+m[2],amb:+m[1]<=12};
+ m=s.match(/\bat\s+(\d{1,2})\b(?!\s*(?:days?|min|hour|hr|st|nd|rd|th))/);
+ if(m){let h=+m[1];if(h>=1&&h<=12)return{h:h===12?12:h,m:0,amb:true}}
+ if(/\bmorning\b/.test(s))return{h:9,m:0};
+ if(/\bafternoon\b/.test(s))return{h:15,m:0};
+ if(/\bevening\b/.test(s))return{h:18,m:0};
+ if(/\btonight\b|\bnight\b/.test(s))return{h:20,m:0};
+ return null;
+}
+function parseWhen(str,now){
+ now=now||new Date();const s=String(str||'').toLowerCase().trim();if(!s)return null;let m;
+ m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[t\s]+(\d{1,2}):(\d{2}))?/);
+ if(m){const d=new Date(+m[1],+m[2]-1,+m[3],m[4]!=null?+m[4]:9,m[5]!=null?+m[5]:0,0,0);return isNaN(d.getTime())?null:d}
+ m=s.match(/\bin\s+(an?|half an?|\d+(?:\.\d+)?)\s*(second|sec|minute|min|hour|hr|day|week)s?\b/);
+ if(m){const n=/^half/.test(m[1])?.5:/^an?$/.test(m[1])?1:parseFloat(m[1]),u=m[2];
+  const mult=/^sec/.test(u)?1e3:/^min/.test(u)?6e4:/^h/.test(u)?36e5:/^d/.test(u)?864e5:6048e5;
+  return new Date(now.getTime()+n*mult)}
+ let day=null,explicit=true;
+ if(/\bday after tomorrow\b/.test(s))day=addDays(now,2);
+ else if(/\btomorrow\b/.test(s))day=addDays(now,1);
+ else if(/\b(today|tonight|this (?:morning|afternoon|evening))\b/.test(s))day=addDays(now,0);
+ else{
+  const wm=s.match(/\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/);
+  if(wm){let diff=(WD.indexOf(wm[1])-now.getDay()+7)%7;if(diff===0)diff=7;day=addDays(now,diff)}
+  else if(/\bnext week\b/.test(s))day=addDays(now,7);
+  else{
+   const mn='(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+   let a=s.match(new RegExp('\\b'+mn+'\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b'));
+   let b=a?null:s.match(new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?'+mn+'\\b'));
+   let mo=-1,dd=0;
+   if(a){mo=MON.indexOf(a[1].slice(0,3));dd=+a[2]}else if(b){mo=MON.indexOf(b[2].slice(0,3));dd=+b[1]}
+   if(mo>=0&&dd>=1&&dd<=31){let y=now.getFullYear();let c=new Date(y,mo,dd);const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(c<t0)c=new Date(y+1,mo,dd);day=c}
+  }
+ }
+ const clk=parseClock(s);
+ if(!day&&!clk)return null;
+ if(!day){day=addDays(now,0);explicit=false}
+ const h=clk?clk.h:9,mi=clk?clk.m:0;
+ let d=new Date(day.getFullYear(),day.getMonth(),day.getDate(),h,mi,0,0);
+ if(!explicit&&d<=now){
+  if(clk&&clk.amb&&h<12){const d2=new Date(d.getTime()+12*36e5);if(d2>now&&d2.getDate()===d.getDate())return d2}
+  d=addDays(d,1);
+ }
+ return d;
+}
+
+/* calculator: only numbers, operators and a whitelist of Math functions ever reach Function() */
+function calcExpr(src){
+ let e=' '+String(src==null?'':src).toLowerCase()+' ';
+ e=e.replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/[$€£₹]/g,'');
+ e=e.replace(/\bto the power of\b|\bto the\s+power\b/g,' ** ');
+ e=e.replace(/\b(what'?s|what is|how much is|how much|calculate|compute|equals?|solve|please|the)\b|\?|=/g,' ');
+ e=e.replace(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s*of\s*/g,'($1/100)*');
+ e=e.replace(/(\d+(?:\.\d+)?)\s*(?:%|percent)/g,'($1/100)');
+ e=e.replace(/(?:square root|sqrt)\s*(?:of)?\s*(\d+(?:\.\d+)?)/g,'sqrt($1)');
+ e=e.replace(/(\d+(?:\.\d+)?)\s*squared\b/g,'($1**2)').replace(/(\d+(?:\.\d+)?)\s*cubed\b/g,'($1**3)');
+ e=e.replace(/\bto the power of\b|\bpower\b|\^/g,'**').replace(/\bplus\b/g,'+').replace(/\bminus\b/g,'-');
+ e=e.replace(/\b(multiplied by|times)\b/g,'*').replace(/(\d)\s*x\s*(?=\d)/g,'$1*').replace(/\b(divided by|over)\b/g,'/');
+ e=e.replace(/\bln\b/g,'log').replace(/\blog10\b/g,'LOGTEN').replace(/\blog\b/g,'LOGTEN');
+ e=e.replace(/\bLOGTEN\b/gi,'log10');
+ e=e.replace(/\b(sqrt|sin|cos|tan|asin|acos|atan|log10|log|abs|round|floor|ceil|exp|pow|min|max)\b/g,'Math.$1');
+ e=e.replace(/\bpi\b/g,'Math.PI').replace(/\be\b/g,'Math.E');
+ const probe=e.replace(/Math\.(sqrt|sin|cos|tan|asin|acos|atan|log10|log|abs|round|floor|ceil|exp|pow|min|max|PI|E)/g,'');
+ if(!/^[0-9+\-*/().,\s]*$/.test(probe)||!/\d|Math\.PI|Math\.E/.test(e))return null;
+ try{const v=Function('"use strict";return ('+e+')')();if(typeof v!=='number'||!isFinite(v))return null;return +v.toPrecision(14)}catch(x){return null}
+}
+const fmtNum=v=>Math.abs(v)>=1e15||(Math.abs(v)<1e-6&&v!==0)?String(+v.toPrecision(8)):(+v.toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:6});
+
+/* units */
+const UNITS=[];
+(function(){
+ const add=(cat,key,f,names)=>UNITS.push({cat,key,f,names});
+ add('len','m',1,['m','meter','meters','metre','metres']);add('len','km',1000,['km','kms','kilometer','kilometers','kilometre','kilometres']);
+ add('len','cm',.01,['cm','centimeter','centimeters','centimetre','centimetres']);add('len','mm',.001,['mm','millimeter','millimeters','millimetre','millimetres']);
+ add('len','mi',1609.344,['mi','mile','miles']);add('len','ft',.3048,['ft','foot','feet']);add('len','in',.0254,['in','inch','inches']);
+ add('len','yd',.9144,['yd','yard','yards']);add('len','nmi',1852,['nmi','nautical mile','nautical miles']);
+ add('mass','kg',1,['kg','kgs','kilogram','kilograms','kilo','kilos']);add('mass','g',.001,['g','gram','grams']);add('mass','mg',1e-6,['mg','milligram','milligrams']);
+ add('mass','lb',.45359237,['lb','lbs','pound','pounds']);add('mass','oz',.028349523125,['oz','ounce','ounces']);add('mass','st',6.35029318,['st','stone','stones']);
+ add('mass','t',1000,['tonne','tonnes','metric ton','metric tons']);
+ add('vol','l',1,['l','liter','liters','litre','litres']);add('vol','ml',.001,['ml','milliliter','milliliters','millilitre','millilitres']);
+ add('vol','gal',3.785411784,['gal','gallon','gallons']);add('vol','qt',.946352946,['qt','quart','quarts']);add('vol','pt',.473176473,['pt','pint','pints']);
+ add('vol','cup',.2365882365,['cup','cups']);add('vol','floz',.0295735295625,['floz','fl oz','fluid ounce','fluid ounces']);
+ add('vol','tbsp',.01478676478125,['tbsp','tablespoon','tablespoons']);add('vol','tsp',.00492892159375,['tsp','teaspoon','teaspoons']);
+ add('spd','m/s',1,['m/s','mps','meters per second']);add('spd','km/h',1/3.6,['km/h','kph','kmh','kmph','kilometers per hour','kilometres per hour']);
+ add('spd','mph',.44704,['mph','miles per hour']);add('spd','kn',.514444,['kn','knot','knots']);
+ add('data','b',1,['b','byte','bytes']);add('data','kb',1e3,['kb','kilobyte','kilobytes']);add('data','mb',1e6,['mb','megabyte','megabytes']);
+ add('data','gb',1e9,['gb','gigabyte','gigabytes']);add('data','tb',1e12,['tb','terabyte','terabytes']);
+ add('area','m2',1,['m2','sqm','square meter','square meters','square metre','square metres']);add('area','ft2',.09290304,['ft2','sqft','square foot','square feet']);
+ add('area','acre',4046.8564224,['acre','acres']);add('area','ha',1e4,['ha','hectare','hectares']);add('area','km2',1e6,['km2','sqkm','square kilometer','square kilometers']);
+ add('area','mi2',2589988.110336,['mi2','sqmi','square mile','square miles']);
+ add('time','s',1,['s','sec','secs','second','seconds']);add('time','min',60,['min','mins','minute','minutes']);add('time','h',3600,['h','hr','hrs','hour','hours']);
+ add('time','day',86400,['day','days']);add('time','wk',604800,['wk','week','weeks']);
+ add('temp','c',1,['c','celsius','centigrade','°c','deg c','degrees celsius']);add('temp','f',1,['f','fahrenheit','°f','deg f','degrees fahrenheit']);add('temp','k',1,['k','kelvin']);
+})();
+function findUnit(u){u=String(u||'').toLowerCase().trim().replace(/\.$/,'').replace(/^degrees?\s+/,'');return UNITS.find(x=>x.names.includes(u))||null}
+function convertUnits(v,from,to){
+ const a=findUnit(from),b=findUnit(to);if(!a||!b||a.cat!==b.cat)return null;
+ if(a.cat==='temp'){let c=a.key==='c'?v:a.key==='f'?(v-32)*5/9:v-273.15;return b.key==='c'?c:b.key==='f'?c*9/5+32:c+273.15}
+ return v*a.f/b.f;
+}
+const CUR={usd:'USD',dollar:'USD',dollars:'USD',buck:'USD',bucks:'USD',eur:'EUR',euro:'EUR',euros:'EUR',gbp:'GBP',sterling:'GBP',inr:'INR',rupee:'INR',rupees:'INR',jpy:'JPY',yen:'JPY',cad:'CAD',aud:'AUD',chf:'CHF',cny:'CNY',yuan:'CNY',rmb:'CNY',aed:'AED',dirham:'AED',dirhams:'AED',sgd:'SGD',krw:'KRW',won:'KRW',mxn:'MXN',peso:'MXN',pesos:'MXN',brl:'BRL',real:'BRL',rub:'RUB',ruble:'RUB',rubles:'RUB',zar:'ZAR',rand:'ZAR',try:'TRY',lira:'TRY',sek:'SEK',nok:'NOK',dkk:'DKK',nzd:'NZD',thb:'THB',baht:'THB',idr:'IDR',myr:'MYR',php:'PHP',pkr:'PKR',bdt:'BDT',lkr:'LKR',npr:'NPR',sar:'SAR',riyal:'SAR',hkd:'HKD',pln:'PLN',czk:'CZK',huf:'HUF',ils:'ILS',egp:'EGP',ngn:'NGN',kes:'KES',vnd:'VND'};
+const curCode=u=>{u=String(u||'').toLowerCase().trim();if(CUR[u])return CUR[u];return /^[a-z]{3}$/.test(u)&&!findUnit(u)?u.toUpperCase():null};
+
+/* weather */
+const WMO={0:'clear sky',1:'mostly clear',2:'partly cloudy',3:'overcast',45:'foggy',48:'freezing fog',51:'light drizzle',53:'drizzle',55:'heavy drizzle',56:'freezing drizzle',57:'heavy freezing drizzle',61:'light rain',63:'rain',65:'heavy rain',66:'freezing rain',67:'heavy freezing rain',71:'light snow',73:'snow',75:'heavy snow',77:'snow grains',80:'light showers',81:'showers',82:'violent showers',85:'snow showers',86:'heavy snow showers',95:'thunderstorm',96:'thunderstorm with hail',99:'severe thunderstorm with hail'};
+const wmo=c=>WMO[c]||'unsettled';
+
+/* time zones */
+const TZ={'new york':'America/New_York','nyc':'America/New_York','boston':'America/New_York','miami':'America/New_York','washington':'America/New_York','atlanta':'America/New_York','chicago':'America/Chicago','dallas':'America/Chicago','houston':'America/Chicago','austin':'America/Chicago','denver':'America/Denver','phoenix':'America/Phoenix','los angeles':'America/Los_Angeles','la':'America/Los_Angeles','san francisco':'America/Los_Angeles','seattle':'America/Los_Angeles','san diego':'America/Los_Angeles','las vegas':'America/Los_Angeles','anchorage':'America/Anchorage','honolulu':'Pacific/Honolulu','toronto':'America/Toronto','vancouver':'America/Vancouver','montreal':'America/Toronto','mexico city':'America/Mexico_City','bogota':'America/Bogota','lima':'America/Lima','santiago':'America/Santiago','buenos aires':'America/Argentina/Buenos_Aires','sao paulo':'America/Sao_Paulo','rio':'America/Sao_Paulo','london':'Europe/London','uk':'Europe/London','dublin':'Europe/Dublin','lisbon':'Europe/Lisbon','madrid':'Europe/Madrid','barcelona':'Europe/Madrid','paris':'Europe/Paris','france':'Europe/Paris','berlin':'Europe/Berlin','germany':'Europe/Berlin','amsterdam':'Europe/Amsterdam','brussels':'Europe/Brussels','rome':'Europe/Rome','milan':'Europe/Rome','zurich':'Europe/Zurich','vienna':'Europe/Vienna','prague':'Europe/Prague','warsaw':'Europe/Warsaw','stockholm':'Europe/Stockholm','oslo':'Europe/Oslo','copenhagen':'Europe/Copenhagen','helsinki':'Europe/Helsinki','athens':'Europe/Athens','istanbul':'Europe/Istanbul','kyiv':'Europe/Kyiv','kiev':'Europe/Kyiv','moscow':'Europe/Moscow','cairo':'Africa/Cairo','lagos':'Africa/Lagos','nairobi':'Africa/Nairobi','johannesburg':'Africa/Johannesburg','cape town':'Africa/Johannesburg','casablanca':'Africa/Casablanca','dubai':'Asia/Dubai','abu dhabi':'Asia/Dubai','doha':'Asia/Qatar','riyadh':'Asia/Riyadh','tehran':'Asia/Tehran','karachi':'Asia/Karachi','lahore':'Asia/Karachi','delhi':'Asia/Kolkata','new delhi':'Asia/Kolkata','mumbai':'Asia/Kolkata','kolkata':'Asia/Kolkata','bangalore':'Asia/Kolkata','bengaluru':'Asia/Kolkata','chennai':'Asia/Kolkata','hyderabad':'Asia/Kolkata','pune':'Asia/Kolkata','chandigarh':'Asia/Kolkata','patiala':'Asia/Kolkata','india':'Asia/Kolkata','ist':'Asia/Kolkata','dhaka':'Asia/Dhaka','kathmandu':'Asia/Kathmandu','colombo':'Asia/Colombo','bangkok':'Asia/Bangkok','hanoi':'Asia/Ho_Chi_Minh','ho chi minh':'Asia/Ho_Chi_Minh','jakarta':'Asia/Jakarta','singapore':'Asia/Singapore','kuala lumpur':'Asia/Kuala_Lumpur','manila':'Asia/Manila','hong kong':'Asia/Hong_Kong','shanghai':'Asia/Shanghai','beijing':'Asia/Shanghai','china':'Asia/Shanghai','taipei':'Asia/Taipei','seoul':'Asia/Seoul','tokyo':'Asia/Tokyo','japan':'Asia/Tokyo','osaka':'Asia/Tokyo','jst':'Asia/Tokyo','sydney':'Australia/Sydney','melbourne':'Australia/Melbourne','brisbane':'Australia/Brisbane','perth':'Australia/Perth','adelaide':'Australia/Adelaide','auckland':'Pacific/Auckland','new zealand':'Pacific/Auckland','utc':'UTC','gmt':'UTC','est':'America/New_York','edt':'America/New_York','cst':'America/Chicago','mst':'America/Denver','pst':'America/Los_Angeles','pdt':'America/Los_Angeles','cet':'Europe/Paris','bst':'Europe/London'};
+function tzFor(place){
+ const p=String(place||'').toLowerCase().replace(/^(the\s+)?(time\s+)?(in\s+)?/,'').replace(/[?.!,]+$/,'').trim();
+ if(TZ[p])return TZ[p];
+ for(const k in TZ){if(p.indexOf(k)>=0&&k.length>3)return TZ[k]}
+ if(/^[A-Za-z]+\/[A-Za-z_\/]+$/.test(String(place||'').trim()))return String(place).trim();
+ return null;
+}
+function timeIn(place,now){
+ const tz=tzFor(place);if(!tz)return null;now=now||new Date();
+ try{
+  const t=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(now);
+  const d=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'long',month:'short',day:'numeric'}).format(now);
+  const mine=new Date(now.toLocaleString('en-US'));const there=new Date(now.toLocaleString('en-US',{timeZone:tz}));
+  const diffH=Math.round((there-mine)/36e5*2)/2;
+  return{tz,time:t,date:d,diff:diffH};
+ }catch(e){return null}
+}
+/*PURE_END*/
+
+/* ORBY · canned lines. ONE neutral set shared by every persona (personas only change face + voice).
+   {h}=honorific {u}=user name; [emotion]/[action] tags drive the face. */
+const PERS={
+yellow:{
+ intro:["[happy][jump]Yellow here, {h}."],
+ test:["[happy]Hi {h}. This is my voice. Is it okay?"],
+ hello:["[happy]Hi {h}. What can I do for you?","[neutral]Yes, {h}?"],
+ thanks:["[happy]You're welcome, {h}.","[neutral]Anytime."],
+ gMorning:["[happy]Good morning, {h}. Ready when you are."],
+ gAfternoon:["[happy]Welcome back, {h}. What's the plan?"],
+ gEvening:["[neutral]Good evening, {h}. What do you need?"],
+ gLate:["[neutral]It's late, {h}. I'm here if you need me."],
+ gBack:["[happy]Welcome back, {h}. It's been {d} days."],
+ opening:["[happy]Opening {x}."],cantOpen:["[sad]Sorry, I couldn't open {x}."],fastOk:["[happy]Done."],
+ louder:["[neutral]Louder."],quieter:["[neutral]Quieter."],volume:["[neutral]Volume at {n}."],mute:["[neutral]Muted."],unmute:["[neutral]Unmuted."],
+ time:["[neutral]It's {t}."],date:["[neutral]It's {t}."],
+ timerSet:["[happy]Timer set for {d}."],remindSet:["[happy]Okay, I'll remind you in {d} to {l}."],remindLater:["[happy]Added to your reminders: {l}."],
+ remindDone:["[excited]{h}, reminder: {l}."],timerDone:["[excited]{h}, your timer is done."],timerLeft:["[neutral]{d} left."],
+ timerNone:["[neutral]No timers are running."],timerCancel:["[neutral]Timers cancelled."],
+ stage:["[happy]Coming."],idleGo:["[sleepy]Okay. I'll be at the notch."],micOff:["[neutral]Okay, I stopped listening. Turn the mic back on from my chat panel."],
+ heard:["[curious]Yes, {h}?","[neutral]Listening."],
+ filler:["[thinking]One sec.","[thinking]Let me check.","[determined]On it."],working:["[thinking]Still working on it."],
+ fail:["[sad]Sorry, I hit a problem. Try again?"],toolFail:["[confused]That didn't work. Trying another way."],tooLong:["[confused]That took too long, so I stopped. Try again?"],
+ poke3:["[annoyed]Hey, that tickles."],poke5:["[angry]Please stop."],poke8:["[dizzy]I'm dizzy."],pet:["[shy]Hehe."],
+ compliment:["[shy]Thanks, {h}."],insult:["[sad]That wasn't nice."],
+ remembered:["[happy]Got it. I'll remember that."],forgot:["[neutral]Forgotten."],memEmpty:["[neutral]I don't know much about you yet."],memList:["[neutral]Here's what I know about you."],
+ coin:["[neutral]It's {r}."],dice:["[neutral]You rolled a {r}."],calcAns:["[neutral]That's {r}."],cantCalc:["[confused]I couldn't work that out. Can you rephrase?"],convAns:["[neutral]That's {r}."],
+ switchSame:["[neutral]I'm already here."],
+ wxHot:[],wxCold:[],wxRain:[],wxSnow:[],wxNice:[],wxMeh:[],
+ help:["[happy]I can open apps, search the web, manage your calendar and reminders, play music, read files, control windows, set timers, check the weather, do math, and more."],
+ briefIntro:["[neutral]Here's your briefing."]
+}
+};
+PERS.sara=Object.assign({},PERS.yellow,{intro:["[happy][jump]Sara here, {h}."]});
+PERS.sha=Object.assign({},PERS.yellow,{intro:["[happy][nod]Sha here, {h}."]});
+const isChar=()=>false; /* no persona behaviour: sass, quips and banter are removed */
+function fillVars(t,vars){return String(t).replace(/\{(\w+)\}/g,(m,k)=>{if(vars&&vars[k]!=null)return String(vars[k]);if(k==='h')return honor();if(k==='u')return S.userName||'friend';return ''})}
+/* pick a line for the active persona; returns the raw tagged line ('' if none) */
+function LN(key,vars){const e=(PERS[curChar]||PERS.yellow)[key];return (e&&e.length)?fillVars(pick(e),vars):''}
+function parseTags(line){
+ let e=null,a=null;
+ const text=String(line||'').replace(/\[([a-z]+)\]/gi,(m,x)=>{x=x.toLowerCase();if(ACTS.includes(x)){if(!a)a=x;return ''}if(EMO[x]){if(!e)e=x;return ''}return m}).replace(/\s+/g,' ').trim();
+ return {text:text.replace(/^(\W*)([a-z])/,(m,a1,b1)=>a1+b1.toUpperCase()),emo:e,act:a};
+}
+const EMO_STYLE={happy:'up',excited:'up',laughing:'up',silly:'up',proud:'up',love:'up',wink:'up',grateful:'up',sad:'down',tired:'down',sleepy:'down',worried:'down',nervous:'down',scared:'down',smug:'dry',mischievous:'dry',annoyed:'dry',bored:'dry',cool:'dry',angry:'dry',confused:'ask',curious:'ask',surprised:'up'};
+function styleFor(emo,txt){
+ let s=EMO_STYLE[emo]||'';
+ if(/\?\s*$/.test(txt||'')&&s!=='dry')s='ask';
+ return s;
+}
+/* speak a (possibly tagged) line through the character's mouth with matching face + prosody */
+function speakLine(line,opt){
+ opt=opt||{};const T=parseTags(line);const sp=spoken(T.text);if(!sp)return false;
+ const emo=T.emo||opt.emo||null;
+ emoQ.push((emo||'')+'|'+(T.act||opt.act||''));
+ N({cmd:'speak',text:sp,style:styleFor(emo,sp)});return true;
+}
+
+/* ───────── session state (no quips, no banter, no sass) ───────── */
+let quips=0,lastPoke=0,lastUserAt=Date.now(),lastSaved=0,lastGapDays=0;
+function markSeen(){
+ lastUserAt=Date.now();
+ if(Date.now()-lastSaved>60000){lastSaved=Date.now();S.lastSeen=Date.now();N({cmd:'saveSettings',settings:{lastSeen:S.lastSeen}})}
+}
+function pokeSay(n){}
+function petSay(){}
+
+const T=(name,description,props,req)=>({type:'function',function:{name,description,parameters:{type:'object',properties:props||{},required:req||[]}}});
+const ty_=(t,d)=>{const o={type:t};if(d)o.description=d;return o};
+const s_=d=>ty_('string',d), n_=d=>ty_('number',d), b_=d=>ty_('boolean',d);
+const e_=(vals,d)=>{const o=ty_('string',d);o.enum=vals;return o};
+let T_MORE;
+const TOOLS=[
+ T('run_shell','Run a zsh command. cwd optional; background=true for long jobs.',{command:s_(),timeout:n_('seconds'),cwd:s_(),background:b_()},['command']),
+ T('run_python','Run Python 3 code; returns output.',{code:s_(),timeout:n_()},['code']),
+ T('applescript','Run AppleScript (or JXA). Prefer the dedicated tools when one exists.',{script:s_(),language:s_()},['script']),
+ T('open','Open an app by name, a file or folder path, or a URL/website. Instant. reveal=true shows it in Finder.',{target:s_(),reveal:b_()},['target']),
+ T('read_file','Read text, PDF, docx, rtf or html files; page and line ranges optional.',{path:s_(),max_chars:n_(),start_line:n_(),end_line:n_(),start_page:n_(),end_page:n_()},['path']),
+ T('write_file','Write or append text to a file.',{path:s_(),content:s_(),append:b_()},['path','content']),
+ T('list_dir','List a folder (depth 1-3, sort name|size|date).',{path:s_(),depth:n_(),sort:s_(),hidden:b_()},[]),
+ T('find_files','Spotlight file search. mode=name|content; type=pdf|image|doc|video|audio.',{query:s_(),folder:s_(),mode:s_(),type:s_(),limit:n_()},['query']),
+ T('web_search','Live web search that also reads the top pages. Use for anything current or uncertain.',{query:s_(),read_pages:n_('default 3'),site:s_(),recency:e_(['day','week','month','year'])},['query']),
+ T('fetch_url','Text of a web page or PDF. save_to=path downloads the file instead.',{url:s_(),save_to:s_(),max_chars:n_()},['url']),
+ T('weather','Weather and forecast. Blank location = where the user is.',{location:s_(),days:n_('1-7')},[]),
+ T('news','Top headlines, or news about a topic.',{topic:s_()},[]),
+ T('wiki','Wikipedia summary of a topic.',{topic:s_()},['topic']),
+ T('define','Dictionary definition of a word.',{word:s_()},['word']),
+ T('stock','Stock or crypto price (ticker like AAPL, BTC-USD, or a company name).',{symbol:s_()},['symbol']),
+ T('calc','Exact math (percent, powers, sqrt). Never do math in your head.',{expression:s_()},['expression']),
+ T('convert','Convert units or currency (10 miles to km, 100 USD to INR).',{value:n_(),from:s_(),to:s_()},['value','from','to']),
+ T('time_in','Current time in a city or timezone.',{place:s_()},['place']),
+ T('timer','Timers/reminders. action=set|list|cancel; seconds, minutes or at (5:30pm); label.',{action:e_(['set','list','cancel']),seconds:n_(),minutes:n_(),at:s_(),label:s_()},[]),
+ T('calendar','Calendar. action=today|upcoming|find|add. add: title, start ("tomorrow 3pm"), optional end/minutes/location.',{action:s_(),title:s_(),start:s_(),end:s_(),minutes:n_('duration'),days:n_(),query:s_(),location:s_(),notes:s_(),calendar:s_()},[]),
+ T('reminders','Reminders app. action=list|add|complete. add: title, optional due ("tomorrow 9am"), list.',{action:s_(),title:s_(),due:s_(),list:s_(),notes:s_()},[]),
+ T('notes','Notes. action=list|read|create|append|search.',{action:s_(),title:s_(),body:s_(),query:s_()},[]),
+ T('mail','Mail. action=unread|search|read|draft. draft opens a window for the user to send; never sends.',{action:s_(),query:s_(),id:s_(),to:s_(),subject:s_(),body:s_(),limit:n_()},[]),
+ T('messages','Send an iMessage (asks the user to confirm). to = number, email or contact name.',{to:s_(),text:s_()},['to','text']),
+ T('contacts','Look up a contact: phone numbers and emails.',{query:s_()},['query']),
+ T('music','Music/Spotify. action=play|pause|toggle|next|previous|now|volume|shuffle; play takes an optional query.',{action:s_(),query:s_(),level:n_('0-100'),app:s_()},[]),
+ T('apps','Apps/windows. action=list|frontmost|focus|quit|hide|windows|snap|minimize|fullscreen|close_window. snap where=left|right|top|bottom|full|center|topleft|topright|bottomleft|bottomright.',{action:s_(),app:s_(),where:s_()},[]),
+ T('system','Mac state. action=battery|wifi|network|volume|mute|unmute|dark_mode|sleep_display|lock|disk|memory|top|uptime|notify|settings.',{action:s_(),level:n_(),on:s_(),title:s_(),text:s_(),pane:s_()},['action']),
+ T('shortcuts','macOS Shortcuts. action=list|run, name, optional input text.',{action:s_(),name:s_(),input:s_()},[]),
+ T('briefing','Daily briefing data: weather, calendar, reminders, mail. Summarize it briefly.'),
+ T('look_at_screen','Capture the screen (screen recording) and look at it. Use for look at the screen / what is on my screen / read my screen.',{question:s_()},[]),
+ T('read_screen_text','OCR: return the exact text currently visible on screen.',{},[]),
+ T('find_on_screen','Find text on screen; returns click coordinates.',{text:s_()},['text']),
+ T('click_text','Click the on-screen text/button with this label (index=2 for the second match, double=true).',{text:s_(),index:n_(),double:b_()},['text']),
+ T('look_at_image','Look at an image file or PDF page (with OCR).',{path:s_(),question:s_()},['path']),
+ T('screenshot','Save a screenshot to a file (default Desktop).',{path:s_()},[]),
+ T('look_at_user','Take a webcam photo of the user and look at it. Use when the user says look, look at me, can you see me, what am I holding or wearing.',{question:s_()},[]),
+ T('safari','Drive Safari. action: open_url | search (text, engine=google|youtube|maps|amazon|wiki) | media (text=play|pause|mute|unmute|fullscreen|forward|back) | tabs | switch_tab (text=part of title) | close_tab (text=part of title) | page_text | elements | click | type | select | scroll | find | links | wait | url | back | forward | reload | run_js. Flow: open_url or search, elements, type/click, page_text.',{action:s_(),url:s_(),new_tab:b_(),id:s_(),selector:s_(),text:s_(),value:s_(),filter:s_(),submit:b_(),direction:s_(),code:s_(),window:n_(),tab:n_(),seconds:n_()},['action']),
+ T('clipboard','Get or set the clipboard (action: get or set).',{action:s_(),text:s_()},['action']),
+ T('selected_text','Get the text currently selected in the frontmost app.'),
+ T('type_text','Instantly type exactly this text into whatever app is focused. Use for any type X request. No confirmation needed.',{text:s_()},['text']),
+ T('press_key','Press a key with optional modifiers (command, option, control, shift).',{key:s_(),modifiers:{type:'array',items:{type:'string'}}},['key']),
+ T('click_at','Click screen coordinates.',{x:n_(),y:n_(),double:b_()},['x','y']),
+ T('confirm','Yes/no dialog. Use before deleting, moving, overwriting.',{question:s_()},['question']),
+ T('remember','Save a lasting fact about the user.',{fact:s_()},['fact']),
+ T('recall','Search everything remembered about the user.',{query:s_()},[]),
+ T('forget','Delete remembered facts containing this text.',{match:s_()},['match']),
+ T('get_time','Current date and time.'),
+ T('come_to_stage','Bring your avatar to the front of the screen.'),
+ T('go_idle','Send your avatar up to the notch.'),
+ T('open_chat','Open the chat panel.'),
+ T('spotify_screen','Black out the whole screen with the Spotify night-sky lyrics visualizer (constellation lyrics, several scenes, add-to-playlist button). Stays until the user presses fn or clicks.')
+];
+const GROUPS={
+ files:['read_file','write_file','list_dir','find_files','finder_selection','to_pdf','file_op'],
+ automation:['applescript','run_python','shortcuts'],
+ planner:['calendar','reminders','notes','mail','messages','contacts','briefing'],
+ screen:['find_on_screen','click_text','click_at','look_at_image','screenshot'],
+ browser:['safari'],
+ info:['weather','news','wiki','define','stock','time_in'],
+ orby:['come_to_stage','go_idle','open_chat','spotify_screen','get_time','forget']
+};
+const HINTS={
+ files:/\b(convert|move|copy|rename|trash|delete|selected|files?|folders?|documents?|pdf|docx?|downloads|desktop|read|write|save|find|list)\b/i,
+ automation:/\b(script|python|applescript|shortcuts?|automate|code)\b/i,
+ planner:/\b(calendar|events?|meetings?|schedule|remind\w*|notes?|e?mails?|inbox|messages?|imessage|text|contacts?|brief\w*|agenda|my day)\b/i,
+ screen:/\b(screen|click|screenshot|button|image|photo|picture)\b/i,
+ browser:/\b(safari|browser|tabs?|website|web ?page|page|site|log ?in|form)\b/i,
+ info:/\b(weather|forecast|rain|news|headlines|wiki\w*|who is|define|meaning|stock|price|time in)\b/i,
+ orby:/\b(stage|idle|sleep|chat|spotify|lyrics|forget)\b/i
+};
+TOOLS.push(T('finder_selection','Paths of the files currently selected in Finder. Use for \"this file\".'));
+TOOLS.push(T('to_pdf','Convert a document, text or image file to PDF next to the original. Blank path = the Finder selection.',{path:s_()},[]));
+TOOLS.push(T('file_op','Open, reveal, move, copy, rename or trash one file. destination = folder name (desktop, downloads, documents) or path, or the new name for rename.',{action:e_(['open','reveal','move','copy','rename','trash']),path:s_(),destination:s_()},['action','path']));
+T_MORE=T('more_tools','Load more tools when the one you need is not listed. group: files (read, write, find), automation (applescript, python, shortcuts), planner (calendar, reminders, notes, mail, messages, contacts), screen (click, screenshot, images), browser (safari), info (weather, news, wiki, define, stock), orby (app controls).',{group:e_(Object.keys(GROUPS))},['group']);
+TOOLS.push(T_MORE);
+const loaded=new Set();
+const GROUPED=new Set(Object.values(GROUPS).flat());
+let quick=false;
+const QUICK=new Set(['open','web_search','weather','calc','convert','timer','music','briefing']);
+const QUICK_RE=/^\s*(?:(?:hey|ok|okay)[, ]+)?quick(?:ly)?\b[\s,:.!-]*/i;
+const activeTools=()=>TOOLS.filter(t=>{const n=t.function.name;if(quick)return QUICK.has(n);return !GROUPED.has(n)||[...loaded].some(g=>GROUPS[g].includes(n))});
+const loadFor=text=>{for(const g in HINTS)if(HINTS[g].test(text))loaded.add(g)};
+const TOOLNAMES=new Set(TOOLS.map(t=>t.function.name));
+const ALIAS={search:'web_search',web:'web_search',google:'web_search',search_web:'web_search',web_search_tool:'web_search',browse:'fetch_url',fetch:'fetch_url',download:'fetch_url',download_file:'fetch_url',shell:'run_shell',bash:'run_shell',terminal:'run_shell',exec:'run_shell',command:'run_shell',python:'run_python',screenshot_screen:'look_at_screen',look_screen:'look_at_screen',see_screen:'look_at_screen',camera:'look_at_user',webcam:'look_at_user',browser:'safari',open_app:'open',launch:'open',keyboard:'type_text',type:'type_text',press:'press_key',timer_set:'timer',set_timer:'timer',alarm:'timer',time:'get_time',save_memory:'remember',
+ events:'calendar',calendar_events:'calendar',schedule:'calendar',reminder:'reminders',todo:'reminders',note:'notes',email:'mail',gmail:'mail',text:'messages',imessage:'messages',sms:'messages',send_message:'messages',contact:'contacts',
+ weather_forecast:'weather',forecast:'weather',headlines:'news',news_search:'news',wikipedia:'wiki',dictionary:'define',stocks:'stock',stock_price:'stock',crypto:'stock',calculator:'calc',math:'calc',convert_units:'convert',unit_convert:'convert',currency:'convert',world_clock:'time_in',timezone:'time_in',
+ play_music:'music',spotify:'music',music_control:'music',app:'apps',window:'apps',windows:'apps',window_manager:'apps',sys:'system',mac:'system',settings:'system',notify:'system',
+ find:'find_files',search_files:'find_files',locate:'find_files',spotlight:'find_files',click_on_text:'click_text',click_element:'click_text',click_button:'click_text',ocr:'read_screen_text',view_image:'look_at_image',look_at_file:'look_at_image',image:'look_at_image',
+ selection:'selected_text',get_selection:'selected_text',ask_user:'confirm',confirm_action:'confirm',shortcut:'shortcuts',daily_briefing:'briefing',morning_briefing:'briefing',search_memory:'recall'};
+function resolveTool(n){n=String(n||'').toLowerCase().replace(/[.\-\s]+/g,'_').replace(/^functions?_/,'');if(TOOLNAMES.has(n))return n;if(ALIAS[n])return ALIAS[n];return null}
+function fixArgs(name,a){
+ a=Object.assign({},a||{});
+ const first=(...ks)=>{for(const k of ks)if(a[k]!=null&&a[k]!=='')return a[k]};
+ const need=(k,...alts)=>{if(a[k]==null||a[k]===''){const v=first(...alts);if(v!=null)a[k]=v}};
+ switch(name){
+  case 'run_shell':need('command','cmd','script','code','text');break;
+  case 'run_python':need('code','script','command','text');break;
+  case 'applescript':need('script','code','command','text');break;
+  case 'open':need('target','app','url','path','name');break;
+  case 'web_search':need('query','q','search','text','keywords');break;
+  case 'fetch_url':need('url','link','page');break;
+  case 'type_text':need('text','content','string');break;
+  case 'press_key':need('key','keys','text');break;
+  case 'remember':need('fact','text','note','content');break;
+  case 'recall':need('query','text','match');break;
+  case 'forget':need('match','fact','text');break;
+  case 'read_file':case 'list_dir':need('path','file','dir','directory');break;
+  case 'write_file':need('path','file','filename');need('content','text','data');break;
+  case 'find_files':need('query','name','q','text','keyword');break;
+  case 'weather':need('location','city','place','query');break;
+  case 'news':need('topic','query','q');break;
+  case 'wiki':need('topic','query','title','q');break;
+  case 'define':need('word','term','query');break;
+  case 'stock':need('symbol','ticker','query','name');break;
+  case 'calc':need('expression','expr','query','text','input','formula');break;
+  case 'convert':need('value','amount','number');need('from','from_unit','unit','source');need('to','to_unit','target');break;
+  case 'time_in':need('place','city','location','timezone','query');break;
+  case 'timer':if(!a.action)a.action=(a.seconds||a.minutes||a.at||a.hours)?'set':'list';if(a.hours&&!a.minutes)a.minutes=+a.hours*60;need('label','name','text','message');break;
+  case 'calendar':if(!a.action)a.action=a.title?'add':(a.query?'find':'today');need('title','name','summary','event');need('start','when','date','time');need('query','text','q');break;
+  case 'reminders':if(!a.action)a.action=a.title?'add':'list';need('title','name','text','task');need('due','when','date','time');break;
+  case 'notes':if(!a.action)a.action=a.body?'create':(a.query?'search':'list');need('title','name');need('body','text','content');need('query','text','q');break;
+  case 'mail':if(!a.action)a.action=a.to?'draft':(a.query?'search':'unread');need('body','text','content','message');break;
+  case 'messages':need('to','recipient','contact','number','phone');need('text','message','body','content');break;
+  case 'contacts':need('query','name','text');break;
+  case 'music':if(!a.action)a.action=a.query?'play':'toggle';need('query','song','artist','playlist','text');if(a.action==='resume')a.action='play';if(a.action==='skip')a.action='next';if(a.action==='prev')a.action='previous';if(a.action==='now_playing'||a.action==='current')a.action='now';break;
+  case 'apps':if(!a.action)a.action=a.where?'snap':(a.app?'focus':'list');need('app','name','target');if(a.action==='move'||a.action==='tile'||a.action==='resize')a.action='snap';break;
+  case 'system':need('action','command');if(a.action==='sleep')a.action='sleep_display';if(a.action==='cpu'||a.action==='ram')a.action='memory';if(a.action==='notification')a.action='notify';break;
+  case 'shortcuts':if(!a.action)a.action=a.name?'run':'list';break;
+  case 'look_at_image':need('path','file','image');break;
+  case 'click_text':case 'find_on_screen':need('text','label','target','query');break;
+  case 'confirm':need('question','text','message','prompt');break;
+  case 'safari':{
+   if(!a.action)a.action=a.url?'open_url':((a.text&&!a.id)?'click':'page_text');
+   const m={open:'open_url',navigate:'open_url',goto:'open_url',go:'open_url',read:'page_text',get_text:'page_text',text:'page_text',list:'elements',find_elements:'elements',fill:'type',input:'type',write:'type',list_tabs:'tabs',search_tabs:'tabs',search:'find',find_text:'find',get_url:'url',current_url:'url',wait_for:'wait',list_links:'links',dropdown:'select'};
+   if(m[a.action])a.action=m[a.action]; break}
+ }
+ return a;
+}
+function validate(name,a){const t=TOOLS.find(t=>t.function.name===name);const miss=(t.function.parameters.required||[]).filter(k=>a[k]==null||a[k]==='');return miss.length?`Missing required argument(s): ${miss.join(', ')}. Call ${name} again including them.`:null}
+
+/* ───────── tool plumbing ───────── */
+const unwrapSh=t=>String(t||'').replace(/^exit -?\d+\n?/,'').replace(/\nstderr:\n[\s\S]*$/,'').trim();
+const shOut=async(cmd,t)=>unwrapSh((await native('run_shell',{command:cmd,timeout:t||30})).text);
+const pyOut=async(code,t)=>unwrapSh((await native('run_python',{code,timeout:t||40})).text);
+const osaRun=async(lines,argv,lang,t)=>String((await native('_osa',{script:Array.isArray(lines)?lines.join('\n'):lines,argv:(argv||[]).map(String),language:lang||'',timeout:t||40})).text||'');
+const pathq=p=>{p=String(p||'~');return p.charAt(0)==='~'?'"$HOME"'+shq(p.slice(1)):shq(p)};
+function osaFix(t,app){
+ t=String(t||'');if(!/^AppleScript error/i.test(t))return t;
+ const who=app||'that app';
+ if(/-1743|not authorized|not allowed/i.test(t))return `AppleScript error: macOS blocked Orby from controlling ${who}. Open System Settings > Privacy & Security > Automation, switch ${who} on under Orby, then ask again.`;
+ if(/-1712|timed out/i.test(t))return `AppleScript error: ${who} took too long to answer. Try again in a moment.`;
+ if(/-1728|can.t get/i.test(t))return `AppleScript error: couldn't find that item in ${who}. (${t.replace(/^AppleScript error:\s*/i,'').slice(0,140)})`;
+ if(/-600|isn.t running/i.test(t))return `AppleScript error: ${who} isn't running.`;
+ return t;
+}
+const JSONfetch=async(url)=>{try{const r=await native('fetch_url',{url,max_chars:40000});const t=String(r.text||'');const i=t.search(/[\[{]/);return i<0?null:JSON.parse(t.slice(i))}catch(e){return null}};
+const dparts=d=>[d.getFullYear(),d.getMonth()+1,d.getDate(),d.getHours(),d.getMinutes()];
+const AS_HELP=['on pad(n)','return text -2 thru -1 of ("0" & (n as text))','end pad',
+ 'on fmt(d)','return ((year of d) as text) & "-" & my pad((month of d) as integer) & "-" & my pad(day of d) & " " & my pad(hours of d) & ":" & my pad(minutes of d)','end fmt',
+ 'on mk(y, mo, dd, hh, mm)','set d to current date','set day of d to 1','set year of d to y','set month of d to mo','set day of d to dd','set hours of d to hh','set minutes of d to mm','set seconds of d to 0','return d','end mk'];
+const argvDate=i=>`my mk((item ${i} of argv) as integer, (item ${i+1} of argv) as integer, (item ${i+2} of argv) as integer, (item ${i+3} of argv) as integer, (item ${i+4} of argv) as integer)`;
+const dayName=d=>d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+const clock=d=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const parseStamp=s=>{const m=String(s).match(/(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/);return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null};
+
+/* ───────── calendar ───────── */
+async function t_calendar(a){
+ const act=String(a.action||'today').toLowerCase();
+ if(act==='calendars'){const r=await osaRun('tell application "Calendar" to return name of calendars',[],'');return {text:osaFix(r,'Calendar')}}
+ if(act==='add'||act==='create'){
+  const sd=parseWhen(a.start);if(!sd)return {text:'I could not understand the start time. Use something like "tomorrow 3pm" or "2026-11-20 15:00".'};
+  let ed=a.end?parseWhen(a.end,sd):null;if(!ed||ed<=sd)ed=new Date(sd.getTime()+(+a.minutes||60)*6e4);
+  if(!a.title)return {text:'Missing required argument(s): title.'};
+  const lines=[...AS_HELP,'on run argv','set ttl to item 1 of argv',`set sd to ${argvDate(2)}`,`set ed to ${argvDate(7)}`,'set loc to item 12 of argv','set nts to item 13 of argv','set calName to item 14 of argv',
+   'tell application "Calendar"','set cal to missing value','if calName is not "" then','try','set cal to first calendar whose name is calName','end try','end if',
+   'if cal is missing value then','repeat with c in calendars','try','if writable of c then','set cal to c','exit repeat','end if','end try','end repeat','end if',
+   'if cal is missing value then return "No writable calendar found."',
+   'tell cal to make new event with properties {summary:ttl, start date:sd, end date:ed, location:loc, description:nts}',
+   'return "Added \\"" & ttl & "\\" to " & (name of cal) & " on " & my fmt(sd)','end tell','end run'];
+  const r=await osaRun(lines,[a.title,...dparts(sd),...dparts(ed),a.location||'',a.notes||'',a.calendar||''],'',45);
+  return {text:osaFix(r,'Calendar')};
+ }
+ let d1=new Date(),d2;const now=new Date();
+ if(act==='today'){d1=new Date(now.getFullYear(),now.getMonth(),now.getDate());d2=addDays(d1,1)}
+ else if(act==='upcoming'||act==='find'||act==='list'){d1=now;d2=addDays(now,Math.max(1,Math.min(60,+a.days||(act==='find'?30:7))))}
+ else return {text:'Unknown calendar action. Use today, upcoming, find, add or calendars.'};
+ const ib=await shOut('command -v icalBuddy || ls /opt/homebrew/bin/icalBuddy /usr/local/bin/icalBuddy 2>/dev/null | head -1',8);
+ if(/icalBuddy/.test(ib)&&act!=='find'){
+  const n=Math.round((d2-d1)/864e5);const bin=ib.split('\n')[0];
+  const o=await shOut(`${shq(bin)} -n -nc -ea -iep "title,datetime,location" ${act==='today'?'eventsToday':'eventsToday+'+(n-1)}`,20);
+  return {text:o||'No events.'};
+ }
+ const lines=[...AS_HELP,'on run argv',`set d1 to ${argvDate(1)}`,`set d2 to ${argvDate(6)}`,'set out to ""',
+  'tell application "Calendar"','repeat with c in calendars','try','set evs to (every event of c whose start date >= d1 and start date < d2)','repeat with e in evs',
+  'set tt to ""','try','set tt to summary of e','end try','set loc to ""','try','if location of e is not missing value then set loc to location of e','end try',
+  'set out to out & my fmt(start date of e) & "|" & my fmt(end date of e) & "|" & tt & "|" & loc & "|" & (name of c) & "|" & (allday event of e) & linefeed',
+  'end repeat','end try','end repeat','end tell','return out','end run'];
+ const r=await osaRun(lines,[...dparts(d1),...dparts(d2)],'',60);
+ if(/^AppleScript error/i.test(r))return {text:osaFix(r,'Calendar')};
+ let ev=r.split('\n').map(l=>l.split('|')).filter(p=>p.length>=6).map(p=>({s:parseStamp(p[0]),e:parseStamp(p[1]),t:p[2],l:p[3],c:p[4],ad:p[5]==='true'})).filter(x=>x.s);
+ if(act==='find'&&a.query){const q=String(a.query).toLowerCase();ev=ev.filter(x=>(x.t+' '+x.l).toLowerCase().includes(q))}
+ ev.sort((x,y)=>x.s-y.s);
+ if(!ev.length)return {text:act==='today'?'Nothing on the calendar today.':'No events found in that range.'};
+ return {text:ev.slice(0,40).map(x=>(x.ad?dayName(x.s)+' (all day)':dayName(x.s)+' '+clock(x.s)+(x.e?'-'+clock(x.e):''))+'  '+x.t+(x.l?' @ '+x.l:'')).join('\n')};
+}
+/* ───────── reminders ───────── */
+async function t_reminders(a){
+ const act=String(a.action||'list').toLowerCase();
+ if(act==='lists'){return {text:osaFix(await osaRun('tell application "Reminders" to return name of lists',[],''),'Reminders')}}
+ if(act==='add'||act==='create'){
+  if(!a.title)return {text:'Missing required argument(s): title.'};
+  const dd=a.due?parseWhen(a.due):null;
+  const lines=[...AS_HELP,'on run argv','set ttl to item 1 of argv','set nts to item 2 of argv','set lname to item 3 of argv','set hasDue to item 4 of argv',
+   'tell application "Reminders"','set theList to missing value','if lname is not "" then','try','set theList to first list whose name is lname','end try','end if',
+   'if theList is missing value then','try','set theList to default list','on error','set theList to first list','end try','end if',
+   'if hasDue is "1" then',`set dd to ${argvDate(5)}`,'tell theList to make new reminder with properties {name:ttl, body:nts, due date:dd}','else','tell theList to make new reminder with properties {name:ttl, body:nts}','end if',
+   'return "Added reminder \\"" & ttl & "\\" to " & (name of theList)','end tell','end run'];
+  const r=await osaRun(lines,[a.title,a.notes||'',a.list||'',dd?'1':'0',...(dd?dparts(dd):[0,0,0,0,0])],'',45);
+  return {text:osaFix(r,'Reminders')+(dd?' (due '+fmtStamp(dd)+')':'')};
+ }
+ if(act==='complete'||act==='done'){
+  if(!a.title)return {text:'Missing required argument(s): title.'};
+  const lines=['on run argv','set q to item 1 of argv','tell application "Reminders"','set found to missing value','repeat with l in lists','try','set rs to (reminders of l whose completed is false and name contains q)',
+   'if (count of rs) > 0 then','set found to item 1 of rs','exit repeat','end if','end try','end repeat','if found is missing value then return "No open reminder matching " & q','set completed of found to true','return "Completed: " & (name of found)','end tell','end run'];
+  return {text:osaFix(await osaRun(lines,[a.title],'',45),'Reminders')};
+ }
+ const lines=[...AS_HELP,'on run argv','set lname to item 1 of argv','set lim to (item 2 of argv) as integer','set out to ""','set n to 0','tell application "Reminders"','repeat with l in lists','try',
+  'if lname is "" or (name of l) is lname then','repeat with r in (reminders of l whose completed is false)','set n to n + 1','if n > lim then exit repeat','set dd to ""','try',
+  'if due date of r is not missing value then set dd to my fmt(due date of r)','end try','set out to out & (name of r) & "|" & dd & "|" & (name of l) & linefeed','end repeat','end if','end try','end repeat','return out','end tell','end run'];
+ const r=await osaRun(lines,[a.list||'',25],'',60);
+ if(/^AppleScript error/i.test(r))return {text:osaFix(r,'Reminders')};
+ const items=r.split('\n').map(l=>l.split('|')).filter(p=>p.length>=3&&p[0]);
+ if(!items.length)return {text:'No open reminders.'};
+ items.sort((x,y)=>(x[1]||'9999').localeCompare(y[1]||'9999'));
+ return {text:items.map(p=>'- '+p[0]+(p[1]?'  (due '+p[1]+')':'')+'  ['+p[2]+']').join('\n')};
+}
+/* ───────── notes ───────── */
+const htmlEsc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const toHtml=s=>String(s||'').split('\n').map(l=>'<div>'+(htmlEsc(l)||'<br>')+'</div>').join('');
+async function t_notes(a){
+ const act=String(a.action||'list').toLowerCase();
+ if(act==='create'){
+  if(!a.title&&!a.body)return {text:'Missing required argument(s): title or body.'};
+  const html='<div><h1>'+htmlEsc(a.title||String(a.body).split('\n')[0].slice(0,60))+'</h1></div>'+(a.title?toHtml(a.body):toHtml(String(a.body).split('\n').slice(1).join('\n')));
+  const r=await osaRun(['on run argv','tell application "Notes"','make new note with properties {body:(item 1 of argv)}','return "Created note."','end tell','end run'],[html],'',40);
+  return {text:osaFix(r,'Notes')};
+ }
+ if(act==='append'){
+  if(!a.title||!a.body)return {text:'Missing required argument(s): title, body.'};
+  const r=await osaRun(['on run argv','tell application "Notes"','set nt to first note whose name contains (item 1 of argv)','set body of nt to (body of nt) & (item 2 of argv)','return "Added to " & (name of nt)','end tell','end run'],[a.title,toHtml(a.body)],'',40);
+  return {text:/-1728|Can.t get/i.test(r)?'No note found matching "'+a.title+'".':osaFix(r,'Notes')};
+ }
+ if(act==='read'){
+  if(!a.title&&!a.query)return {text:'Missing required argument(s): title.'};
+  const r=await osaRun(['on run argv','tell application "Notes"','set nt to first note whose name contains (item 1 of argv)','return (name of nt) & linefeed & (plaintext of nt)','end tell','end run'],[a.title||a.query],'',40);
+  return {text:/-1728|Can.t get/i.test(r)?'No note found matching "'+(a.title||a.query)+'".':osaFix(clip(r,6000),'Notes')};
+ }
+ if(act==='search'){
+  const r=await osaRun([...AS_HELP,'on run argv','set q to item 1 of argv','set out to ""','set n to 0','tell application "Notes"','repeat with nt in (notes whose name contains q or body contains q)','set n to n + 1','if n > 15 then exit repeat',
+   'set out to out & (name of nt) & "|" & my fmt(modification date of nt) & linefeed','end repeat','return out','end tell','end run'],[a.query||a.title||''],'',50);
+  return {text:r.trim()?osaFix(r.split('\n').map(l=>'- '+l.replace('|','  (')+(l.includes('|')?')':'')).join('\n'),'Notes'):'No matching notes.'};
+ }
+ const r=await osaRun([...AS_HELP,'on run argv','set out to ""','set n to 0','tell application "Notes"','repeat with nt in notes','set n to n + 1','if n > 20 then exit repeat','set out to out & (name of nt) & "|" & my fmt(modification date of nt) & linefeed','end repeat','return out','end tell','end run'],[],'',40);
+ return {text:r.trim()?osaFix(r.split('\n').map(l=>'- '+l.replace('|','  (')+(l.includes('|')?')':'')).join('\n'),'Notes'):'No notes found.'};
+}
+/* ───────── contacts / mail / messages ───────── */
+async function t_contacts(a){
+ const r=await osaRun(['on run argv','set q to item 1 of argv','set out to ""','set n to 0','tell application "Contacts"','repeat with p in (people whose name contains q)','set n to n + 1','if n > 5 then exit repeat','set ln to name of p',
+  'repeat with ph in phones of p','set ln to ln & " | " & (value of ph)','end repeat','repeat with em in emails of p','set ln to ln & " | " & (value of em)','end repeat','set out to out & ln & linefeed','end repeat','return out','end tell','end run'],[a.query],'',40);
+ return {text:/^AppleScript error/i.test(r)?osaFix(r,'Contacts'):(r.trim()||'No contact found matching "'+a.query+'".')};
+}
+async function t_mail(a){
+ const act=String(a.action||'unread').toLowerCase(),lim=Math.min(20,+a.limit||8);
+ if(act==='draft'||act==='compose'){
+  const to=String(a.to||'').split(/[,;]\s*/).filter(Boolean);
+  const r=await osaRun(['on run argv','tell application "Mail"','set msg to make new outgoing message with properties {subject:(item 1 of argv), content:(item 2 of argv), visible:true}',
+   'repeat with i from 3 to (count of argv)','tell msg to make new to recipient at end of to recipients with properties {address:(item i of argv)}','end repeat','activate','return "Draft is open in Mail. Review it and press Send."','end tell','end run'],[a.subject||'',a.body||'',...to],'',40);
+  return {text:osaFix(r,'Mail')};
+ }
+ if(act==='read'){
+  if(!a.id)return {text:'Missing required argument(s): id (from the unread or search list).'};
+  const r=await osaRun(['on run argv','tell application "Mail"','set m to first message of inbox whose id is ((item 1 of argv) as integer)','return "From: " & (sender of m) & linefeed & "Subject: " & (subject of m) & linefeed & linefeed & (content of m)','end tell','end run'],[a.id],'',40);
+  return {text:osaFix(clip(r,5000),'Mail')};
+ }
+ const flt=act==='search'?'(messages of inbox whose subject contains q or sender contains q)':'(messages of inbox whose read status is false)';
+ const r=await osaRun([...AS_HELP,'on run argv','set q to item 1 of argv','set lim to (item 2 of argv) as integer','set out to ""','set n to 0','tell application "Mail"',
+  act==='search'?'set out to ""':'set out to "Unread: " & (unread count of inbox) & linefeed',`repeat with m in ${flt}`,'set n to n + 1','if n > lim then exit repeat',
+  'set out to out & (id of m) & "|" & (sender of m) & "|" & (subject of m) & "|" & my fmt(date received of m) & linefeed','end repeat','return out','end tell','end run'],[a.query||'',lim],'',60);
+ if(/^AppleScript error/i.test(r))return {text:osaFix(r,'Mail')};
+ const rows=r.split('\n').map(l=>l.split('|'));const head=rows[0]&&rows[0].length===1&&/^Unread/.test(rows[0][0])?rows.shift()[0]:'';
+ const body=rows.filter(p=>p.length>=4).map(p=>`[${p[0]}] ${p[3]}  ${p[1].replace(/<.*>/,'').trim()}: ${p[2]}`).join('\n');
+ return {text:(head?head+'\n':'')+(body||(act==='search'?'No matching mail.':'No unread mail.'))};
+}
+async function t_messages(a){
+ let to=String(a.to||'').trim();const text=String(a.text||'');
+ if(!to||!text)return {text:'Missing required argument(s): to, text.'};
+ if(!/^[+\d][\d\s().-]{5,}$/.test(to)&&!/@/.test(to)){
+  const c=await t_contacts({query:to});const found=c.text.split('\n').filter(l=>l.includes('|'));
+  if(!found.length)return {text:`I couldn't find "${to}" in Contacts. Give me a phone number or email.`};
+  if(found.length>1)return {text:'Several contacts match. Which one?\n'+found.join('\n')};
+  const parts=found[0].split(' | ').slice(1);const pick1=parts.find(x=>/^[+\d]/.test(x.trim()))||parts[0];
+  if(!pick1)return {text:'That contact has no phone number or email.'};
+  to=pick1.trim();
+ }
+ const ok=await native('_confirm',{text:`Send this iMessage to ${to}?\n\n${text}`});
+ if(!/yes/i.test(ok.text||''))return {text:'The user said no, so nothing was sent.'};
+ const r=await osaRun(['on run argv','set t to item 1 of argv','set m to item 2 of argv','tell application "Messages"','try','set svc to 1st service whose service type = iMessage','set bud to buddy t of svc','send m to bud','return "Sent."','on error e1','try',
+  'set acct to 1st account whose service type = iMessage','send m to participant t of acct','return "Sent."','on error e2','return "Could not send: " & e1','end try','end try','end tell','end run'],[to,text],'',40);
+ return {text:osaFix(r,'Messages')};
+}
+/* ───────── music ───────── */
+async function pickPlayer(pref){
+ if(pref&&/spot/i.test(pref))return 'Spotify';if(pref&&/music|apple/i.test(pref))return 'Music';
+ const sh=async c=>/true/.test(String((await native('run_shell',{command:c+' && echo true || echo false'})).text||''));
+ if(await sh('pgrep -x Spotify >/dev/null'))return 'Spotify';
+ if(await sh('pgrep -x Music >/dev/null'))return 'Music';
+ if(await sh('test -d /Applications/Spotify.app -o -d "$HOME/Applications/Spotify.app"'))return 'Spotify';
+ return 'Music';
+}
+/* find a real Spotify URI for a search so "play X" actually plays it (no API key needed) */
+async function spotifyUri(q){
+ const kind=/\bplaylist\b/i.test(q)?'playlist':/\balbum\b/i.test(q)?'album':/\b(artist|band)\b/i.test(q)?'artist':'track';
+ const clean=q.replace(/\b(playlist|album|artist|band|song|track)\b/ig,' ').replace(/\s+/g,' ').trim()||q;
+ try{
+  const r=await native('web_search',{query:'open.spotify.com '+kind+' '+clean,read_pages:0,results:8});
+  const txt=String(r.text||'');const re=/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|artist)\/([A-Za-z0-9]{22})/gi;let m,first=null;
+  while((m=re.exec(txt))){const u='spotify:'+m[1].toLowerCase()+':'+m[2];if(m[1].toLowerCase()===kind)return u;if(!first)first=u}
+  return first;
+ }catch(e){return null}
+}
+async function t_music(a){
+ const app=await pickPlayer(a.app),act=String(a.action||'toggle').toLowerCase(),q=String(a.query||'').trim();
+ const tell=body=>osaRun([`tell application "${app}"`,...body,'end tell'],[],'',30);
+ const fix=r=>osaFix(r,app);
+ const nowS=['if player state is stopped then return "Nothing is playing."','return (name of current track) & " by " & (artist of current track) & " [" & (player state as text) & "]"'];
+ switch(act){
+  case 'pause':return {text:fix(await tell(['pause','return "Paused."']))};
+  case 'toggle':case 'playpause':return {text:fix(await tell(['playpause',...nowS]))};
+  case 'next':return {text:fix(await tell(['next track','delay 0.4',...nowS]))};
+  case 'previous':return {text:fix(await tell(['previous track','delay 0.4',...nowS]))};
+  case 'now':return {text:fix(await tell(nowS))};
+  case 'volume':{const v=Math.max(0,Math.min(100,Math.round(+a.level)));if(isNaN(v))return {text:'Missing required argument(s): level.'};return {text:fix(await tell([`set sound volume to ${v}`,`return "${app} volume ${v}."`]))}}
+  case 'shuffle':{const on=!/^(off|false|no)$/i.test(String(a.on==null?'on':a.on));return {text:fix(await tell([app==='Spotify'?`set shuffling to ${on}`:`set shuffle enabled to ${on}`,`return "Shuffle ${on?'on':'off'}."`]))}}
+  case 'play':default:{
+   if(!q)return {text:fix(await tell(['play',...nowS]))};
+   if(app==='Spotify'){const uri=await spotifyUri(q);if(uri){const pr=await tell([`play track "${uri}"`,'delay 1',...nowS]);if(!/^AppleScript error/i.test(pr))return {text:pr};if(/-1743|not authorized|not allowed/i.test(pr))return {text:fix(pr)}}
+    await osaRun(['on run argv','open location ("spotify:search:" & (item 1 of argv))','end run'],[q],'',15);return {text:'Spotify cannot start a search result by itself, so I opened the search for "'+q+'". Click the one you want.'}}
+   const wantPl=/playlist/i.test(q),clean=q.replace(/\bplaylist\b/ig,'').trim();
+   const r=await osaRun(['on run argv','set q to item 1 of argv','set wantPl to (item 2 of argv) is "1"','tell application "Music"',
+    'if wantPl then','try','set pl to first playlist whose name contains q','play pl','return "Playing playlist " & (name of pl)','end try','end if',
+    'set res to (every track of library playlist 1 whose name contains q or artist contains q or album contains q)','if (count of res) > 0 then','play item 1 of res','return "Playing " & (name of current track) & " by " & (artist of current track)','end if',
+    'try','set pl to first playlist whose name contains q','play pl','return "Playing playlist " & (name of pl)','end try','return "NOTFOUND"','end tell','end run'],[clean,wantPl?'1':'0'],'',40);
+   if(/NOTFOUND/.test(r)){await native('open',{target:'https://music.apple.com/search?term='+encodeURIComponent(clean)});return {text:`"${clean}" is not in your library, so I opened Apple Music search in the browser.`}}
+   return {text:fix(r)};
+  }
+ }
+}
+/* ───────── apps & windows ───────── */
+const JXA_SCREEN="ObjC.import('AppKit');var s=$.NSScreen.screens.objectAtIndex(0);var f=s.visibleFrame,F=s.frame;JSON.stringify([Math.round(f.origin.x),Math.round(F.size.height-(f.origin.y+f.size.height)),Math.round(f.size.width),Math.round(f.size.height)])";
+function snapRect(w,r){
+ const [x,y,W,H]=r,hw=Math.round(W/2),hh=Math.round(H/2);w=String(w||'full').toLowerCase().replace(/[\s_-]/g,'');
+ const m={left:[x,y,hw,H],right:[x+hw,y,hw,H],top:[x,y,W,hh],bottom:[x,y+hh,W,hh],full:[x,y,W,H],maximize:[x,y,W,H],max:[x,y,W,H],fullscreen:[x,y,W,H],
+  center:[x+Math.round(W*.15),y+Math.round(H*.1),Math.round(W*.7),Math.round(H*.8)],centre:null,topleft:[x,y,hw,hh],topright:[x+hw,y,hw,hh],bottomleft:[x,y+hh,hw,hh],bottomright:[x+hw,y+hh,hw,hh],
+  lefthalf:[x,y,hw,H],righthalf:[x+hw,y,hw,H],lefttwothirds:[x,y,Math.round(W*2/3),H],righttwothirds:[x+Math.round(W/3),y,Math.round(W*2/3),H]};
+ m.centre=m.center;return m[w]||null;
+}
+async function t_apps(a){
+ const act=String(a.action||'list').toLowerCase(),app=String(a.app||'').trim();
+ const needApp=()=>app?null:{text:'Missing required argument(s): app.'};
+ const SE=(body)=>osaRun(['on run argv','tell application "System Events"','tell process (item 1 of argv)',...body,'end tell','end tell','end run'],[app],'',25);
+ switch(act){
+  case 'list':{const r=await osaRun('tell application "System Events" to return name of (every process whose background only is false)',[],'',20);return {text:osaFix(r,'System Events')}}
+  case 'frontmost':{const r=await osaRun(['tell application "System Events"','set p to first application process whose frontmost is true','set t to ""','try','set t to name of front window of p','end try','return (name of p) & " | " & t','end tell'],[],'',15);return {text:osaFix(r,'System Events')}}
+  case 'focus':case 'activate':case 'switch':{const n=needApp();if(n)return n;return {text:osaFix(await osaRun(['on run argv','tell application (item 1 of argv) to activate','return "Focused " & (item 1 of argv)','end run'],[app],'',15),app)}}
+  case 'quit':{const n=needApp();if(n)return n;return {text:osaFix(await osaRun(['on run argv','tell application (item 1 of argv) to quit','return "Quit " & (item 1 of argv)','end run'],[app],'',15),app)}}
+  case 'hide':{const n=needApp();if(n)return n;return {text:osaFix(await osaRun(['on run argv','tell application "System Events" to set visible of process (item 1 of argv) to false','return "Hid " & (item 1 of argv)','end run'],[app],'',15),'System Events')}}
+  case 'windows':{const n=needApp();if(n)return n;
+   const r=await SE(['set out to ""','repeat with w in windows','try','set p to position of w','set s to size of w','set out to out & (name of w) & " | at " & (item 1 of p) & "," & (item 2 of p) & " size " & (item 1 of s) & "x" & (item 2 of s) & linefeed','end try','end repeat','return out']);
+   return {text:/^AppleScript error/i.test(r)?osaFix(r,'System Events'):(r||'No windows.')}}
+  case 'snap':case 'move':case 'resize':{
+   const n=needApp();if(n)return n;
+   let rr;try{rr=JSON.parse(await osaRun(JXA_SCREEN,[],'JavaScript',15))}catch(e){return {text:'Could not read the screen size.'}}
+   const t=snapRect(a.where,rr);if(!t)return {text:'Unknown position. Use left, right, top, bottom, full, center, topleft, topright, bottomleft or bottomright.'};
+   await osaRun(['on run argv','tell application (item 1 of argv) to activate','end run'],[app],'',15);await sleep(250);
+   const r=await osaRun(['on run argv','tell application "System Events"','tell process (item 1 of argv)','set position of window 1 to {(item 2 of argv) as integer, (item 3 of argv) as integer}','set size of window 1 to {(item 4 of argv) as integer, (item 5 of argv) as integer}','end tell','end tell','return "Moved " & (item 1 of argv)','end run'],[app,...t],'',20);
+   return {text:/^AppleScript error/i.test(r)?osaFix(r,'System Events')+' (window control also needs Accessibility permission)':r};}
+  case 'minimize':{const n=needApp();if(n)return n;return {text:osaFix(await SE(['set value of attribute "AXMinimized" of window 1 to true','return "Minimized."']),'System Events')}}
+  case 'fullscreen':{const n=needApp();if(n)return n;return {text:osaFix(await SE(['set value of attribute "AXFullScreen" of window 1 to true','return "Fullscreen."']),'System Events')}}
+  case 'close_window':{const n=needApp();if(n)return n;return {text:osaFix(await SE(['click (first button of window 1 whose subrole is "AXCloseButton")','return "Closed the window."']),'System Events')}}
+ }
+ return {text:'Unknown apps action. Use list, frontmost, focus, quit, hide, windows, snap, minimize, fullscreen or close_window.'};
+}
+/* ───────── system ───────── */
+const PANES={wifi:'com.apple.wifi-settings-extension',network:'com.apple.Network-Settings.extension',bluetooth:'com.apple.BluetoothSettings',sound:'com.apple.Sound-Settings.extension',displays:'com.apple.Displays-Settings.extension',battery:'com.apple.Battery-Settings.extension',notifications:'com.apple.Notifications-Settings.extension',privacy:'com.apple.settings.PrivacySecurity.extension',keyboard:'com.apple.Keyboard-Settings.extension',trackpad:'com.apple.Trackpad-Settings.extension'};
+async function t_system(a){
+ const act=String(a.action||'').toLowerCase();
+ switch(act){
+  case 'battery':return {text:await shOut('pmset -g batt',10)};
+  case 'wifi':{const w=await shOut('networksetup -getairportnetwork en0 2>&1',8);const ip=await shOut('ipconfig getifaddr en0 2>/dev/null',5);return {text:w+(ip?'\nLocal IP: '+ip:'')}}
+  case 'network':{const ip=await shOut('ipconfig getifaddr en0 2>/dev/null',5);const pub=await shOut('curl -s -m 5 https://api.ipify.org',9);const w=await shOut('networksetup -getairportnetwork en0 2>&1',8);return {text:w+'\nLocal IP: '+(ip||'unknown')+'\nPublic IP: '+(pub||'unknown')}}
+  case 'volume':{
+   if(a.level!=null&&a.level!==''){const v=Math.max(0,Math.min(100,Math.round(+a.level)));await osaRun(`set volume output volume ${v}`,[],'',10);return {text:'Volume set to '+v+'.'}}
+   return {text:'Output volume: '+await osaRun('return output volume of (get volume settings)',[],'',10)}}
+  case 'mute':await osaRun('set volume with output muted',[],'',10);return {text:'Muted.'};
+  case 'unmute':await osaRun('set volume without output muted',[],'',10);return {text:'Unmuted.'};
+  case 'dark_mode':{const on=String(a.on==null?'toggle':a.on).toLowerCase();
+   const v=/^(on|true|yes|dark)$/.test(on)?'true':/^(off|false|no|light)$/.test(on)?'false':'(not dark mode)';
+   const r=await osaRun(`tell application "System Events" to tell appearance preferences to set dark mode to ${v}`,[],'',15);
+   return {text:/^AppleScript error/i.test(r)?osaFix(r,'System Events'):'Appearance changed.'}}
+  case 'sleep_display':await shOut('pmset displaysleepnow',8);return {text:'Display going to sleep.'};
+  case 'lock':{const r=await osaRun('tell application "System Events" to keystroke "q" using {control down, command down}',[],'',10);return {text:/^AppleScript error/i.test(r)?osaFix(r,'System Events'):'Locking the screen.'}}
+  case 'disk':return {text:await shOut('df -H /System/Volumes/Data 2>/dev/null | tail -1 || df -H / | tail -1',10)};
+  case 'memory':return {text:await shOut("top -l 1 -n 0 | egrep 'CPU usage|PhysMem|Load Avg'",20)};
+  case 'top':return {text:await shOut('ps -Aceo pcpu,pmem,comm -r | head -8',10)};
+  case 'uptime':return {text:await shOut('uptime',5)};
+  case 'notify':{const r=await osaRun(['on run argv','display notification (item 1 of argv) with title (item 2 of argv)','end run'],[a.text||a.title||'Hello',a.title||'Orby'],'',10);return {text:/^AppleScript error/i.test(r)?r:'Notification sent.'}}
+  case 'settings':{const id=PANES[String(a.pane||'').toLowerCase()];await shOut(id?`open 'x-apple.systempreferences:${id}'`:"open -a 'System Settings' || open -a 'System Preferences'",10);return {text:'Opened settings'+(id?' ('+a.pane+')':'')+'.'}}
+ }
+ return {text:'Unknown system action. Use battery, wifi, network, volume, mute, unmute, dark_mode, sleep_display, lock, disk, memory, top, uptime, notify or settings.'};
+}
+/* ───────── files ───────── */
+async function t_list_dir(a){
+ const cfg={p:a.path||'~',d:Math.max(1,Math.min(3,Math.round(+a.depth||1))),s:String(a.sort||'name').toLowerCase(),h:!!a.hidden};
+ const code=`import os,sys,time,json
+c=json.loads(${JSON.stringify(JSON.stringify(cfg))})
+root=os.path.expanduser(c['p'])
+if not os.path.isdir(root):
+    print('Not a folder: '+root); sys.exit()
+def hs(n):
+    for u in ['B','KB','MB','GB','TB']:
+        if n<1024: return ('%d %s'%(n,u)) if u=='B' else ('%.1f %s'%(n,u))
+        n/=1024.0
+    return '%.1f PB'%n
+rows=[]
+def walk(d,depth):
+    try: names=os.listdir(d)
+    except Exception: return
+    ents=[]
+    for n in names:
+        if n.startswith('.') and not c['h']: continue
+        p=os.path.join(d,n)
+        try: st=os.stat(p)
+        except Exception: continue
+        ents.append((n,p,os.path.isdir(p),st.st_size,st.st_mtime))
+    key={'size':lambda e:-e[3],'date':lambda e:-e[4]}.get(c['s'],lambda e:(not e[2],e[0].lower()))
+    ents.sort(key=key)
+    for e in ents:
+        rows.append(('  '*(depth-1))+e[0]+('/' if e[2] else '')+'   '+('' if e[2] else hs(e[3])+'  ')+time.strftime('%Y-%m-%d',time.localtime(e[4])))
+        if e[2] and depth<c['d']: walk(e[1],depth+1)
+walk(root,1)
+print(root)
+print('\\n'.join(rows[:250]))
+if len(rows)>250: print('...and %d more'%(len(rows)-250))
+`;
+ return {text:await pyOut(code,25)||'(empty)'};
+}
+async function t_find_files(a){
+ const q=String(a.query||'').trim();if(!q)return {text:'Missing required argument(s): query.'};
+ const lim=Math.max(1,Math.min(40,Math.round(+a.limit||15))),dir=pathq(a.folder||'~'),content=/content|text|inside/i.test(a.mode||'');
+ const ext={pdf:'pdf',image:'png|jpe?g|gif|heic|webp|tiff?',doc:'docx?|pages|txt|rtf|md|odt',video:'mp4|mov|mkv|avi|m4v',audio:'mp3|m4a|wav|flac|aac'}[String(a.type||'').toLowerCase()];
+ const filt=ext?` | egrep -i '\\.(${ext})$'`:'';
+ let cmd=content?`mdfind -onlyin ${dir} ${shq(q)} 2>/dev/null${filt} | head -${lim}`:`mdfind -onlyin ${dir} -name ${shq(q)} 2>/dev/null${filt} | head -${lim}`;
+ let out=await shOut(`${cmd} | while IFS= read -r f; do stat -f '%Sm  %N' -t '%Y-%m-%d' "$f"; done`,25);
+ if(!out){out=await shOut(content?`grep -rIli ${shq(q)} ${dir} 2>/dev/null${filt} | head -${lim}`:`find ${dir} -maxdepth 6 -iname ${shq('*'+q+'*')} -not -path '*/Library/*' 2>/dev/null${filt} | head -${lim}`,30)}
+ return {text:out?out.replace(new RegExp((process_home()||'$^').replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),'~'):'No files found for "'+q+'".'};
+}
+const process_home=()=>HOME||'';
+/* ───────── net lookups ───────── */
+async function geoLookup(place){
+ if(!place){const r=await JSONfetch('https://ipwho.is/');if(r&&r.latitude!=null)return {lat:r.latitude,lon:r.longitude,name:(r.city||'here')+(r.country?', '+r.country:''),city:r.city||'here'};return null}
+ const g=await JSONfetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place)+'&count=1&language=en&format=json');
+ if(g&&g.results&&g.results[0]){const x=g.results[0];return {lat:x.latitude,lon:x.longitude,name:x.name+(x.admin1?', '+x.admin1:'')+(x.country?', '+x.country:''),city:x.name}}
+ return null;
+}
+async function t_weather(a){
+ const g=await geoLookup(String(a.location||'').trim());
+ if(!g)return {text:a.location?`I couldn't find a place called "${a.location}".`:"I couldn't work out where you are. Tell me a city."};
+ const us=a.units==='imperial'||(a.units!=='metric'&&/^en-US/.test(navigator.language||''));
+ const days=Math.max(1,Math.min(7,Math.round(+a.days||3)));
+ const j=await JSONfetch('https://api.open-meteo.com/v1/forecast?latitude='+g.lat+'&longitude='+g.lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,precipitation&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days='+days+(us?'&temperature_unit=fahrenheit&wind_speed_unit=mph':''));
+ if(!j||!j.current)return {text:"The weather service didn't answer. Try again in a moment."};
+ const c=j.current,u=us?'°F':'°C',ws=us?'mph':'km/h',d=j.daily;
+ let t=`Weather for ${g.name}: now ${Math.round(c.temperature_2m)}${u} (feels ${Math.round(c.apparent_temperature)}), ${wmo(c.weather_code)}, humidity ${c.relative_humidity_2m}%, wind ${Math.round(c.wind_speed_10m)} ${ws}.`;
+ if(d&&d.time)for(let i=0;i<d.time.length;i++){const dt=new Date(d.time[i]+'T12:00:00');t+=`\n${i===0?'Today':i===1?'Tomorrow':dt.toLocaleDateString([],{weekday:'long'})}: ${wmo(d.weather_code[i])}, high ${Math.round(d.temperature_2m_max[i])}${u}, low ${Math.round(d.temperature_2m_min[i])}${u}, rain chance ${d.precipitation_probability_max[i]==null?'n/a':d.precipitation_probability_max[i]+'%'}.`}
+ return {text:t,wx:{temp:Math.round(c.temperature_2m),code:c.weather_code,desc:wmo(c.weather_code),city:g.city,unit:us?'F':'C',tempC:us?(c.temperature_2m-32)*5/9:c.temperature_2m,hi:d&&d.temperature_2m_max?Math.round(d.temperature_2m_max[0]):null}};
+}
+async function t_news(a){
+ const loc=(navigator.language||'en-US').split('-'),cc=(loc[1]||'US').toUpperCase(),q=String(a.topic||'').trim();
+ const url=(q?'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&':'https://news.google.com/rss?')+`hl=en-${cc}&gl=${cc}&ceid=${cc}:en`;
+ await shOut(`curl -s -m 10 -A 'Mozilla/5.0' ${shq(url)} -o /tmp/orby_news.xml`,14);
+ const out=await pyOut(`import xml.etree.ElementTree as ET
+try:
+    r=ET.parse('/tmp/orby_news.xml').getroot()
+    n=0
+    for it in r.iter('item'):
+        t=(it.findtext('title') or '').strip(); s=''
+        if ' - ' in t: t,s=t.rsplit(' - ',1)
+        n+=1; print('%d. %s (%s)'%(n,t,s))
+        if n>=8: break
+    if n==0: print('NONE')
+except Exception as e:
+    print('NONE')
+`,15);
+ return {text:/NONE/.test(out)||!out?"I couldn't load the news right now.":(q?'News about '+q+':\n':'Top headlines:\n')+out};
+}
+async function t_wiki(a){
+ const q=String(a.topic||'').trim();if(!q)return {text:'Missing required argument(s): topic.'};
+ const s=await JSONfetch('https://en.wikipedia.org/w/api.php?action=opensearch&limit=1&format=json&search='+encodeURIComponent(q));
+ const title=s&&s[1]&&s[1][0];if(!title)return {text:'No Wikipedia article found for "'+q+'".'};
+ const j=await JSONfetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_')));
+ return {text:j&&j.extract?`${j.title}: ${j.extract}`:'Found "'+title+'" but could not load its summary.'};
+}
+async function t_define(a){
+ const w=String(a.word||'').trim().toLowerCase();if(!w)return {text:'Missing required argument(s): word.'};
+ const j=await JSONfetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
+ if(!Array.isArray(j)||!j[0])return {text:'No dictionary entry for "'+w+'". Try web_search.'};
+ const out=[];(j[0].meanings||[]).slice(0,3).forEach(m=>{const d=(m.definitions||[])[0];if(d)out.push(`${m.partOfSpeech}: ${d.definition}${d.example?' (e.g. "'+d.example+'")':''}`)});
+ return {text:w+'\n'+out.join('\n')};
+}
+async function t_stock(a){
+ let sym=String(a.symbol||'').trim();if(!sym)return {text:'Missing required argument(s): symbol.'};
+ if(!/^[A-Za-z0-9.\-^=]{1,10}$/.test(sym)||/^[a-z]+$/.test(sym)&&sym.length>5){
+  const s=await JSONfetch('https://query1.finance.yahoo.com/v1/finance/search?quotesCount=1&newsCount=0&q='+encodeURIComponent(sym));
+  if(s&&s.quotes&&s.quotes[0])sym=s.quotes[0].symbol;else return {text:'Could not find a ticker for "'+sym+'".'};
+ }
+ const j=await JSONfetch('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(sym.toUpperCase())+'?interval=1d&range=5d');
+ const m=j&&j.chart&&j.chart.result&&j.chart.result[0]&&j.chart.result[0].meta;
+ if(!m||m.regularMarketPrice==null)return {text:'Could not get a quote for '+sym+'. Try web_search instead.'};
+ const prev=m.chartPreviousClose||m.previousClose,ch=prev?m.regularMarketPrice-prev:0,pc=prev?ch/prev*100:0;
+ return {text:`${m.longName||m.shortName||m.symbol} (${m.symbol}): ${m.regularMarketPrice.toLocaleString('en-US',{maximumFractionDigits:2})} ${m.currency||''}, ${ch>=0?'up':'down'} ${Math.abs(ch).toFixed(2)} (${Math.abs(pc).toFixed(2)}%) vs previous close.`};
+}
+/* ───────── math, units, clocks ───────── */
+function t_calc(a){const v=calcExpr(a.expression);return v==null?{text:'I could not evaluate that. Use numbers, + - * / ^, %, sqrt(), and parentheses.'}:{text:String(a.expression).trim()+' = '+fmtNum(v),calc:fmtNum(v)}}
+async function t_convert(a){
+ const v=+a.value;if(isNaN(v))return {text:'Missing required argument(s): value.'};
+ const f=String(a.from||''),to=String(a.to||'');
+ const r=convertUnits(v,f,to);
+ if(r!=null)return {text:`${fmtNum(v)} ${f} = ${fmtNum(r)} ${to}`,conv:`${fmtNum(r)} ${to}`};
+ const cf=curCode(f),ct=curCode(to);
+ if(cf&&ct){
+  const j=await JSONfetch('https://open.er-api.com/v6/latest/'+cf);
+  if(j&&j.rates&&j.rates[ct]){const x=v*j.rates[ct];return {text:`${fmtNum(v)} ${cf} = ${fmtNum(x)} ${ct} (rate ${j.rates[ct]}, source open.er-api.com)`,conv:`${fmtNum(x)} ${ct}`}}
+  return {text:'I could not get the exchange rate right now.'};
+ }
+ return {text:`I don't know how to convert ${f} to ${to}. Units must be the same kind (length, weight, volume, speed, temperature, data, area, time) or two currencies.`};
+}
+function t_time_in(a){
+ const r=timeIn(a.place);if(!r)return {text:`I don't know the time zone for "${a.place}". Try a big city name.`};
+ const dh=r.diff===0?'the same time as you':(Math.abs(r.diff)+' hours '+(r.diff>0?'ahead of':'behind')+' you');
+ return {text:`It's ${r.time} on ${r.date} in ${a.place} (${r.tz}), ${dh}.`,tin:`${r.time}`};
+}
+/* ───────── timers that survive restarts ───────── */
+let timers=[],timerSeq=0;
+function saveTimers(){const o={timers:timers.map(t=>({id:t.id,at:t.at,label:t.label,kind:t.kind}))};S.timers=o.timers;N({cmd:'saveSettings',settings:o})}
+function armTimer(t){
+ if(t.h)clearTimeout(t.h);
+ t.h=setTimeout(()=>fireTimer(t),Math.max(0,Math.min(t.at-Date.now(),2147000000)));
+}
+function fireTimer(t){
+ if(t.at-Date.now()>2000){armTimer(t);return}
+ timers=timers.filter(x=>x!==t);saveTimers();
+ const late=Date.now()-t.at>600000;
+ const line=t.label&&t.kind==='remind'?LN('remindDone',{l:t.label}):LN('timerDone',{l:t.label});
+ ui({type:'note',text:'⏰ '+(t.label?t.label:'Timer')+' is done'+(late?' (missed while Orby was closed)':'')});
+ osaRun(['on run argv','display notification (item 1 of argv) with title "Orby" sound name "Glass"','end run'],[t.label||'Timer is done'],'',10);
+ if(!late){speakLine(line||'Your timer is done.',{emo:'excited',act:'jump'});V.fx('jump')}
+}
+function restoreTimers(){
+ (S.timers||[]).forEach(x=>{if(x&&x.at){const t={id:x.id||++timerSeq,at:x.at,label:x.label||'',kind:x.kind||'timer'};timerSeq=Math.max(timerSeq,t.id);timers.push(t);armTimer(t)}});
+}
+function addTimer(secs,label,kind){
+ const t={id:++timerSeq,at:Date.now()+Math.max(1,secs)*1000,label:label||'',kind:kind||(label?'remind':'timer')};timers.push(t);armTimer(t);saveTimers();return t;
+}
+function t_timer(a){
+ const act=String(a.action||'set').toLowerCase();
+ if(act==='list'){if(!timers.length)return {text:'No timers running.'};return {text:timers.map(t=>`#${t.id} ${t.label||'timer'}: ${fmtDur((t.at-Date.now())/1000)} left (at ${clock(new Date(t.at))})`).join('\n')}}
+ if(act==='cancel'||act==='clear'||act==='stop'){const n=timers.length;timers.forEach(t=>clearTimeout(t.h));timers=[];saveTimers();return {text:n?`Cancelled ${n} timer${n>1?'s':''}.`:'No timers were running.'}}
+ let secs=+a.seconds||0;if(a.minutes)secs+=+a.minutes*60;
+ if(!secs&&a.at){const d=parseWhen(a.at);if(d)secs=(d-Date.now())/1000}
+ if(!(secs>0))return {text:'I need a duration (seconds or minutes) or a time (at).'};
+ const t=addTimer(secs,a.label);
+ return {text:`${t.label?'Reminder "'+t.label+'"':'Timer'} set for ${fmtDur(secs)} (rings at ${clock(new Date(t.at))}).`};
+}
+/* ───────── memory ───────── */
+async function t_remember(a){
+ const f=String(a.fact||'').trim();if(!f)return {text:'Nothing to remember.'};
+ const k=f.toLowerCase();if(memory.some(m=>m.toLowerCase()===k||m.toLowerCase().includes(k)))return {text:'Already remembered.'};
+ return await native('remember',{fact:f});
+}
+function t_recall(a){
+ const q=String(a.query||'').toLowerCase().trim();
+ const hit=q?memory.filter(m=>q.split(/\s+/).some(w=>w.length>2&&m.toLowerCase().includes(w))):memory;
+ return {text:hit.length?hit.slice(-40).map(m=>'- '+m).join('\n'):(memory.length?'Nothing matching in memory.':'Nothing remembered yet.')};
+}
+/* ───────── screen, selection, misc ───────── */
+async function t_selected_text(){
+ const old=(await native('clipboard',{action:'get'})).text||'';
+ await native('clipboard',{action:'set',text:'\u200b'});
+ await native('press_key',{key:'c',modifiers:['command']});await sleep(300);
+ const t=(await native('clipboard',{action:'get'})).text||'';
+ await native('clipboard',{action:'set',text:/^\(clipboard is empty\)$/.test(old)?'':old});
+ if(!t||t==='\u200b'||/^\(clipboard is empty\)$/.test(t))return {text:'Nothing seems to be selected. Ask the user to select the text first.'};
+ return {text:clip(t,8000)};
+}
+async function t_screenshot(a){
+ const p=a.path?String(a.path):'~/Desktop/Orby Screenshot '+fmtStamp(new Date()).replace(/[: ]/g,'-')+'.png';
+ const r=await shOut(`screencapture -x ${pathq(p)} && echo saved`,15);
+ return {text:/saved/.test(r)?'Saved a screenshot to '+p:'Could not take the screenshot. Allow Orby under Privacy & Security > Screen Recording.'};
+}
+async function t_shortcuts(a){
+ const act=String(a.action||'list').toLowerCase();
+ if(act==='list')return {text:(await shOut('shortcuts list',15))||'No shortcuts found.'};
+ if(!a.name)return {text:'Missing required argument(s): name.'};
+ const inp=a.input?`printf %s ${shq(a.input)} | `:'';
+ const r=await shOut(`${inp}shortcuts run ${shq(a.name)}${a.input?' -i -':''} 2>&1`,60);
+ return {text:r||'Ran the shortcut "'+a.name+'".'};
+}
+async function t_briefing(){
+ const now=new Date(),parts=[`Now: ${now.toLocaleString([],{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}`];
+ const jobs=[['Weather',()=>t_weather({days:2})],['Calendar today',()=>t_calendar({action:'today'})],['Reminders',()=>t_reminders({action:'list'})],['Mail',()=>t_mail({action:'unread',limit:5})]];
+ const res=await Promise.all(jobs.map(j=>Promise.race([j[1](),sleep(45000).then(()=>({text:'(timed out)'}))]).catch(e=>({text:'(unavailable)'}))));
+ res.forEach((r,i)=>parts.push(`${jobs[i][0]}:\n${clip(String(r.text||'(none)'),900)}`));
+ return {text:parts.join('\n\n')};
+}
+async function t_safari_extra(a){
+ const run=code=>native('safari',{action:'run_js',code});
+ switch(a.action){
+  case 'url':return await run("document.title+' | '+location.href");
+  case 'links':{const f=JSON.stringify(String(a.filter||'').toLowerCase());
+   return await run(`(function(){var f=${f},o=[],s={};[].slice.call(document.querySelectorAll('a[href]')).forEach(function(e){var t=(e.innerText||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,70),h=e.href;if(!t||!h||s[h]||h.indexOf('javascript')===0)return;if(f&&(t+h).toLowerCase().indexOf(f)<0)return;s[h]=1;o.push(t+' | '+h.slice(0,110))});return o.slice(0,40).join('\\n')||'no links'})()`)}
+  case 'find':{const q=JSON.stringify(String(a.text||''));
+   return await run(`(function(){var q=${q}.toLowerCase(),t=document.body.innerText,l=t.toLowerCase(),i=0,n=0,o=[];while((i=l.indexOf(q,i))>=0&&n<6){o.push('...'+t.slice(Math.max(0,i-60),i+q.length+80).replace(/\\s+/g,' ')+'...');i+=q.length;n++}var c=l.split(q).length-1;if(!c)return 'not found';try{window.find(${q})}catch(e){}return c+' match(es):\\n'+o.join('\\n')})()`)}
+  case 'select':{const p=JSON.stringify({id:String(a.id||''),selector:String(a.selector||''),value:String(a.value||a.text||'')});
+   return await run(`(function(p){var el=p.id?document.querySelector('[data-vid="'+p.id+'"]'):document.querySelector(p.selector);if(!el)return 'NOT FOUND';var v=p.value.toLowerCase(),hit=null;[].slice.call(el.options||[]).forEach(function(o){if(!hit&&(o.value.toLowerCase()===v||o.text.toLowerCase().indexOf(v)>=0))hit=o});if(!hit)return 'option not found: '+[].slice.call(el.options||[]).map(function(o){return o.text}).slice(0,15).join(', ');el.value=hit.value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));return 'selected '+hit.text})(${p})`)}
+  case 'wait':{const q=a.text?String(a.text):'',max=Math.min(20,+a.seconds||8)*1000,t0=Date.now();
+   while(Date.now()-t0<max){await sleep(500);
+    const r=q?await run(`document.body&&document.body.innerText.toLowerCase().indexOf(${JSON.stringify(q.toLowerCase())})>=0?'yes':'no'`):await run("document.readyState");
+    if(q?/yes/.test(r.text):/complete/.test(r.text))return {text:q?'Found "'+q+'" on the page.':'Page finished loading.'};}
+   return {text:q?'Timed out waiting for "'+q+'".':'Waited '+max/1000+' seconds.'}}
+ }
+ return null;
+}
+/* tools implemented in JS; everything else goes to Swift */
+const EXTERNAL=new Set(['web_search','fetch_url','news','wiki','safari','read_file','mail','look_at_screen','read_screen_text','look_at_image','selected_text','clipboard']);
+const GATED=new Set(['file_op','run_shell','run_python','applescript','type_text','press_key','shortcuts']);
+const needsOk=(n,a)=>(GATED.has(n)&&!(n==='shortcuts'&&a.action==='list'))||(n==='safari'&&a.action==='run_js');
+const tainted=()=>history.some(m=>m.ext);
+async function execTool(name,args){
+ switch(name){
+  case 'more_tools':{if(!GROUPS[args.group])return {text:'Unknown group. Use one of: '+Object.keys(GROUPS).join(', ')};loaded.add(args.group);return {text:'Loaded: '+GROUPS[args.group].join(', ')+'. Call the one you need now.'}}
+  case 'get_time':{const n=new Date();return {text:n.toString()+' ('+Intl.DateTimeFormat().resolvedOptions().timeZone+')'}}
+  case 'come_to_stage': N({cmd:'stage'});return {text:'On stage.'};
+  case 'go_idle': N({cmd:'idle'});return {text:'Heading to the notch.'};
+  case 'open_chat': N({cmd:'chatShow'});return {text:'Chat opened.'};
+  case 'spotify_screen': N({cmd:'spotScreen'});return {text:'Night sky is on. fn or a click brings you back.'};
+  case 'calendar':return await t_calendar(args);
+  case 'reminders':return await t_reminders(args);
+  case 'notes':return await t_notes(args);
+  case 'contacts':return await t_contacts(args);
+  case 'mail':return await t_mail(args);
+  case 'messages':return await t_messages(args);
+  case 'music':return await t_music(args);
+  case 'apps':return await t_apps(args);
+  case 'system':return await t_system(args);
+  case 'list_dir':return await t_list_dir(args);
+  case 'find_files':return await t_find_files(args);
+  case 'weather':return await t_weather(args);
+  case 'news':return await t_news(args);
+  case 'wiki':return await t_wiki(args);
+  case 'define':return await t_define(args);
+  case 'stock':return await t_stock(args);
+  case 'calc':return t_calc(args);
+  case 'finder_selection':case 'to_pdf':case 'file_op':return await native(name,args);
+  case 'convert':return await t_convert(args);
+  case 'time_in':return t_time_in(args);
+  case 'timer':return t_timer(args);
+  case 'remember':return await t_remember(args);
+  case 'recall':return t_recall(args);
+  case 'selected_text':return await t_selected_text();
+  case 'screenshot':return await t_screenshot(args);
+  case 'shortcuts':return await t_shortcuts(args);
+  case 'briefing':return await t_briefing();
+  case 'confirm':return await native('_confirm',{text:args.question});
+  case 'run_shell':{
+   let c=String(args.command||'');
+   if(args.cwd)c='cd '+pathq(args.cwd)+' && '+c;
+   if(args.background){const log='/tmp/orby_job_'+Date.now()+'.log';const r=await native('run_shell',{command:'nohup zsh -lc '+shq(c)+' > '+log+' 2>&1 & echo $!',timeout:10});return {text:'Started in the background (pid '+unwrapSh(r.text)+'). Output goes to '+log+'. Use read_file on it to check progress.'}}
+   return await native('run_shell',{command:c,timeout:args.timeout});}
+  case 'open':if(args.reveal){return await native('run_shell',{command:'open -R '+pathq(args.target),timeout:10})}return await native('open',args);
+  case 'web_search':{const a2=Object.assign({},args);if(a2.site)a2.query=a2.query+' site:'+String(a2.site).replace(/^https?:\/\//,'');return await native('web_search',a2)}
+  case 'fetch_url':{
+   const u=/^[a-z]+:\/\//i.test(args.url)?args.url:'https://'+args.url;
+   if(args.save_to||/\.pdf($|\?)/i.test(u)){
+    const dest=args.save_to?String(args.save_to):'/tmp/orby_dl_'+Date.now()+'.pdf';
+    const r=await shOut(`mkdir -p "$(dirname ${pathq(dest)})" && curl -fsSL --max-time 120 -o ${pathq(dest)} ${shq(u)} && ls -lh ${pathq(dest)}`,130);
+    if(!/\//.test(r)||/curl:/.test(r))return {text:'Download failed: '+r};
+    if(args.save_to)return {text:'Downloaded to '+dest+'\n'+r};
+    return await native('read_file',{path:dest,max_chars:args.max_chars||12000});
+   }
+   return await native('fetch_url',args);}
+  case 'safari':{const x=await t_safari_extra(args);if(x)return x;return await native('safari',args)}
+  default: return await native(name,args);
+ }
+}
+
+const pend={}; let tid=0;
+V.toolDone=({id,res})=>{const f=pend[id];if(f){delete pend[id];f(res)}};
+function native(name,args){return new Promise(r=>{const id=++tid;pend[id]=r;N({cmd:'tool',id,name,args:args||{}});setTimeout(()=>{if(pend[id]){delete pend[id];r({text:'Tool timed out.'})}},120000)})}
+async function api(path,body,signal,timeoutMs){
+ let ctl=null,tm=null;
+ if(timeoutMs){ctl=new AbortController();tm=setTimeout(()=>ctl.abort(),timeoutMs);signal=ctl.signal}
+ try{
+  const r=await fetch(S.host+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal});
+  if(!r.ok){let t='';try{t=await r.text()}catch(e){}throw new Error('Ollama '+r.status+' '+t.slice(0,200))}
+  return r;
+ }finally{if(tm)clearTimeout(tm)}
+}
+async function getCaps(m){if(caps[m])return caps[m];try{const j=await(await api('/api/show',{model:m,name:m},null,6000)).json();caps[m]=j.capabilities||['completion']}catch(e){caps[m]=['completion']}return caps[m]}
+async function refreshModels(){
+ try{
+  const j=await(await api('/api/tags',null,null,4000)).json();models=(j.models||[]).map(m=>m.name);ollamaOK=true;
+  await Promise.all(models.map(getCaps));
+  const chatty=models.filter(m=>!caps[m].includes('embedding')&&!/embed/i.test(m));
+  if(!S.model||!models.includes(S.model)){
+   S.model=chatty.find(m=>m==='huihui_ai/qwen3.5-abliterated:9b')||chatty.find(m=>caps[m].includes('tools')&&/qwen|llama3|mistral|gemma3|gpt-oss/i.test(m))||chatty.find(m=>caps[m].includes('tools'))||chatty[0]||'';
+  }
+  if(!S.visionModel||!models.includes(S.visionModel)){
+   S.visionModel=caps[S.model]&&caps[S.model].includes('vision')?S.model:(chatty.find(m=>caps[m].includes('vision'))||'');
+  }
+ }catch(e){ollamaOK=false;LOG('refreshModels failed',String(e))}
+ V.pushState();
+}
+V.pushState=()=>ui({type:'state',models,model:S.model,visionModel:S.visionModel,mic:S.mic,speakChat:S.speakChat,wake:S.wake,ollama:ollamaOK,userName:S.userName,mode,character:curChar,honorific:honor(),voices:VOICES,voiceF:S.voiceF||'',voiceM:S.voiceM||'',voiceY:S.voiceY||'',rate:+S.rate||1,pitchF:+S.pitchF||0,pitchM:+S.pitchM||0,pitchY:+S.pitchY||0});
+V.setSetting=(k,v)=>{if(k==='honorific'){v=String(v||'').trim().slice(0,24)||'Sir';sysCache.key=''}S[k]=v;const o={};o[k]=v;N({cmd:'saveSettings',settings:o});if(k==='character'){setChar(v,true)}if(k==='voiceF'||k==='voiceM'||k==='voiceY'||k==='rate'||k==='pitchF'||k==='pitchM'||k==='pitchY')sendVoice();if(k==='mic')N({cmd:'listen',on:!!v});if(k==='model'){S.visionModel=(caps[v]||[]).includes('vision')?v:S.visionModel;warmup()}V.pushState()};
+V.clear=()=>{history=[];ui({type:'clear'})};
+V.testVoice=()=>{N({cmd:'stopSpeak'});emoQ.length=0;speakLine(LN('test'),{emo:'happy'})};
+
+/* system prompt is STATIC per day so Ollama can reuse its prompt cache (big speed win) */
+let sysCache={key:'',val:''};
+function systemPrompt(native_){
+ const hon=honor(),C=CH[curChar],u=S.userName||'friend';
+ const key=[native_,curChar,hon,u,memory.join('|'),new Date().toDateString()].join('#');
+ if(sysCache.key===key)return sysCache.val;
+ const style=curChar==='sara'?'casual and quick':curChar==='sha'?'calm and formal':'plain and direct';
+ let s=`You are ${C.name}, ${u}'s assistant inside the Orby Mac app. You run on a local model and have real tools on this Mac. Style: ${style}. No jokes, teasing, roleplay or catchphrases unless ${hon} asks. Your whole job is to get things done correctly.
+
+RULES
+1. A message starting with "(typed)" came from the chat box: light markdown is fine. Everything else is spoken aloud: 1 or 2 short plain sentences, no markdown, lists, emoji or URLs, numbers said like a person.
+2. ACT, don't describe. Work out what is needed, call tools (several in one turn when independent), read the results, fix errors, and keep going until the task is actually finished. Never say something is done unless a tool result confirms it.
+3. Never guess facts. Anything current, factual or uncertain: web_search first (or weather/news/wiki/define/stock). Name sources, not URLs. Never do arithmetic in your head: use calc or convert.
+4. Use the dedicated tool, not shell or AppleScript, when one exists: calendar, reminders, notes, mail, messages, contacts, music, apps, system, timer, weather, calc, convert. Pass dates and times as natural text like "tomorrow 3pm".
+5. When ${hon} says "this", "that", "it", "what I copied", "the selection" or "the page": check selected_text, clipboard, safari page_text or read_screen_text first. Click things on screen with click_text. Open files with read_file or look_at_image.
+6. Safari: if unsure what is open, call safari tabs first. Switch or close tabs by name with text. click, type and open_url already return what is on screen, so use those ids.
+6b. Web tasks: safari open_url or search, then elements, then type or click, then page_text to confirm.
+6c. You are the browser agent. For anything on a website, work in a loop: (1) safari tabs if you do not know what is open; (2) safari search (engine google, youtube, maps, amazon, wiki) or open_url; (3) read the \"Now on screen\" list that every action returns; (4) click or type with those ids, never guess an id; (5) check the new screen after each action and correct yourself; (6) for video or audio use safari media (play, pause, mute, fullscreen, forward, back); (7) if the page needs a login, payment, posting or sending, stop and use confirm first, and never type passwords. Finish with one short sentence saying what you did and what is now on screen.
+7. Use the confirm tool before deleting, moving, overwriting, sending, buying or posting. mail only drafts.
+8. When ${hon} states a lasting fact about themselves, call remember once, silently.
+9. If a tool fails, change approach (other tool, other arguments, other source) before giving up. If truly stuck, say why in one sentence. For a permission problem, name the exact macOS permission to turn on.
+10. After tools, always finish with a short answer that leads with the result. Never end silently.
+11. A message starting with "(do)" is a direct command: execute it immediately, no questions unless impossible, finish in one very short sentence.
+12. If the request is ambiguous and a wrong guess would be costly, ask one short question. Otherwise take the most likely reading and go.
+If a tool you need is not in your tool list, call more_tools first.
+TOOL MAP (what ${hon} says -> what you call)
+- "look", "look at me", "can you see me", "what am I holding/wearing" -> look_at_user (webcam). Bare "look" always means the webcam.
+- "look at the screen", "what's on my screen", "read my screen" -> look_at_screen (screen capture). Exact on-screen text -> read_screen_text.
+- "type X" -> type_text immediately with exactly X, no questions. "press X" -> press_key. "click X" -> click_text.
+- "open X" -> open (app, file, folder or URL; a website like youtube means open https://youtube.com). Opening then typing: open, run_shell "sleep 1", type_text.
+- "look up", "search", "find out" -> web_search. "play X" -> music. "remind me" -> reminders or timer. Calendar questions -> calendar.
+- "spotify screen", "night sky", "lyrics screen", "constellation" -> spotify_screen.
+- Check a tool's required arguments before calling it; fill them from the request instead of asking.
+Address ${hon} only in greetings and when finishing a task. Today is ${new Date().toDateString()} (${Intl.DateTimeFormat().resolvedOptions().timeZone}). Home folder: ${HOME}.`;
+ if(memory.length)s+=`\nKnown about ${u}:\n`+memory.slice(-30).map(m=>'- '+String(m).slice(0,200)).join('\n');
+ if(!native_)s+=`\n\nTOOL PROTOCOL: to use a tool output exactly <tool_call>{"name":"TOOL","arguments":{...}}</tool_call> and nothing after it, then wait for the result. Tools:\n`+TOOLS.map(t=>`- ${t.function.name}(${Object.keys(t.function.parameters.properties).join(', ')}): ${t.function.description}`).join('\n');
+ sysCache={key,val:s};return s;
+}
+
+async function warmup(){
+ if(!S.model)return;
+ try{
+  ui({type:'status',text:'warming up…'});
+  const c=await getCaps(S.model);
+  const body={model:S.model,stream:false,keep_alive:-1,messages:[{role:'system',content:systemPrompt(c.includes('tools'))},{role:'user',content:'hi'}],options:{num_ctx:S.numCtx,num_predict:1}};
+  if(c.includes('thinking'))body.think=false; if(c.includes('tools'))body.tools=activeTools();
+  await api('/api/chat',body); LOG('model warm');
+ }catch(e){LOG('warmup failed',String(e))}
+ setState('idle');ui({type:'status',text:'ready'});
+}
+function capNote(){
+ const c=caps[S.model]||[];
+ return `Hello, ${honor()}. I’m ${CH[curChar].name}. Brain: ${S.model}${c.includes('tools')?'':' (no native tool support, using fallback mode)'}  ·  eyes: ${S.visionModel||'screen text only'}. Hold Space to talk (or hold Fn from any app), or type here any time (⌥Space).`;
+}
+V.boot=b=>{
+ Object.assign(S,b.settings||{});S.numCtx=Math.min(+S.numCtx||12288,16384);memory=b.memory||[];HOME=b.home||'';VOICES=b.voices||VOICES;setChar(S.character||'sara',false);sendVoice();V.setMode(b);lastGapDays=S.lastSeen?Math.floor((Date.now()-S.lastSeen)/864e5):0;markSeen();restoreTimers();
+ ui({type:'status',text:'warming up…'});
+ refreshModels().then(async()=>{
+  if(!ollamaOK){ui({type:'note',text:'I can’t reach Ollama at '+S.host+'. Open the Ollama app (or run `ollama serve`) and I’ll find it.'});
+   const iv=setInterval(async()=>{await refreshModels();if(ollamaOK){clearInterval(iv);ui({type:'note',text:'Ollama is back. '+capNote()});warmup()}},4000)}
+  else if(!models.length){ui({type:'note',text:'Ollama is running but has no models. Run `ollama pull qwen3` in Terminal, then relaunch me.'})}
+  else{
+   ui({type:'note',text:capNote()});
+   if(S.mic)N({cmd:'listen',on:true});
+   await warmup();
+   if(S.greeted===true&&mode==='stage')greet()
+  }
+ });
+ requestAnimationFrame(frame);
+};
+
+/* ───────── streaming + speech ───────── */
+function cleanStream(acc,final){
+ let s=acc.replace(/<think>[\s\S]*?<\/think>/gi,'');
+ const ti=s.search(/<think>/i);if(ti>=0)s=s.slice(0,ti);
+ const ci=s.search(/<tool_call>/i);if(ci>=0)s=s.slice(0,ci);
+ if(/^\s*(```(json)?\s*)?\{\s*"name"/.test(s))return '';
+ if(!final)s=s.replace(/(\[[a-z]{0,14}|<[a-z_\/]{0,12})$/i,'');
+ return s;
+}
+const spoken=t=>t.replace(/https?:\/\/\S+/g,'link').replace(/[*_`#>|]/g,'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim();
+function makeSpeaker(speak){
+ let acc='',done=0;
+ function emit(sent){
+  let e=null,a=null;const text=sent.replace(tagRe,(m,x)=>{x=x.toLowerCase();if(ACTS.includes(x)){if(!a)a=x}else if(!e)e=x;return''}).replace(/\s+/g,' ').trim();
+  const sp=spoken(text);
+  if(!e&&sp)e=guessEmo(sp);
+  const tag=(e||a)?(e||'')+'|'+(a||''):null;
+  if(speak&&sp&&/[A-Za-z0-9]/.test(sp)){emoQ.push(tag);speechCount++;N({cmd:'speak',text:sp,style:styleFor(e,sp)})}
+  else{if(e)applyEmo(e);if(a)V.fx(a)}
+ }
+ function drain(final){
+  const clean=cleanStream(acc,final);
+  for(;;){
+   const rest=clean.slice(done);if(!rest)break;
+   let cut=-1;const m=/([.!?…]+["')\]]*)(\s+)|\n+/.exec(rest);
+   if(m)cut=m.index+m[0].length;else if(final)cut=rest.length;
+   else if(done===0&&rest.length>=26){const k=rest.search(/[,;:—]\s/);if(k>10)cut=k+2}
+   else if(rest.length>180){const k=rest.lastIndexOf(', ',170);cut=k>40?k+2:rest.lastIndexOf(' ',170)+1}
+   if(cut<=0)break;emit(rest.slice(0,cut));done+=cut;
+  }
+  return clean;
+ }
+ return {push(tok){acc+=tok;drain(false)},end(){drain(true)},raw:()=>acc,display:()=>cleanStream(acc,false).replace(tagRe,'').replace(/\s+$/,'')};
+}
+function extractTextCalls(content){
+ const out=[];const re=/<tool_call>\s*([\s\S]*?)\s*(?:<\/tool_call>|$)/gi;let m;
+ while((m=re.exec(content))){try{const j=JSON.parse(m[1]);if(j.name)out.push({function:{name:j.name,arguments:j.arguments||j.parameters||{}}})}catch(e){}}
+ if(!out.length){const t=content.trim().replace(/^```(?:json)?\s*|\s*```$/g,'');
+  if(t.startsWith('{')&&t.endsWith('}')){try{const j=JSON.parse(t);if(j.name&&resolveTool(j.name))out.push({function:{name:j.name,arguments:j.arguments||j.parameters||{}}})}catch(e){}}}
+ return out;
+}
+async function chatOnce(msgs,model,sp,id){
+ const c=await getCaps(model);
+ const body={model,messages:msgs,stream:true,keep_alive:-1,options:{num_ctx:S.numCtx,temperature:.3,num_predict:quick?-1:curVoice?1200:4000}};
+ if(c.includes('thinking'))body.think=false;
+ const native_=c.includes('tools');if(native_)body.tools=activeTools();
+ abortCtl=new AbortController();
+ const r=await api('/api/chat',body,abortCtl.signal);
+ const reader=r.body.getReader(),dec=new TextDecoder();let buf='',calls=[],lastUi=0;
+ for(;;){
+  const {done,value}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+  while((i=buf.indexOf('\n'))>=0){
+   const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line)continue;
+   let j;try{j=JSON.parse(line)}catch(e){continue}
+   if(j.error)throw new Error(j.error);
+   const m=j.message||{};
+   if(m.content){sp.push(m.content);const now=performance.now();if(now-lastUi>90){lastUi=now;ui({type:'stream',id,text:sp.display()})}}
+   if(m.tool_calls)calls.push(...m.tool_calls);
+  }
+ }
+ return {content:sp.raw(),calls,native:native_};
+}
+async function chatWithRetry(my,speak,id){
+ for(let attempt=0;;attempt++){
+  const sp=makeSpeaker(speak);
+  try{
+   const c=await getCaps(S.model);
+   const res=await chatOnce([{role:'system',content:systemPrompt(c.includes('tools'))},...history],S.model,sp,id);
+   return {res,sp};
+  }catch(e){
+   if(my!==turn||(e&&e.name==='AbortError'))throw e;
+   LOG('chat error',String(e),'attempt',attempt);
+   if(attempt>=1)throw e;
+   await sleep(800);await refreshModels();
+  }
+ }
+}
+async function describe(model,b64,prompt){
+ const c=await getCaps(model);const body={model,stream:false,keep_alive:-1,messages:[{role:'user',content:prompt,images:[b64]}],options:{num_ctx:S.numCtx,num_predict:500}};if(c.includes('thinking'))body.think=false;
+ const j=await(await api('/api/chat',body)).json();return (j.message&&j.message.content||'').replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
+}
+async function handleImage(res,name,args){
+ const mc=await getCaps(S.model);
+ if(mc.includes('vision')){pendingImages.push(res.image);return {text:res.text}}
+ if(S.visionModel&&S.visionModel!==S.model){
+  try{const q=args.question||(name==='look_at_user'?'Describe the person: expression, mood, what they are doing or holding, and the surroundings. Be concise and kind.':'Describe this screenshot: which app, what is happening, and any important text.');
+   const d=await describe(S.visionModel,res.image,q);return {text:res.text+'\n\nVision model says:\n'+d}}catch(e){LOG('vision failed',String(e))}
+ }
+ return {text:res.text+'\n(No vision model installed — run `ollama pull qwen2.5vl` or `ollama pull gemma3` so I can truly see.)'};
+}
+const summ=(n,a)=>{a=a||{};const ks=['query','title','text','expression','command','url','path','target','app','location','symbol','word','place','topic','name','to','question','fact','match'];let v='';for(const k of ks){if(typeof a[k]==='string'&&a[k]){v=a[k];break}}if(!v){const x=Object.values(a).find(z=>typeof z==='string');v=x||''}v=String(v).replace(/\s+/g,' ').slice(0,60);return (a.action&&v!==a.action?a.action+(v?': ':'')+v:v)};
+function trimHistory(){
+ const budget=Math.max(6000,S.numCtx*3.2-JSON.stringify(activeTools()).length-(sysCache.val||'').length);
+ const size=m=>String(m.content||'').length+(m.tool_calls?JSON.stringify(m.tool_calls).length:0);
+ const lastUser=()=>{for(let i=history.length-1;i>=0;i--){const m=history[i];if(m.role==='user'&&!/^(\[tool result|\(image|\(System:)/.test(String(m.content)))return i}return 0};
+ let total=history.reduce((a,m)=>a+size(m),0);
+ while(history.length>1&&(total>budget||history.length>40)&&lastUser()>0){total-=size(history.shift())}
+ while(history.length>1&&history[0].role!=='user'&&lastUser()>0)history.shift();
+}
+
+/* ───────── instant local commands (no model needed: fast + 100% reliable) ───────── */
+function reply(userText,txt,emo,source){
+ const P_=parseTags(txt);txt=P_.text;emo=P_.emo||emo;
+ ui({type:'user',text:userText,source});const id='f'+Date.now();ui({type:'stream',id,text:txt});ui({type:'end',id});
+ if(source==='voice'||S.speakChat){speakLine(txt,{emo:emo||null,act:P_.act})}else{if(emo)applyEmo(emo);if(P_.act)V.fx(P_.act)}
+}
+const WHEN_END="(in\\s+(?:an?|half an?|\\d+(?:\\.\\d+)?)\\s*(?:seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?)|at\\s+\\d{1,2}(?::\\d{2})?\\s*(?:[ap]\\.?m\\.?)?|tomorrow(?:\\s+(?:at\\s+)?\\d{1,2}(?::\\d{2})?\\s*(?:[ap]\\.?m\\.?)?|\\s+(?:morning|afternoon|evening|night))?|tonight|this (?:morning|afternoon|evening)|next \\w+(?:\\s+at\\s+\\d{1,2}(?::\\d{2})?\\s*(?:[ap]\\.?m\\.?)?)?)";
+const RE_REMIND_A=new RegExp("^remind me (?:to |that )?(.+?)\\s+"+WHEN_END+"$");
+const RE_REMIND_B=new RegExp("^remind me "+WHEN_END+"\\s+(?:to|that)\\s+(.+)$");
+function parseRemind(s){
+ let m=s.match(RE_REMIND_B);if(m)return {when:m[1],task:m[2]};
+ m=s.match(RE_REMIND_A);if(m)return {task:m[1],when:m[2]};
+ return null;
+}
+const MATH_HINT=/[+*\/^%]|\d\s*-\s*\d|\b(plus|minus|times|divided|over|percent|squared|cubed|sqrt|square root|power|multiplied)\b|\dx\d|\d\s+x\s+\d/;
+function fastPath(text,source){
+ const s=text.toLowerCase().replace(/[.!?,]+$/,'').replace(/^(please|hey|ok|okay|can you|could you|will you|would you)\s+/,'').replace(/^(orby|sara|sha|yellow)[, ]+/,'').trim();
+ let m;
+ const say=(key,vars,emo)=>{reply(text,LN(key,vars),emo||'neutral',source);return true};
+ const later=(p,f)=>{p.then(f).catch(e=>reply(text,'Something went wrong: '+e,'sad',source));return true};
+ /* switch persona by voice or text */
+ if((m=s.match(/^(?:switch|change|swap|go|talk|bring|let me talk|put|get|call|be|become|i want|i'd like|i would like)\b.*?\b(sara|sha|yellow|the ball|the yellow ball)\b/))&&!/\b(app|tab|page|file|folder|tune|song)\b/.test(s)){
+  const t=/ball|yellow/.test(m[1])?'yellow':m[1];
+  if(t===curChar)return say('switchSame',null,'neutral');
+  ui({type:'user',text,source});V.setSetting('character',t);return true;
+ }
+ /* Spotify night-sky screen */
+ if(/^(?:(?:open|show|start|turn on|launch|go to|put on|switch to)\s+)?(?:the |my )?(?:(?:spotify|lyrics?|music|night ?sky|star|stars|constellation|sky)\s+(?:screen|mode|view|visuali[sz]er|display)|night ?sky|constellations?|star ?field)$/.test(s)){N({cmd:'spotScreen'});ui({type:'user',text,source});applyEmo('happy');return true}
+ /* look = webcam, look at screen = screen capture. The tool runs first, so the model answers in a single pass. */
+ {
+  const scr=/\b(screen|display|monitor|desktop)\b/.test(s)&&/^(look|see|check|read|scan|describe|what('s| is| do you see)|whats)\b/.test(s)&&!/\b(brightness|record|save|share|turn|lock|sleep|resolution|size|saver)\b/.test(s);
+  if(scr){
+   V.ask(text,source,{act:true,noFast:true,display:text,pre:{name:'look_at_screen',args:{question:text}},prompt:'Look at my screen and answer this: '+text+'. Be brief.'});return true;
+  }
+  const cam=/^(look|see me|can you see me|what do i look like|how do i look|what am i (holding|wearing|doing)|use (the |my )?(web ?cam|camera)|take a look)\b/.test(s)&&!/^look (up|for|into|through|inside|after|forward|back|out|over|around|at (the |a |an |my |this |that )?(file|folder|doc|document|pdf|image|photo|picture|page|code|email|mail|tab|window|link|website))\b/.test(s);
+  if(cam){
+   const bare=/^(look|look at me|look here|see me|take a look|take a look at me|can you see me)$/.test(s);
+   const q=bare?'Describe what you see: my expression, what I am holding or wearing, and the surroundings. Be brief.':text;
+   V.ask(text,source,{act:true,noFast:true,display:text,pre:{name:'look_at_user',args:{question:q}},prompt:'Look at me through the webcam. '+q});return true;
+  }
+ }
+ if(/^(what('s| is)?|tell me) (the )?(current )?time( is it)?( now)?$|^what time is it( now)?$|^time please$/.test(s))return say('time',{t:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})});
+ if(/^what('s| is)? (the )?(date|day)( today| is it)?$|^what day is it( today)?$|^today'?s date$/.test(s))return say('date',{t:new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})});
+ if((m=s.match(/^(?:what(?:'s| is)(?: the)? )?time (?:is it )?in (.+)$|^what time is it in (.+)$/))){
+  const place=(m[1]||m[2]).trim(),r=timeIn(place);
+  if(r)return say('time',{t:r.time+' in '+place.replace(/\b\w/g,c=>c.toUpperCase())});
+ }
+ /* timers + reminders */
+ if((m=s.match(/(?:set\s+(?:a\s+)?)?timer\s+(?:for\s+)?(\d+(?:\.\d+)?)\s*(second|sec|minute|min|hour|hr)s?/))||(m=s.match(/^(?:set (?:a |an )?)?(\d+(?:\.\d+)?)[ -]?(second|sec|minute|min|hour|hr)s?[ -]timer$/))){
+  const n=parseFloat(m[1]),u=m[2],secs=n*(/^h/.test(u)?3600:/^m/.test(u)?60:1);addTimer(secs,'','timer');return say('timerSet',{d:fmtDur(secs)},'happy');
+ }
+ if((m=parseRemind(s))){
+  const d=parseWhen(m.when);
+  if(d){const secs=(d-Date.now())/1000,task=m.task.replace(/\b(my|your)\b/g,w=>w==='my'?'your':'my');
+   if(secs>0&&secs<=12*3600){addTimer(secs,task,'remind');return say('remindSet',{d:fmtDur(secs),l:task},'happy')}
+   if(secs>0){return later(t_reminders({action:'add',title:m.task,due:m.when}),r=>reply(text,/^AppleScript error/i.test(r.text)?r.text:LN('remindLater',{l:m.task}),/^AppleScript error/i.test(r.text)?'worried':'happy',source))}}
+ }
+ if(/^(cancel|stop|clear|delete) (all |my |the )?timers?$/.test(s)){t_timer({action:'cancel'});return say('timerCancel')}
+ if(/^(how much time (is )?left|how long (is )?left|time left)( on (the|my) timer)?$|^(list|show|what are) (my |the )?timers$/.test(s)){
+  if(!timers.length)return say('timerNone');
+  const soon=Math.min.apply(null,timers.map(t=>t.at))-Date.now();return say('timerLeft',{d:fmtDur(soon/1000)});
+ }
+ /* volume */
+ if((m=s.match(/^(?:turn )?(?:the )?volume (up|down)$|^(?:turn it |make it )(up|down)$|^(louder|quieter)$/))){
+  const up=/up|louder/.test(m[0]);
+  native('applescript',{script:`set v to (output volume of (get volume settings)) ${up?'+':'-'} 15\nif v > 100 then set v to 100\nif v < 0 then set v to 0\nset volume output volume v`});
+  return say(up?'louder':'quieter',null,up?'happy':'neutral');
+ }
+ if((m=s.match(/^(?:set )?(?:the )?volume (?:to )?(\d{1,3})(?: percent)?$/))){const v=Math.min(100,+m[1]);native('applescript',{script:`set volume output volume ${v}`});return say('volume',{n:v})}
+ if(/^(mute|unmute)( the)?( sound| volume| audio| mac)?$/.test(s)){const mu=s.startsWith('mute');native('applescript',{script:mu?'set volume with output muted':'set volume without output muted'});return say(mu?'mute':'unmute')}
+ /* music transport */
+ if(/^pause( the)?( music| song| track| playback)?$/.test(s))return later(t_music({action:'pause'}),r=>reply(text,r.text,'neutral',source));
+ if(/^(resume|unpause|continue)( the)?( music| song| track| playback)?$|^play( the)? music$/.test(s))return later(t_music({action:'play'}),r=>reply(text,r.text,'happy',source));
+ if(/^(next|skip)( the)?( song| track)?$|^skip$/.test(s))return later(t_music({action:'next'}),r=>reply(text,r.text,'happy',source));
+ if(/^(previous|last|go back to the previous)( song| track)$/.test(s))return later(t_music({action:'previous'}),r=>reply(text,r.text,'neutral',source));
+ if(/^(what'?s playing|what song is this|what'?s this song|now playing|what am i listening to)$/.test(s))return later(t_music({action:'now'}),r=>reply(text,r.text,'curious',source));
+ /* system */
+ if((m=s.match(/^(?:turn on |switch to |enable )?(dark|light) mode$|^(?:turn )?dark mode (on|off)$/))){
+  const on=m[1]?m[1]==='dark':m[2]==='on';return later(t_system({action:'dark_mode',on:on?'on':'off'}),r=>reply(text,on?'Dark mode on.':'Light mode on.','happy',source));
+ }
+ if(/^(?:what'?s |how'?s |check )?(?:my )?battery(?: level| percentage| life| status)?$|^how much battery( do i have| is left)?$/.test(s)){
+  return later(t_system({action:'battery'}),r=>{const p=String(r.text).match(/(\d+)%/),ch=/charging|AC Power/i.test(r.text)&&!/discharging/i.test(r.text);reply(text,p?`${p[1]} percent${ch?' and charging':''}.`:r.text,'neutral',source)});
+ }
+ /* math */
+ if(((m=s.match(/^(?:what(?:'s| is)|calculate|compute|how much is|calc)\s+(.+)$/))&&MATH_HINT.test(m[1])&&!/\b(of the|of a)\b/.test(m[1]))||(/^[\d(.$]/.test(s)&&MATH_HINT.test(s)&&/^[\d\s+\-*\/().%^x,$a-z]+$/.test(s)&&(m=[0,s]))){
+  const v=calcExpr(m[1]);if(v!=null)return say('calcAns',{r:fmtNum(v)});
+ }
+ if((m=s.match(/^(?:convert\s+|how (?:much|many) is\s+|what(?:'s| is)\s+)?(-?\d[\d,]*(?:\.\d+)?)\s*([a-z°\/][a-z°\/ ]*?)\s+(?:to|in|into)\s+([a-z°\/][a-z°\/ ]*)$/))){
+  const v=parseFloat(m[1].replace(/,/g,'')),f=m[2].trim(),to=m[3].trim(),r=convertUnits(v,f,to);
+  if(r!=null)return say('convAns',{r:fmtNum(r)+' '+to});
+  if(curCode(f)&&curCode(to))return later(t_convert({value:v,from:f,to}),x=>reply(text,x.conv?LN('convAns',{r:x.conv}):x.text,x.conv?'neutral':'worried',source));
+ }
+ /* weather */
+ if((m=s.match(/^(?:what(?:'s| is)(?: the)? (?:weather|forecast)|how(?:'s| is) the weather|weather|forecast)(?: (?:like )?(?:today |right now |now )?(?:in|for|at) (.+?))?(?: (?:today|now|right now|tomorrow))?$/))){
+  const loc=(m[1]||'').trim();
+  return later(t_weather({location:loc,days:3}),r=>{
+   const w=r.wx;if(!w)return reply(text,r.text,'sad',source);
+   const k=(w.code>=71&&w.code<=77)||w.code===85||w.code===86?'wxSnow':((w.code>=51&&w.code<=67)||(w.code>=80&&w.code<=82)||w.code>=95)?'wxRain':w.tempC>=35?'wxHot':w.tempC<=8?'wxCold':(w.code<=2&&w.tempC>=16&&w.tempC<=30)?'wxNice':'wxMeh';
+   const base=`${w.temp} degrees and ${w.desc}${w.city?' in '+w.city:''}, with a high of ${w.hi==null?'n/a':w.hi}.`;
+   reply(text,source==='voice'||S.speakChat?base+' '+LN(k):r.text+(LN(k)?'\n\n'+LN(k):''),'curious',source);
+  });
+ }
+ /* briefing */
+ if(/^(?:give me |read me |what'?s |show me )?(?:my )?(?:daily |morning |day )?(?:briefing|brief|agenda)$|^catch me up$|^what'?s (?:my day|on today|on my plate)(?: look(?:ing)? like)?$/.test(s)){
+  const intro=LN('briefIntro');if(intro&&(source==='voice'||S.speakChat))speakLine(intro,{emo:'happy'});
+  V.ask('Give me my briefing: call the briefing tool, then summarize it in your own voice in 3 or 4 short sentences. Mention anything urgent first.',source,{act:true,noFast:true,display:text});return true;
+ }
+ /* memory */
+ if((m=s.match(/^remember (?:that\s+(.+)|((?:my|i|i'm|i am|i've|i have|we|our|your)\s+.+))$/))){
+  const f=text.replace(/^.*?remember (?:that\s+)?/i,'').trim();return later(t_remember({fact:f}),r=>{if(r.memory)memory=r.memory;reply(text,/^Already/.test(r.text)?'I already know that.':LN('remembered'),'happy',source)});
+ }
+ if((m=s.match(/^(?:forget|delete from memory)(?: that| about| everything about)? (.+)$/))){
+  return later(native('forget',{match:m[1]}),r=>{if(r.memory)memory=r.memory;reply(text,LN('forgot'),'neutral',source)});
+ }
+ if(/^what do you (?:know|remember) about me$|^(?:list|show)(?: me)?(?: your| my)? memor(?:y|ies)$|^what have i told you$/.test(s)){
+  if(!memory.length)return say('memEmpty',null,'curious');
+  ui({type:'user',text,source});const id='f'+Date.now();ui({type:'stream',id,text:memory.slice(-30).map(x=>'- '+x).join('\n')});ui({type:'end',id});
+  if(source==='voice'||S.speakChat)speakLine(LN('memList'),{emo:'happy'});return true;
+ }
+ /* tiny fun */
+ if(/^(?:flip|toss) a coin$|^heads or tails$/.test(s))return say('coin',{r:Math.random()<.5?'heads':'tails'});
+ if((m=s.match(/^roll (?:a |an |the )?(?:d(\d+)|die|dice|d ?(\d+)|(\d+)[ -]sided die)$/))){const n=Math.max(2,Math.min(1000,+(m[1]||m[2]||m[3]||6)));return say('dice',{r:1+Math.floor(Math.random()*n)},'excited')}
+ if(/^(what can you do|what do you do|help|what are your (abilities|skills|powers)|what are you capable of)$/.test(s))return say('help',null,'happy');
+ /* original housekeeping */
+ if(/^(open|show|bring up) (the )?(text )?(chat|chat ?bot|chat window|chat panel)$/.test(s)){N({cmd:'chatShow'});return say('hello',null,'happy')&&true}
+ if(/^(come (here|to the stage|to the front|back)|go to the stage|wake up|get on stage)$/.test(s)){say('stage',null,'excited');N({cmd:'stage'});return true}
+ if(/^(go (to )?(sleep|idle)|go away|go chill|chill|go to the notch|go hide)$/.test(s)){say('idleGo',null,'sleepy');setTimeout(()=>N({cmd:'idle'}),1800);return true}
+ if(/^(stop listening|mute (the )?(mic|microphone)|mic off|turn (off )?the mic off)$/.test(s)){say('micOff');setTimeout(()=>V.setSetting('mic',false),2500);return true}
+ if(/^(hi|hello|hey|yo|hey there|hi there|good (morning|afternoon|evening))( orby| sara| sha| yellow)?$/.test(s))return say('hello',null,'happy');
+ if(/^(thanks|thank you|thanks a lot|thank you so much|cheers|thx)( orby| sara| sha| yellow)?$/.test(s))return say('thanks',null,'shy');
+ if(/^(you'?re |you are )(the best|great|awesome|amazing|so smart|so good|a genius)$|^good (girl|boy|job|bot)$|^nice work$|^well done$/.test(s))return say('compliment',null,'shy');
+ if((m=s.match(/^(?:launch|open|start) (?:up )?(?:the )?([a-z0-9][a-z0-9 .+&'-]{1,30})$/))&&m[1].trim().split(/\s+/).length<=2&&!/\b(and|then|search|google|click|type|tab|page|file|folder|chat|settings|the|door|doors)\b/.test(m[1])){
+  let target=m[1].trim();const domain=/^[a-z0-9-]+(\.[a-z]{2,})+$/.test(target);if(domain)target='https://'+target;
+  const pretty=m[1].trim().replace(/\b[a-z]/g,c=>c.toUpperCase());ui({type:'user',text,source});applyEmo('happy');
+  native('open',{target}).then(r=>{if(/^Could not/.test(r.text||'')){speakLine(LN('cantOpen',{x:pretty}),{emo:'worried'})}});return true}
+ return false;
+}
+
+/* ───────── the conversation turn ───────── */
+V.stopAll=()=>{turn++;turnActive=false;if(abortCtl){try{abortCtl.abort()}catch(e){}}N({cmd:'stopSpeak'});emoQ.length=0;setState('idle')};
+V.ask=async(text,source,opts)=>{
+ source=source||'voice';curVoice=source==='voice';
+ const qm=String(text).match(QUICK_RE);
+ if(qm&&String(text).slice(qm[0].length).trim()){quick=true;text=String(text).slice(qm[0].length)}
+ else if(!(opts&&opts.noFast))quick=false;pttOn=false;const act=!!(opts&&opts.act);
+ V.stopAll();
+ if(!(opts&&(opts.noFast||opts.browse))&&fastPath(text,source)){engagedUntil=Date.now()+12000;markSeen();return}
+ reactToUser(text);
+ const my=turn;turnActive=true;turnStart=Date.now();speechCount=0;quips=0;markSeen();setState('thinking');
+ ui({type:'user',text:(opts&&opts.display)||text,source});LOG('ask',source,text);
+ if(!S.model){ui({type:'note',text:ollamaOK?'No model selected.':'Ollama isn’t reachable.'});turnActive=false;setState('idle');applyEmo('sad');return}
+ loadFor(text);if(opts&&opts.prompt)loadFor(opts.prompt);const browse=!!(opts&&opts.browse);if(browse){loaded.add('browser');quick=false}
+ history.push({role:'user',content:(source==='chat'?'(typed) ':'')+(act?'(do) ':'')+((opts&&opts.prompt)||text)+(browse?'\n[browser task: you drive Safari yourself with the safari tool. Look at the page after every action, click and type using the element ids, and stop only when the page shows the goal is done.]':'')+(quick?'\n[quick mode: answer briefly, use at most one round of tools]':'')+'\n[time now: '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+']'});
+ const speak=source==='voice'||S.speakChat;
+ let toolsUsed=false,nudged=false,fillerSaid=false;const seen={};
+ const fillerT=null;
+ if(opts&&opts.pre){
+  const pn=opts.pre.name,pa=opts.pre.args||{},tid0='p'+Date.now();let po;
+  setState('thinking');toolEmo(pn);ui({type:'tool',id:tid0,name:pn,summary:summ(pn,pa),status:'run'});
+  try{po=await execTool(pn,pa)}catch(e){po={text:'Tool error: '+e}}
+  if(my!==turn)return;
+  try{if(po.image)po=await handleImage(po,pn,pa)}catch(e){po={text:'Vision failed: '+e}}
+  if(my!==turn)return;
+  const um=history[history.length-1];if(EXTERNAL.has(pn))um.ext=true;um.content+='\n[tool result for '+pn+']\n'+(po.text||'(no output)');
+  if(pendingImages.length){um.images=pendingImages.slice();pendingImages=[]}
+  ui({type:'tool',id:tid0,name:pn,summary:summ(pn,pa),status:/^(Could not|Cannot|Tool error)/i.test(po.text||'')?'err':'ok',detail:(po.text||'').slice(0,400)});
+ }
+ try{
+  for(let step=0;step<(quick?3:(browse?26:14));step++){
+   trimHistory();pendingImages=[];
+   const id='m'+Date.now()+'_'+step;
+   const {res,sp}=await chatWithRetry(my,speak,id);
+   if(my!==turn)return;
+   sp.end();const shown=sp.display();ui({type:'stream',id,text:shown});ui({type:'end',id});
+   const calls=res.calls.length?res.calls:extractTextCalls(res.content);
+   const am={role:'assistant',content:res.calls.length?cleanStream(res.content,true).replace(tagRe,'').trim():(calls.length?res.content:cleanStream(res.content,true).replace(tagRe,'').trim())};
+   if(res.calls.length)am.tool_calls=res.calls;
+   history.push(am);
+   if(!calls.length){
+    if(!shown.trim()&&!nudged){nudged=true;history.push({role:'user',content:toolsUsed?'(System: tell the user the result now in one or two short sentences.)':'(System: reply to the user briefly.)'});continue}
+    break;
+   }
+   toolsUsed=true;setState('thinking');
+   for(const cl of calls){
+    const rawName=(cl.function&&cl.function.name)||'';const name=resolveTool(rawName);
+    let args=(cl.function&&cl.function.arguments)||{};if(typeof args==='string'){try{args=JSON.parse(args)}catch(e){args={}}}
+    const tid_='t'+Date.now()+Math.random();let out;
+    if(!name){
+     out={text:`Unknown tool "${rawName}". Valid tools: ${[...TOOLNAMES].join(', ')}.`};
+     ui({type:'tool',id:tid_,name:rawName||'?',summary:'',status:'err',detail:out.text});
+    }else{
+     args=fixArgs(name,args);const bad=validate(name,args);const key=name+JSON.stringify(args);
+     ui({type:'tool',id:tid_,name,summary:summ(name,args),status:'run'});toolEmo(name);
+     if(quick&&(!QUICK.has(name)||step>0))out={text:'Not available in quick mode. Answer now with what you have.'};
+     else if(bad)out={text:bad};
+     else if((seen[key]||0)>=2)out={text:'You already ran this exact call twice. Do not repeat it: try a different approach or answer with what you have.'};
+     else{seen[key]=(seen[key]||0)+1;
+      let ok=true;
+      if(needsOk(name,args)&&tainted()){const r=await native('_confirm',{text:'Orby has read outside content (web, file, mail or screen) and now wants to run '+name+':\n\n'+JSON.stringify(args).slice(0,500)});ok=r.text==='yes';turnStart=Date.now();if(my!==turn)return}
+      if(quick&&name==='web_search')args.read_pages=0;
+      try{out=ok?await execTool(name,args):{text:'The user denied permission.'}}catch(e){out={text:'Tool error: '+e}}}
+     if(my!==turn)return;
+     if(out.memory)memory=out.memory;
+     if(out.image)out=await handleImage(out,name,args);
+     LOG('tool',name,(out.text||'').slice(0,160));
+     ui({type:'tool',id:tid_,name,summary:summ(name,args),status:(bad||/^(Unknown|Could not|Cannot|No (query|command)|Tool (error|timed)|Missing|Safari error|AppleScript error|Download failed|.*failed)/i.test(out.text||''))?'err':'ok',detail:(out.text||'').slice(0,400)});
+    }
+    if(/^(Unknown|Could not|Cannot|Missing|Tool (error|timed)|Safari error|AppleScript error|Download failed)/i.test(out.text||'')){applyEmo(pick(['confused','worried']));}
+    const content=String(out.text||'(no output)');
+    if(res.calls.length)history.push({role:'tool',tool_name:name||rawName,content,ext:EXTERNAL.has(name)});
+    else history.push({role:'user',content:`[tool result for ${name||rawName}]\n${content}`,ext:EXTERNAL.has(name)});
+    if(pendingImages.length){history.push({role:'user',content:'(image from '+(name||rawName)+')',images:pendingImages.slice()});pendingImages=[]}
+   }
+  }
+ }catch(e){
+  if(my!==turn||(e&&e.name==='AbortError'))return;
+  LOG('turn failed',String(e));applyEmo('sad');
+  ui({type:'note',text:'Something broke: '+(e&&e.message||e)});
+  if(speak)speakLine(LN('fail'),{emo:'sad'})
+  refreshModels();
+ }
+ if(fillerT)clearTimeout(fillerT);
+ if(my!==turn)return;
+ history=history.filter(m=>!(m.role==='user'&&String(m.content).startsWith('(System:')));
+ history.forEach(m=>{delete m.images;if((m.role==='tool'||String(m.content).startsWith('[tool result'))&&String(m.content).length>2500)m.content=String(m.content).slice(0,2500)+' …'});
+ engagedUntil=Date.now()+12000;turnActive=false;
+ if(state!=='speaking')setState('idle');
+};
+
+/* ───────── personality: instant reactions ───────── */
+function greet(){
+ const h=new Date().getHours();let k=h<5?'gLate':h<12?'gMorning':h<18?'gAfternoon':'gEvening';
+ if(lastGapDays>=2)k='gBack';
+ speakLine(LN(k,{d:lastGapDays}),{emo:'happy'});
+}
+const REACT=[
+ [/\b(thank(s| you)|appreciate|love you|good (job|bot)|well done|nice work|awesome|amazing|you('re| are) (the best|great|awesome|smart|cool|funny|incredible))\b/i,['shy','proud','grateful','love','happy']],
+ [/\b(stupid|dumb|useless|idiot|hate you|worst|terrible|you suck)\b/i,['sad','annoyed','worried']],
+ [/\b(joke|funny|lol|haha|hilarious)\b/i,['laughing','silly','happy']],
+ [/\b(i('m| am) (sad|tired|stressed|anxious|sick|exhausted|depressed|lonely)|bad day|can't sleep)\b/i,['worried','sad']],
+ [/\b(i (won|passed|did it|got (the job|in))|promoted|birthday|congrat|yay|finally)\b/i,['excited','happy']],
+ [/\b(scary|spider|ghost|horror|afraid|scared)\b/i,['scared','nervous']],
+ [/\b(good ?night|bedtime|going to sleep)\b/i,['sleepy','tired']],
+ [/\b(cute|flirt|wink|handsome|pretty)\b/i,['wink','shy']],
+ [/\b(dance|party|celebrate)\b/i,['excited','silly']],
+ [/\b(cool|chill|sunglasses)\b/i,['cool','smug']],
+ [/\b(wake up|hurry|quick|fast|asap)\b/i,['determined','excited']],
+ [/\b(how are you|how's it going|what's up)\b/i,['happy','curious']]
+];
+function reactToUser(t){
+ for(const [re,list] of REACT){if(re.test(t)){const e=pick(list);applyEmo(e);if(/dance|party|celebrate/i.test(t))V.fx('dance');else if(e==='excited'||e==='laughing')V.fx('jump');return}}
+ applyEmo(pick(['curious','curious','thinking','determined']));
+}
+function guessEmo(t){
+ if(/\b(ha ?ha|lol|funny|hilarious)\b/i.test(t))return 'laughing';
+ if(/\b(sorry|unfortunately|couldn't|can't|failed|no luck)\b/i.test(t))return 'sad';
+ if(/\b(wow|whoa|no way|incredible)\b/i.test(t))return 'surprised';
+ if(/\?\s*$/.test(t))return 'curious';
+ if(/!\s*$/.test(t)&&t.length<70)return 'happy';
+ return null;
+}
+const TOOLEMO={web_search:'curious',fetch_url:'curious',safari:'determined',run_shell:'determined',run_python:'determined',look_at_screen:'curious',look_at_user:'curious',read_screen_text:'curious',applescript:'determined',type_text:'determined',remember:'happy',weather:'curious',news:'curious',wiki:'curious',calc:'thinking',convert:'thinking',calendar:'curious',reminders:'curious',notes:'curious',mail:'curious',music:'happy',apps:'determined',system:'determined',click_text:'determined',find_on_screen:'curious',look_at_image:'curious',find_files:'curious',briefing:'happy'};
+function toolEmo(n){const e=TOOLEMO[n];if(e){applyEmo(e);if(n==='look_at_user')V.fx('nod')}}
+
+/* ───────── ears → brain ───────── */
+const FILLER=/^(uh+|um+|hm+|mm+|ah+|oh+|huh|eh|the|a|an|and|so|but|i|it|is|like)[.!?]?$/i;
+const isNoise=t=>{t=t.trim();return t.length<3||FILLER.test(t)};
+V.heard=({text,partial})=>{
+ if(partial){if(state==='idle')setState('listening');return}
+ let t=(text||'').trim();
+ const back=()=>{if(state==='listening')setState(turnActive?'thinking':'idle')};
+ if(!t||isNoise(t)){back();return}
+ const named=/\b(orb(y|ie|i|ee)|sara+h?|zara|sha+h?|shaw|yellow)\b/i.test(t);
+ if((mode==='idle'||S.wake)&&!named&&Date.now()>engagedUntil){back();return}
+ t=t.replace(/^(hey|hi|yo|ok|okay)?[, ]*(orb(y|ie|i|ee)|sara+h?|zara|sha+h?|shaw|yellow)[,.!?: ]*/i,'').trim();
+ if(!t){reply('('+CH[curChar].name+')',LN('heard'),'curious','voice');return}
+ if(turnActive&&t.split(/\s+/).length<2&&!/^(stop|cancel|wait|no)\b/i.test(t)){back();return}
+ LOG('heard',t);
+ if(/^(stop|quiet|shut up|be quiet|cancel|never ?mind|enough)[.!]?$/i.test(t)){V.stopAll();return}
+ N({cmd:'route',text:t,source:'voice'});
+};
+/* ───────── hold-to-talk + instant commands (driven from Swift) ───────── */
+V.pttStart=()=>{V.stopAll();pttOn=true;V._lp=Date.now();setState('listening');applyEmo('curious')};
+V.pttPartial=o=>{V._lp=Date.now()};
+V.pttCancel=()=>{pttOn=false;if(state==='listening')setState(turnActive?'thinking':'idle')};
+V.fastStart=()=>{pttOn=false;if(state==='listening'||state==='idle')setState('thinking');applyEmo('determined')};
+V.fastDone=({text,ok,msg,source})=>{
+ pttOn=false;if(state==='listening'||state==='thinking')setState(turnActive?'thinking':'idle');
+ ui({type:'user',text,source});ui({type:'note',text:(ok?'✓ ':'⚠︎ ')+msg});
+ engagedUntil=Date.now()+12000;
+ if(ok){applyEmo(pick(['happy','determined','proud']));V.fx('nod')}
+ else{applyEmo(pick(['confused','worried']));if(source==='voice'||S.speakChat){emoQ.push('worried');N({cmd:'speak',text:String(msg).replace(/\(.*?\)/g,'').slice(0,160)})}}
+};
+V.speakEvent=({type,len})=>{
+ lastSpeakEv=Date.now();
+ if(type==='start'){const x=emoQ.shift();if(x){const [e,a]=String(x).split('|');if(e)applyEmo(e);if(a)V.fx(a)}setState('speaking')}
+ else if(type==='mouth'){mouthE=Math.min(1,.45+len/9)}
+ else if(type==='done'){setState(turnActive?'thinking':'idle')}
+};
+/* watchdog: nothing can stay stuck */
+setInterval(()=>{
+ const now=Date.now();
+ if(turnActive&&now-turnStart>150000){LOG('watchdog: turn too long');V.stopAll();ui({type:'note',text:'That took too long, so I stopped. Try again?'});applyEmo('confused')}
+ if(!turnActive&&state==='thinking')setState('idle');
+ if(state==='speaking'&&now-lastSpeakEv>40000){LOG('watchdog: speaking stuck');N({cmd:'stopSpeak'});setState('idle')}
+ if(state==='listening'&&now-lastSpeakEv>0&&!turnActive){/* partials stop arriving */ if(!V._lp||now-V._lp>8000)setState('idle')}
+},4000);
+const _heard=V.heard;V.heard=o=>{if(o&&o.partial)V._lp=Date.now();_heard(o)};
+N({cmd:'ready'});
+})();
+</script></body></html>

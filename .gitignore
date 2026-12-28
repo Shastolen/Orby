@@ -1,0 +1,6 @@
+.DS_Store
+*.app/
+build.log
+.hash
+.failed
+Orby.bin

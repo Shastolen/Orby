@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111114;color:#f3f3f6;font-family:-apple-system,"SF Pro Display",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden}
+body{display:flex;flex-direction:column;padding:46px 30px 22px;background:radial-gradient(900px 500px at 50% -10%,rgba(255,190,70,.14),transparent 60%),#111114}
+h1{font-size:26px;font-weight:650;letter-spacing:-.02em}
+.sub{margin-top:8px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.6)}
+#list{flex:1;overflow-y:auto;margin:18px -8px 12px;padding:0 8px}
+#list::-webkit-scrollbar{width:0}
+.gh{margin:16px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;margin-bottom:7px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08)}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.1);color:#fff}
+.row.ok .dot{background:#2fbf71}.row.no .dot{background:#e5484d}
+.t{flex:1;min-width:0}.t b{font-size:14px;font-weight:600}.t span{display:block;font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;line-height:1.35}
+.req{font-size:10px;letter-spacing:.08em;color:#ffcb6b;margin-left:6px;font-weight:600}
+button{font:inherit;font-size:12.5px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 13px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.22)}button:active{transform:scale(.96)}
+button.main{background:linear-gradient(180deg,#ffb347,#ff8a1f);border:none;color:#1a1004;font-weight:650;padding:10px 20px;font-size:14px}
+button.main:disabled{opacity:.5}
+.foot{display:flex;gap:10px;align-items:center}
+.foot .sp{flex:1}
+.tip{margin-top:12px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.42)}
+#hk{margin-top:10px;font-size:12px}
+</style></head><body>
+<h1>Let’s set Orby up once.</h1>
+<div class="sub">Allow everything now and Orby will never interrupt you with a permission pop-up later. Press <b>Allow everything</b>, answer each system dialog, and you’re done.</div>
+<div id="list"></div>
+<div class="foot"><button class="main" id="all">Allow everything</button><button id="rl" title="Needed once after Screen Recording is switched on">Restart Orby</button><span class="sp"></span><button id="done">Done</button></div>
+<div id="hk" class="sub"></div>
+<div class="tip">Tip: in System Settings › Keyboard set “Press 🌐 key to” → <b>Do Nothing</b>, so Fn doesn’t open the emoji picker. Orby re-checks these every second, so rows turn green as soon as you switch them on. You can reopen this window from the Orby menu bar icon › Permissions.</div>
+<script>
+const post=m=>{try{webkit.messageHandlers.native.postMessage(m)}catch(e){}};
+const $=id=>document.getElementById(id);
+window.Setup={update(o){
+ const items=o.items||[];const groups={core:'System access',apps:'Apps Orby can control'};let h='';
+ ['core','apps'].forEach(g=>{const rows=items.filter(i=>i.group===g);if(!rows.length)return;h+='<div class="gh">'+groups[g]+'</div>';
+  rows.forEach(i=>{const st=i.state,mark=st==='ok'?'✓':st==='no'?'✕':'';
+   const btn=st==='ok'?'':(st==='no'||['accessibility','screen','input'].includes(i.id)&&st!=='ok'?'<button data-o="'+i.id+'">Open Settings</button>':'')+(st==='ask'?'<button data-a="'+i.id+'">Allow</button>':'');
+   h+='<div class="row '+st+'"><div class="dot">'+mark+'</div><div class="t"><b>'+i.title+'</b>'+(i.core?'<span class="req">NEEDED</span>':'')+'<span>'+i.why+'</span></div>'+btn+'</div>'})});
+ $('list').innerHTML=h;
+ $('all').disabled=!!o.busy;$('all').textContent=o.busy?'Waiting for you…':'Allow everything';
+ $('hk').textContent=o.hotkey?'Fn + Space is live: it switches type mode on and off in any app.':'Fn + Space switches on once Accessibility is allowed.';
+ $('hk').style.color=o.hotkey?'#6ee7a6':'';
+}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a)post({cmd:'ask',id:b.dataset.a});else if(b.dataset.o)post({cmd:'open',id:b.dataset.o});
+ else if(b.id==='all')post({cmd:'all'});else if(b.id==='done')post({cmd:'done'});else if(b.id==='rl')post({cmd:'relaunch'})});
+post({cmd:'ready'});
+</script></body></html>

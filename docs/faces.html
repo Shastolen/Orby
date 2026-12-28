@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orby · Faces Demo (Sara · Sha · Yellow)</title>
+<style>
+:root{--bg:#0b0d14;--panel:rgba(18,22,33,.82);--line:rgba(255,255,255,.1);--text:#eef1f8;--muted:rgba(238,241,248,.62);--accent:#ff9a5c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 24%,#1a2136 0%,#0b0d14 62%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;overflow-x:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line);background:rgba(11,13,20,.6);backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}
+header a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);transition:.2s}
+header a:hover{color:#fff;border-color:rgba(255,255,255,.28)}
+.title{font-weight:700;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);transition:background .25s,box-shadow .25s}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 44px;display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:24px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.stage{position:relative;aspect-ratio:1/1;border-radius:28px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.07),rgba(255,255,255,.015) 62%,transparent);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;cursor:pointer;user-select:none}
+#ball{position:absolute;overflow:visible}
+.stage-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;backdrop-filter:blur(20px);display:flex;flex-direction:column;gap:18px}
+.sec h3{margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:12.5px;color:var(--text);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:7px 12px;cursor:pointer;transition:transform .08s,background .15s,border-color .15s}
+button:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.24)}
+button:active{transform:scale(.96)}
+button.on{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent);color:#fff;font-weight:600}
+.char-btn{flex:1;min-width:96px;padding:10px 14px;border-radius:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.swatch{width:10px;height:10px;border-radius:50%}
+#badge{font-size:12px;color:var(--muted);margin-left:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="title"><span class="dot" id="dot"></span>Orby Faces <span style="color:var(--muted);font-weight:400">· Interactive Demo</span></div>
+  <div style="display:flex;gap:8px">
+    <a href="./night-sky.html">Night Sky Demo →</a>
+    <a href="./index.html">← All Demos</a>
+  </div>
+</header>
+<main>
+  <div class="stage" id="stage" title="Move mouse to look around · Click to poke!">
+    <svg id="ball" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -50 480 490">
+<defs>
+<linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2e8"/><stop offset=".7" stop-color="#ffe0cc"/><stop offset="1" stop-color="#fbcdb4"/></linearGradient>
+<linearGradient id="hgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8823e"/><stop offset=".55" stop-color="#c4602b"/><stop offset="1" stop-color="#8f3d1a"/></linearGradient>
+<linearGradient id="hgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46589c"/><stop offset=".55" stop-color="#27346a"/><stop offset="1" stop-color="#141a3a"/></linearGradient>
+<linearGradient id="irF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4f46"/><stop offset=".45" stop-color="#1fae86"/><stop offset="1" stop-color="#b8ffe0"/></linearGradient>
+<linearGradient id="irM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2e00"/><stop offset=".5" stop-color="#e29a1c"/><stop offset="1" stop-color="#fff0a6"/></linearGradient>
+<linearGradient id="scG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd5ea"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="scarfF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee5a4f"/><stop offset="1" stop-color="#b92f2f"/></linearGradient>
+<linearGradient id="scarfM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9c9c"/><stop offset="1" stop-color="#1f6470"/></linearGradient>
+<radialGradient id="Y_g1" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FFF4A0"/><stop offset=".4" stop-color="#FFD21F"/><stop offset="1" stop-color="#DE8F00"/></radialGradient>
+<clipPath id="Y_clip"><circle cx="200" cy="200" r="168"/></clipPath>
+<clipPath id="headclip"><path id="headClipP"/></clipPath>
+<clipPath id="eclip"><path id="eclipP"/></clipPath>
+<clipPath id="mclip"><path id="mclipP"/></clipPath>
+</defs>
+<ellipse id="shadow" cx="200" cy="424" rx="120" ry="10" fill="#000" opacity=".16"/>
+<circle id="halo" cx="200" cy="215" r="196" fill="none" stroke="#ffd37a" stroke-width="7" opacity="0"/>
+<g id="body">
+ <g id="anime">
+ <!-- ahoge (sways) -->
+ <g id="ahoge"><path id="ahogeO" fill="none" stroke="#2a120c" stroke-width="15" stroke-linecap="round"/><path id="ahogeI" fill="none" stroke="url(#hgF)" stroke-width="8" stroke-linecap="round"/></g>
+ <!-- back hair -->
+ <g id="hbF">
+  <path d="M318 112 C376 82 430 152 410 244 C402 298 372 342 336 366 C352 318 358 264 346 214 C338 180 326 152 312 134Z" fill="url(#hgF)" stroke="#2a120c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M368 130 C392 176 394 232 376 292" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="9" stroke-linecap="round"/>
+  <path d="M62 215 C36 120 100 44 200 42 C300 44 364 120 338 215 C352 270 348 324 332 364 C306 342 292 308 296 278 L104 278 C108 308 94 342 68 364 C52 324 48 270 62 215Z" fill="url(#hgF)" stroke="#2a120c" stroke-width="6" stroke-linejoin="round"/>
+ </g>
+ <g id="hbM">
+  <path d="M62 222 C38 120 100 40 200 38 C300 40 362 120 338 222 C346 262 336 292 322 306 C316 280 306 262 296 256 L104 256 C94 262 84 280 78 306 C64 292 54 262 62 222Z" fill="url(#hgM)" stroke="#111530" stroke-width="6" stroke-linejoin="round"/>
+ </g>
+ <!-- scarf (behind chin) -->
+ <g id="scarf">
+  <path id="scarfP" d="M80 372 C88 342 144 336 200 336 C256 336 312 342 320 372 C326 400 292 418 200 418 C108 418 74 400 80 372Z" stroke="#2a120c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M110 362 C150 380 250 380 290 362" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/>
+  <path id="knotP" d="M226 364 C242 348 280 352 286 374 C290 396 258 404 238 396 C222 388 220 374 226 364Z" stroke="#2a120c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M240 372 C252 381 266 381 277 372" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+  <path d="M130 392 C170 404 230 404 270 392" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <!-- ears (male) -->
+ <g id="ears"><ellipse cx="62" cy="240" rx="14" ry="22" fill="#ffdcc6" stroke="#3a1a14" stroke-width="5"/><ellipse cx="338" cy="240" rx="14" ry="22" fill="#ffdcc6" stroke="#3a1a14" stroke-width="5"/></g>
+ <!-- head -->
+ <path id="head" fill="url(#skinG)" stroke="#3a1a14" stroke-width="6" stroke-linejoin="round"/>
+ <g id="face">
+  <g id="fringeShadow" clip-path="url(#headclip)"><path id="fsP" fill="#e2a28e" opacity=".5"/></g>
+  <g id="blushes">
+   <ellipse id="cL" cx="108" cy="276" rx="28" ry="15" fill="#ff7f93" opacity="0"/>
+   <ellipse id="cR" cx="292" cy="276" rx="28" ry="15" fill="#ff7f93" opacity="0"/>
+   <path id="chL" d="M92 268 l8 14 M104 266 l8 14 M116 266 l8 14" stroke="#ff5a78" stroke-width="3" stroke-linecap="round" fill="none" opacity="0"/>
+   <path id="chR" d="M276 266 l8 14 M288 266 l8 14 M300 268 l8 14" stroke="#ff5a78" stroke-width="3" stroke-linecap="round" fill="none" opacity="0"/>
+  </g>
+  <path id="nose" d="M196 276 Q200 280 205 276" fill="none" stroke="#a8604e" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- eyes -->
+  <g id="eL" transform="translate(142 220)">
+   <g id="eLs">
+    <path id="scL" fill="url(#scG)"/>
+    <g clip-path="url(#eclip)">
+     <g id="irL">
+      <ellipse id="iL" cx="0" cy="4" rx="25" ry="31" fill="url(#irF)"/>
+      <ellipse id="pL" cx="0" cy="5" rx="11" ry="15" fill="#06201b"/>
+      <path id="hL" d="M0 9 C-15 -2 -15 -15 -7 -15 C-3 -15 0 -11 0 -8 C0 -11 3 -15 7 -15 C15 -15 15 -2 0 9Z" fill="#ff3d78" stroke="#2a120c" stroke-width="2" opacity="0"/>
+      <path id="stL" d="M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z" fill="#fff2a0" stroke="#2a120c" stroke-width="2" opacity="0"/>
+      <ellipse id="pLh" cx="-9" cy="-8" rx="8.5" ry="9.5" fill="#fff"/>
+      <circle id="pLh2" cx="10" cy="16" r="3.8" fill="#fff" opacity=".9"/>
+     </g>
+     <rect x="-50" y="-52" width="100" height="30" fill="#1a0c10" opacity=".18"/>
+    </g>
+    <path id="lidL" fill="none" stroke="#2a120c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="flkL" fill="#2a120c"/>
+    <path id="loL" fill="none" stroke="#2a120c" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+   </g>
+   <path id="aL" d="M-32 10 Q0 -34 32 10" fill="none" stroke="#2a120c" stroke-width="9" stroke-linecap="round" opacity="0"/>
+   <path id="sL" fill="none" stroke="#2a120c" stroke-width="4" stroke-linecap="round" opacity="0"/>
+  </g>
+  <g id="eR" transform="translate(258 220) scale(-1 1)">
+   <g id="eRs">
+    <path id="scR" fill="url(#scG)"/>
+    <g clip-path="url(#eclip)">
+     <g id="irR">
+      <ellipse id="iR" cx="0" cy="4" rx="25" ry="31" fill="url(#irF)"/>
+      <ellipse id="pR" cx="0" cy="5" rx="11" ry="15" fill="#06201b"/>
+      <path id="hR" d="M0 9 C-15 -2 -15 -15 -7 -15 C-3 -15 0 -11 0 -8 C0 -11 3 -15 7 -15 C15 -15 15 -2 0 9Z" fill="#ff3d78" stroke="#2a120c" stroke-width="2" opacity="0"/>
+      <path id="stR" d="M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z" fill="#fff2a0" stroke="#2a120c" stroke-width="2" opacity="0"/>
+      <ellipse id="pRh" cx="-9" cy="-8" rx="8.5" ry="9.5" fill="#fff"/>
+      <circle id="pRh2" cx="10" cy="16" r="3.8" fill="#fff" opacity=".9"/>
+     </g>
+     <rect x="-50" y="-52" width="100" height="30" fill="#1a0c10" opacity=".18"/>
+    </g>
+    <path id="lidR" fill="none" stroke="#2a120c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="flkR" fill="#2a120c"/>
+    <path id="loR" fill="none" stroke="#2a120c" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+   </g>
+   <path id="aR" d="M-32 10 Q0 -34 32 10" fill="none" stroke="#2a120c" stroke-width="9" stroke-linecap="round" opacity="0"/>
+   <path id="sR" fill="none" stroke="#2a120c" stroke-width="4" stroke-linecap="round" opacity="0"/>
+  </g>
+  <path id="tear" d="M112 262 Q102 288 112 300 Q124 288 112 262Z" fill="#9bdcff" stroke="#2a120c" stroke-width="3" opacity="0"/>
+  <path id="tearR" d="M288 262 Q278 288 288 300 Q300 288 288 262Z" fill="#9bdcff" stroke="#2a120c" stroke-width="3" opacity="0"/>
+  <path id="tongueOut" d="M186 312 Q202 362 222 312Z" fill="#ff7f8f" stroke="#2a120c" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+  <path id="mouth" fill="#7a2432" stroke="#2a120c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#mclip)"><ellipse id="tongue" cx="200" cy="318" rx="14" ry="7" fill="#ff8c9c" opacity="0"/></g>
+  <g id="bandaid" opacity="0" transform="translate(292 300) rotate(-28)"><rect x="-16" y="-6" width="32" height="12" rx="6" fill="#f3c98b" stroke="#2a120c" stroke-width="2.5"/><rect x="-5" y="-6" width="10" height="12" fill="#e2ab63"/></g>
+ </g>
+ <!-- front hair -->
+ <g id="hfF">
+  <path d="M54 246 C30 130 104 32 200 32 C296 32 370 130 346 246 Q344 272 330 288 Q318 262 314 236 C312 204 308 186 298 176 Q282 160 270 138 Q264 156 248 166 Q236 148 222 134 Q214 156 198 170 Q188 150 170 136 Q166 158 142 166 Q128 152 114 138 Q108 164 94 190 C88 206 84 224 84 240 Q80 266 70 288 Q58 270 54 246Z" fill="url(#hgF)" stroke="#2a120c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M270 138 C268 112 262 90 250 70 M222 134 C222 108 214 86 204 66 M170 136 C170 110 164 90 154 70 M114 138 C112 112 104 94 92 80" fill="none" stroke="#7a3418" stroke-opacity=".65" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M104 96 C134 62 186 52 236 62" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="13" stroke-linecap="round"/>
+  <path d="M96 190 C90 214 90 238 86 262 M312 200 C314 222 318 244 322 268" fill="none" stroke="#7a3418" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+  <g id="bowF"><path d="M318 108 C292 84 276 118 302 130Z" fill="#e0453f" stroke="#2a120c" stroke-width="4.5" stroke-linejoin="round"/><path d="M318 108 C346 84 360 120 334 132Z" fill="#e0453f" stroke="#2a120c" stroke-width="4.5" stroke-linejoin="round"/><circle cx="318" cy="114" r="9" fill="#c1302d" stroke="#2a120c" stroke-width="4"/></g>
+  <path d="M112 84 l12 -10 l8 12 l-12 10z" fill="#ffd45c" stroke="#2a120c" stroke-width="3.5" stroke-linejoin="round"/>
+ </g>
+ <g id="hfM">
+  <path d="M58 242 C36 130 100 30 200 28 C300 30 364 130 342 242 L338 268 L322 250 L318 214 L308 176 L292 190 L286 138 L262 172 L244 128 L226 164 L204 122 L186 164 L164 130 L148 172 L120 140 L112 182 L92 196 L82 228 L76 262 L62 266Z" fill="url(#hgM)" stroke="#111530" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M286 138 C284 108 272 82 256 60 M244 128 C240 100 228 80 214 56 M204 122 C200 96 188 76 172 54 M164 130 C158 106 144 88 128 70" fill="none" stroke="#0b0f26" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M96 100 C130 64 190 50 244 62" fill="none" stroke="#9bb0ff" stroke-opacity=".34" stroke-width="12" stroke-linecap="round"/>
+ </g>
+ <!-- brows, shades, effects on top of hair -->
+ <g id="bL" transform="translate(142 160)"><path id="bLp" d="M-28 3 Q0 -7 28 -1" fill="none" stroke="#2a120c" stroke-width="6" stroke-linecap="round"/></g>
+ <g id="bR" transform="translate(258 160)"><path id="bRp" d="M-28 -1 Q0 -7 28 3" fill="none" stroke="#2a120c" stroke-width="6" stroke-linecap="round"/></g>
+ <g id="shades" opacity="0">
+  <path d="M96 180 Q96 170 108 170 L182 170 Q194 170 194 184 L190 234 Q186 258 162 258 L118 258 Q100 258 98 232Z" fill="#101018" stroke="#2a120c" stroke-width="4"/>
+  <path d="M206 184 Q206 170 218 170 L292 170 Q304 170 304 180 L302 232 Q300 258 282 258 L238 258 Q214 258 210 234Z" fill="#101018" stroke="#2a120c" stroke-width="4"/>
+  <path d="M194 188 Q200 180 206 188" stroke="#2a120c" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M112 186 L156 186 M230 186 L274 186" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <path id="sweat" d="M326 150 Q316 174 326 186 Q338 174 326 150Z" fill="#9bdcff" stroke="#2a120c" stroke-width="3" opacity="0"/>
+ </g>
+ <g id="yel" style="display:none">
+ <circle cx="200" cy="200" r="168" fill="url(#Y_g1)"/>
+ <g clip-path="url(#Y_clip)">
+  <g id="Y_facets">
+   <polygon points="30,120 210,40 260,180 90,260" fill="#FFF6B0" opacity=".30"/>
+   <polygon points="240,30 400,140 330,260 250,170" fill="#E58E00" opacity=".24"/>
+   <polygon points="60,300 200,230 330,330 220,400" fill="#C46F00" opacity=".24"/>
+   <polygon points="150,80 300,70 280,150 170,170" fill="#FFFFFF" opacity=".14"/>
+   <polygon points="10,200 90,160 120,290 20,300" fill="#FFB800" opacity=".34"/>
+   <polygon points="300,250 400,230 390,330 310,350" fill="#8a4b00" opacity=".18"/>
+   <path d="M50 255 Q150 212 345 272" stroke="#7a4a00" stroke-opacity=".28" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <path d="M70 90 L150 60 M80 105 L170 72 M92 122 L190 84" stroke="#1b1206" stroke-opacity=".16" stroke-width="3" fill="none"/>
+   <path d="M290 330 L350 290 M275 345 L345 305 M262 358 L330 322" stroke="#1b1206" stroke-opacity=".2" stroke-width="3" fill="none"/>
+  </g>
+  <g id="Y_speckle" fill="#7a4a00" opacity=".13"></g>
+ </g>
+ <path id="Y_o2" fill="none" stroke="#4a2c00" stroke-width="3" opacity=".6"/>
+ <path id="Y_o1" fill="none" stroke="#1b1206" stroke-width="7" stroke-linejoin="round"/>
+ <g id="Y_face">
+  <circle id="Y_cL" cx="104" cy="240" r="24" fill="#ff6f4d" opacity="0"/>
+  <circle id="Y_cR" cx="306" cy="226" r="26" fill="#ff6f4d" opacity="0"/>
+  <path id="Y_nose" d="M214 150 Q232 205 196 232 Q212 244 238 236" fill="none" stroke="#1b1206" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="Y_eL" transform="translate(140 172)">
+   <g id="Y_eLs"><path d="M-42 0 Q0 -32 42 0 Q0 32 -42 0Z" fill="#fffbe8" stroke="#1b1206" stroke-width="5" stroke-linejoin="round"/>
+    <circle id="Y_pL" r="13" fill="#1b1206"/><circle id="Y_pLh" r="4" fill="#fff"/>
+    <path id="Y_hL" d="M0 7 C-15 -4 -15 -17 -7 -17 C-3 -17 0 -13 0 -10 C0 -13 3 -17 7 -17 C15 -17 15 -4 0 7Z" fill="#e0245e" stroke="#1b1206" stroke-width="2" opacity="0"/>
+    <path id="Y_stL" d="M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z" fill="#fff2a0" stroke="#1b1206" stroke-width="2" opacity="0"/></g>
+   <path id="Y_aL" d="M-38 10 Q0 -30 38 10" fill="none" stroke="#1b1206" stroke-width="8" stroke-linecap="round" opacity="0"/>
+   <path id="Y_sL" fill="none" stroke="#1b1206" stroke-width="4" stroke-linecap="round" opacity="0"/>
+  </g>
+  <g id="Y_eR" transform="translate(284 146) rotate(-14)">
+   <g id="Y_eRs"><path d="M-54 0 Q0 -42 54 0 Q0 42 -54 0Z" fill="#fffbe8" stroke="#1b1206" stroke-width="5" stroke-linejoin="round"/>
+    <circle id="Y_pR" r="17" fill="#1b1206"/><circle id="Y_pRh" r="5" fill="#fff"/>
+    <path id="Y_hR" d="M0 7 C-15 -4 -15 -17 -7 -17 C-3 -17 0 -13 0 -10 C0 -13 3 -17 7 -17 C15 -17 15 -4 0 7Z" fill="#e0245e" stroke="#1b1206" stroke-width="2" opacity="0"/>
+    <path id="Y_stR" d="M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z" fill="#fff2a0" stroke="#1b1206" stroke-width="2" opacity="0"/></g>
+   <path id="Y_aR" d="M-50 12 Q0 -40 50 12" fill="none" stroke="#1b1206" stroke-width="8" stroke-linecap="round" opacity="0"/>
+   <path id="Y_sR" fill="none" stroke="#1b1206" stroke-width="4" stroke-linecap="round" opacity="0"/>
+  </g>
+  <g id="Y_shades" opacity="0">
+   <path d="M92 150 Q92 142 102 142 L180 142 Q192 142 192 154 L190 186 Q188 204 170 204 L112 204 Q94 204 92 186Z" fill="#0f0d0a" stroke="#1b1206" stroke-width="4"/>
+   <path d="M226 118 Q226 108 238 108 L322 112 Q338 114 338 128 L334 168 Q330 190 308 190 L250 186 Q230 182 228 160Z" fill="#0f0d0a" stroke="#1b1206" stroke-width="4"/>
+   <path d="M192 160 Q210 146 228 142" stroke="#1b1206" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <path d="M104 152 L150 152 M246 118 L300 120" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="Y_bL" transform="translate(140 124)"><line x1="-36" y1="0" x2="36" y2="0" stroke="#1b1206" stroke-width="9" stroke-linecap="round"/></g>
+  <g id="Y_bR" transform="translate(284 90)"><line x1="-44" y1="0" x2="44" y2="0" stroke="#1b1206" stroke-width="10" stroke-linecap="round"/></g>
+  <path id="Y_tear" d="M104 206 Q96 230 104 242 Q114 230 104 206Z" fill="#7ec8ff" stroke="#1b1206" stroke-width="3" opacity="0"/>
+  <path id="Y_tearR" d="M312 188 Q304 212 312 224 Q322 212 312 188Z" fill="#7ec8ff" stroke="#1b1206" stroke-width="3" opacity="0"/>
+  <path id="Y_sweat" d="M96 112 Q86 134 96 146 Q108 134 96 112Z" fill="#7ec8ff" stroke="#1b1206" stroke-width="3" opacity="0"/>
+  <path id="Y_tongueOut" d="M186 296 Q205 362 238 296Z" fill="#ff7b7b" stroke="#1b1206" stroke-width="5" stroke-linejoin="round" opacity="0"/>
+  <path id="Y_mouth" fill="#5a1414" stroke="#1b1206" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse id="Y_tongue" cx="205" cy="318" rx="24" ry="11" fill="#ff7b7b" opacity="0"/>
+ </g>
+ </g>
+</g>
+<g id="orbit"><circle r="9" fill="#2a120c"/><circle r="9" fill="#2a120c"/><circle r="9" fill="#2a120c"/></g>
+<text id="glyph" x="356" y="52" font-size="58" text-anchor="middle" font-family="Avenir Next,system-ui" font-weight="800" fill="#2a120c" opacity="0"></text>
+</svg>
+
+    <div class="stage-hint">Move cursor to look · Click to poke</div>
+  </div>
+  <div class="controls">
+    <div class="sec">
+      <h3>Character Persona</h3>
+      <div class="row" id="chars">
+        <button class="char-btn on" data-char="sara"><span class="swatch" style="background:#ff9a5c"></span>Sara</button>
+        <button class="char-btn" data-char="sha"><span class="swatch" style="background:#7fa0ff"></span>Sha</button>
+        <button class="char-btn" data-char="yellow"><span class="swatch" style="background:#ffd21f"></span>Yellow</button>
+      </div>
+    </div>
+    <div class="sec">
+      <h3>Assistant State</h3>
+      <div class="row" id="states">
+        <button class="on" data-st="idle">Idle</button>
+        <button data-st="listening">Listening</button>
+        <button data-st="thinking">Thinking</button>
+        <button data-st="speaking">Speaking</button>
+      </div>
+    </div>
+    <div class="sec">
+      <h3>Motion Actions (7)</h3>
+      <div class="row" id="acts"></div>
+    </div>
+    <div class="sec">
+      <div style="display:flex;align-items:center;margin-bottom:10px"><h3 style="margin:0">Emotions (28)</h3><span id="badge">neutral</span></div>
+      <div class="row" id="emos"></div>
+    </div>
+  </div>
+</main>
+<script>
+(()=>{
+// Minimal stubs for standalone web demo
+const S={character:"sara",honorific:"friend",mic:false,rate:1,pitchF:0,pitchM:0,pitchY:0};
+function layout(){
+  const st=document.getElementById("stage");
+  const r=st.getBoundingClientRect();
+  L.size=Math.min(r.width,r.height)*0.86;
+  L.left=(r.width-L.size)/2;
+  L.top=(r.height-L.size)/2;
+}
+
+const V=window.Orby={};
+const $=id=>document.getElementById(id);
+const N=o=>{try{webkit.messageHandlers.native.postMessage(o)}catch(e){}};
+const ui=e=>N({cmd:'ui',event:e});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ───────── 28 emotions ───────── */
+const BASE={blY:0,blR:0,brY:0,brR:0,eo:1,smile:.2,mw:84,pup:1,blush:0,arc:0,tilt:0,glyph:'',bounce:1,mo:0,tear:0,wink:0,shades:0,dizzy:0,tongue:0,sweat:0,jit:0,heart:0,star:0,gox:0,goy:0};
+const E=o=>Object.assign({},BASE,o);
+const EMO={
+ neutral:E({}),
+ happy:E({blY:-8,blR:-6,brY:-8,brR:6,eo:.92,smile:1,mw:122,pup:1.05,blush:.6,tilt:-3,bounce:1.7,mo:.08}),
+ excited:E({blY:-16,blR:-8,brY:-18,brR:8,eo:1.25,smile:1,mw:132,pup:1.2,blush:.7,tilt:2,glyph:'✦',bounce:2.8,mo:.3,star:1}),
+ curious:E({blY:-10,blR:-10,brY:2,brR:10,eo:1.1,smile:.1,mw:60,pup:1.15,tilt:7}),
+ thinking:E({blY:-4,blR:-4,brY:-8,brR:8,eo:.85,smile:-.1,mw:50,pup:.95,tilt:-5,glyph:'…',bounce:.8}),
+ sad:E({blY:2,blR:20,brY:2,brR:-18,eo:.75,smile:-.9,mw:80,pup:1.25,tilt:4,bounce:.45,tear:1}),
+ surprised:E({blY:-20,blR:-4,brY:-24,brR:4,eo:1.4,smile:0,mw:44,pup:.6,glyph:'!',mo:.7}),
+ angry:E({blY:10,blR:24,brY:12,brR:-24,eo:.7,smile:-.6,mw:100,pup:.85,glyph:'💢',bounce:1.4,mo:.05,jit:.6}),
+ sleepy:E({blY:6,blR:6,brY:8,brR:-6,eo:.2,smile:0,mw:60,glyph:'z z',bounce:.35,tilt:6,mo:.12}),
+ love:E({blY:-6,blR:-4,brY:-6,brR:4,eo:.95,smile:1,mw:118,pup:1.35,blush:1,arc:0,tilt:-4,glyph:'♥',bounce:1.6,mo:.1,heart:1}),
+ smug:E({blR:8,brY:-10,brR:12,eo:.55,smile:.8,mw:92,blush:.1,tilt:-7,bounce:.9}),
+ confused:E({blY:-6,blR:-16,brY:-4,brR:16,smile:-.2,mw:60,glyph:'?',tilt:-9,bounce:.9}),
+ worried:E({blY:-4,blR:16,brY:-6,brR:-16,eo:1.1,smile:-.5,mw:70,pup:1.2,glyph:'💧',bounce:1.1,tilt:3}),
+ laughing:E({blY:-10,blR:-8,brY:-10,brR:8,eo:.5,smile:1,mw:136,arc:1,blush:.8,tilt:-4,bounce:3.4,mo:.75,tear:1,jit:1.2,glyph:'ha!'}),
+ shy:E({blY:4,blR:-8,brY:2,brR:8,eo:.7,smile:.5,mw:60,pup:.9,blush:1,tilt:8,bounce:.8,gox:-.8,goy:.8}),
+ cool:E({blY:-2,brY:-4,eo:.9,smile:.55,mw:96,shades:1,tilt:-4,bounce:.8}),
+ dizzy:E({blY:-4,brY:-4,smile:-.1,mw:60,dizzy:1,tilt:10,bounce:1.2,jit:1,glyph:'@'}),
+ annoyed:E({blY:6,blR:12,brY:6,brR:-12,eo:.55,smile:-.1,mw:70,pup:.9,tilt:-3,bounce:.7}),
+ scared:E({blY:-12,blR:18,brY:-14,brR:-18,eo:1.35,smile:-.5,mw:76,pup:.55,sweat:1,jit:1.8,bounce:2.4,mo:.35,glyph:'!!'}),
+ proud:E({blY:-4,blR:4,brY:-12,brR:10,eo:.8,smile:.9,mw:104,blush:.2,tilt:-5,bounce:1.2,glyph:'✦',goy:-.3}),
+ bored:E({blY:6,brY:8,eo:.45,smile:-.15,mw:64,pup:.9,tilt:5,bounce:.4,glyph:'…',gox:.5,goy:.3}),
+ determined:E({blY:8,blR:14,brY:8,brR:-14,eo:.8,smile:.3,mw:90,pup:1.1,bounce:1.3,glyph:'💪'}),
+ mischievous:E({blY:6,blR:12,brY:-14,brR:14,eo:.75,smile:.95,mw:110,tilt:-6,bounce:1.2,glyph:'~'}),
+ silly:E({blY:-6,blR:-8,brY:-10,brR:8,eo:1.1,smile:.8,mw:100,pup:1.1,tongue:1,tilt:8,bounce:2,mo:.1,glyph:'♪'}),
+ wink:E({blY:2,brY:-8,brR:6,smile:.9,mw:104,wink:1,tilt:-6,bounce:1.3,blush:.3,glyph:'✦'}),
+ tired:E({blY:6,brY:8,eo:.3,smile:-.2,mw:70,pup:.9,tilt:6,bounce:.3,glyph:'z',goy:.4}),
+ grateful:E({blY:-8,blR:-6,brY:-8,brR:6,eo:.8,smile:.9,mw:100,pup:1.35,blush:.8,tear:1,arc:.3,tilt:-3,glyph:'♥'}),
+ nervous:E({blY:-6,blR:12,brY:-8,brR:-12,eo:1.15,smile:-.3,mw:64,pup:.8,sweat:1,jit:.8,bounce:1.6,gox:.6,goy:-.2,glyph:'…'})
+};
+const EMOS=Object.keys(EMO);
+const ACTS=['jump','spin','shake','nod','dance','roll','wobble'];
+const tagRe=new RegExp('\\[('+EMOS.concat(ACTS).join('|')+')\\]','gi');
+let cur=Object.assign({},EMO.neutral),tgt=Object.assign({},EMO.neutral),emo='neutral',emoT=0,glyphTxt='';
+function applyEmo(e){e=(e||'').toLowerCase();if(!EMO[e])return;emo=e;tgt=Object.assign({},EMO[e]);glyphTxt=EMO[e].glyph;emoT=performance.now();ui({type:'emotion',name:e})}
+V.emote=applyEmo;
+
+/* ───────── body motion effects ───────── */
+let fx=null;
+const FXD={jump:700,spin:1000,shake:850,nod:850,dance:3200,roll:1600,wobble:950};
+V.fx=n=>{if(FXD[n])fx={name:n,t0:performance.now(),dur:FXD[n]}};
+function fxCalc(now){
+ const o={x:0,y:0,rot:0,sx:1,sy:1,roll:0};if(!fx)return o;
+ const p=(now-fx.t0)/fx.dur;if(p>=1){fx=null;return o}
+ const k=mode==='idle'?3.5:1,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ switch(fx.name){
+  case 'jump':o.y=-70*k*Math.sin(Math.PI*p);o.sy=1+.12*Math.sin(Math.PI*p);o.sx=1/o.sy;break;
+  case 'spin':o.rot=360*ease(p);break;
+  case 'shake':o.rot=10*Math.sin(p*Math.PI*6)*(1-p);o.x=14*k*Math.sin(p*Math.PI*6)*(1-p);break;
+  case 'nod':o.y=16*k*Math.sin(p*Math.PI*4);o.sy=1-.05*Math.sin(p*Math.PI*4);o.sx=1/o.sy;break;
+  case 'dance':{const t=p*fx.dur/1000;o.rot=13*Math.sin(t*8);o.y=-14*k*Math.abs(Math.sin(t*8));o.x=16*k*Math.sin(t*4);break}
+  case 'roll':o.x=(p<.5?p*2:(1-p)*2)*120*k*(mode==='idle'?.6:1);if(curChar==='yellow')o.roll=720*ease(p);else o.rot=360*ease(p);break;
+  case 'wobble':{const w=Math.sin(p*Math.PI*5)*(1-p)*.16;o.sx=1+w;o.sy=1-w;break}
+ }
+ return o;
+}
+
+let state='idle',mode='stage',geo={notchW:0,h:30,hasNotch:false};
+let gaze={x:0,y:0},cg={x:0,y:0},wander={x:0,y:0,t:0};
+let mouthE=0,mouthOpen=0,lvl=0,blinkT=2,blink=0,rollA=0,orbA=0;
+let W=innerWidth,H=innerHeight;
+let lastAct=performance.now(),boredAt=60000;
+const L={size:300,left:0,top:0};
+/* ───────── the two characters ───────── */
+const CH={
+ sara:{name:'Sara',g:'f',pron:'she',accent:'#ff9a5c',hairG:'hgF',irisG:'irF',scarf:'scarfF',ink:'#2a120c',halo:'#ffc08a',
+  head:'M58 205 C58 120 120 84 200 84 C280 84 342 120 342 205 C342 270 300 330 252 346 C226 354 174 354 148 346 C100 330 58 270 58 205Z',
+  eye:'M-34 -6 C-33 -34 -16 -46 4 -46 C24 -46 36 -32 36 -8 C36 22 20 42 0 42 C-22 42 -35 24 -34 -6Z',
+  lid:'M-37 -4 C-36 -34 -18 -48 4 -48 C26 -48 38 -34 38 -10',
+  flick:'M-36 -8 C-42 -14 -46 -22 -52 -26 C-44 -27 -40 -22 -33 -18Z M-34 0 C-42 -2 -48 -6 -55 -6 C-47 -1 -42 4 -34 8Z',
+  lower:'M-24 33 Q0 45 24 33',iy:4,irx:25,iry:31,prx:11,pry:15,pivot:-30,
+  browY:160,browW:6,brow:'#7a3418',blushBase:.28,
+  fs:'M84 196 Q110 172 142 174 Q172 168 200 182 Q228 168 258 174 Q290 172 316 196 L316 110 L84 110Z',
+  ahoge:'M200 50 C176 8 212 -14 238 12',ahogeCol:'#c4602b',
+  test:h=>`Hello, ${h}. This is how I sound. Do you like it?`,
+  intro:h=>`Sara, reporting for duty, ${h}!`},
+ sha:{name:'Sha',g:'m',pron:'he',accent:'#7fa0ff',hairG:'hgM',irisG:'irM',scarf:'scarfM',ink:'#2a120c',halo:'#9bb4ff',
+  head:'M60 208 C60 122 120 86 200 86 C280 86 340 122 340 208 C340 262 306 318 260 340 C232 352 168 352 140 340 C94 318 60 262 60 208Z',
+  eye:'M-34 -2 C-32 -26 -14 -34 6 -33 C26 -32 36 -20 36 -2 C36 20 20 32 0 32 C-22 32 -35 18 -34 -2Z',
+  lid:'M-37 0 C-30 -28 -12 -37 8 -36 C28 -35 40 -22 40 -4',
+  flick:'',lower:'M-24 26 Q0 36 24 26',iy:2,irx:23,iry:27,prx:10,pry:13,pivot:-24,
+  browY:156,browW:9,brow:'#0b0f26',blushBase:.04,
+  fs:'M84 196 Q110 168 142 170 Q172 164 200 178 Q228 164 258 170 Q290 168 316 196 L316 110 L84 110Z',
+  ahoge:'M204 46 C198 22 206 6 224 -4',ahogeCol:'#27346a',
+  test:h=>`Good to meet you, ${h}. This is my voice. Is it alright?`,
+  intro:h=>`Sha, at your service, ${h}.`},
+ yellow:{name:'Yellow',g:'y',pron:'it',accent:'#ffd21f',halo:'#FFE066',
+  test:h=>`Hey ${h}! This is my voice. Pretty good, right?`,
+  intro:h=>`Yellow here, ${h}! Let's go!`}
+};
+let curChar='sara';
+let VOICES={f:[],m:[],y:[]};
+const honor=()=>'friend';
+function sendVoice(){
+ const g=CH[curChar].g;
+ N({cmd:'voice',gender:g,id:(g==='m'?S.voiceM:g==='y'?S.voiceY:S.voiceF)||'',rate:+S.rate||1,pitch:+(g==='m'?S.pitchM:g==='y'?S.pitchY:S.pitchF)||0});
+}
+function setChar(n,announce){
+ if(!CH[n])n='sara';const C=CH[n];curChar=n;
+ const show=(id,on)=>{$(id).style.display=on?'':'none'};
+ const Y=(n==='yellow');
+ $('anime').style.display=Y?'none':'';$('yel').style.display=Y?'':'none';
+ $('halo').setAttribute('cy',Y?200:215);$('shadow').setAttribute('cy',Y?398:424);
+ if(!Y){
+ show('hbF',C.g==='f');show('hfF',C.g==='f');show('hbM',C.g==='m');show('hfM',C.g==='m');show('ears',C.g==='m');
+ $('bandaid').setAttribute('opacity',C.g==='m'?.95:0);
+ $('head').setAttribute('d',C.head);$('headClipP').setAttribute('d',C.head);$('fsP').setAttribute('d',C.fs);
+ $('scarfP').setAttribute('fill','url(#'+C.scarf+')');$('knotP').setAttribute('fill','url(#'+C.scarf+')');
+ $('eclipP').setAttribute('d',C.eye);
+ for(const sd of ['L','R']){
+  $('sc'+sd).setAttribute('d',C.eye);$('lid'+sd).setAttribute('d',C.lid);$('flk'+sd).setAttribute('d',C.flick);$('lo'+sd).setAttribute('d',C.lower);
+  const ir=$('i'+sd);ir.setAttribute('fill','url(#'+C.irisG+')');ir.setAttribute('rx',C.irx);ir.setAttribute('ry',C.iry);ir.setAttribute('cy',C.iy);
+  $('p'+sd).setAttribute('cy',C.iy+1);
+  $('b'+sd+'p').setAttribute('stroke',C.brow);$('b'+sd+'p').setAttribute('stroke-width',C.browW);
+ }
+ $('ahogeO').setAttribute('d',C.ahoge);$('ahogeI').setAttribute('d',C.ahoge);$('ahogeI').setAttribute('stroke',C.ahogeCol);
+ }
+ $('halo').setAttribute('stroke',C.halo);
+ 
+ ui({type:'char',id:n,name:C.name,accent:C.accent,pron:C.pron});
+ if(announce){
+  
+  ui({type:'note',text:`${C.name} is here now. Say “${C.name}” first if you use the wake word.`});
+  applyEmo('excited');V.fx('jump');
+ }
+}
+function setState(s){if(state===s)return;state=s;if(s!=='idle')lastAct=performance.now();ui({type:'status',text:{idle:'ready',listening:'listening…',thinking:'thinking…',speaking:'speaking'}[s]||s})}
+
+/* ───────── outline, mouth, spirals ───────── */
+function blob(r,seed,amp,n){n=n||44;const pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const rr=r+amp*(Math.sin(a*3+seed)+.6*Math.sin(a*7+seed*1.7)+.4*Math.sin(a*13+seed*2.3));pts.push([200+rr*Math.cos(a),200+rr*Math.sin(a)])}
+ const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];const m0=mid(pts[n-1],pts[0]);let d='M'+m0[0].toFixed(1)+' '+m0[1].toFixed(1);
+ for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n],m=mid(p,q);d+='Q'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '+m[0].toFixed(1)+' '+m[1].toFixed(1)}return d+'Z'}
+let lastOutline=0;
+function spiral(rMax,turns){let d='M0 0';const n=60;for(let i=1;i<=n;i++){const a=i/n*turns*Math.PI*2,r=i/n*rMax;d+='L'+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}return d}
+$('sL').setAttribute('d',spiral(26,3));$('sR').setAttribute('d',spiral(26,3));
+$('Y_sL').setAttribute('d',spiral(22,3));$('Y_sR').setAttribute('d',spiral(30,3));
+(function(){const g=$('Y_speckle');let r=7;const rn=()=>{r=(r*16807)%2147483647;return r/2147483647};for(let i=0;i<110;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',40+rn()*320);c.setAttribute('cy',40+rn()*320);c.setAttribute('r',(.8+rn()*2.2).toFixed(1));g.appendChild(c)}})();
+function mouthPathY(smile,open,w){
+ const cx=205,cy=290;const Lx=cx-w/2,Ly=cy-smile*14+4,Rx=cx+w/2,Ry=cy-smile*14-6;const avg=(Ly+Ry)/2;
+ const topY=cy+smile*20-open*6,botY=cy+smile*20+open*72+Math.max(0,smile)*4;
+ return `M${Lx} ${Ly}Q${cx} ${2*topY-avg} ${Rx} ${Ry}Q${cx} ${2*botY-avg} ${Lx} ${Ly}Z`}
+function mouthPath(smile,open,w){
+ w=w*.52;const cx=200,cy=302;
+ const Lx=cx-w/2,Rx=cx+w/2,ly=cy-smile*7+1,ry=cy-smile*7-1,avg=(ly+ry)/2;
+ const topY=cy+smile*9-open*3,botY=cy+smile*9+open*26+Math.max(0,smile)*2;
+ return `M${Lx.toFixed(1)} ${ly.toFixed(1)}Q${cx} ${(2*topY-avg).toFixed(1)} ${Rx.toFixed(1)} ${ry.toFixed(1)}Q${cx} ${(2*botY-avg).toFixed(1)} ${Lx.toFixed(1)} ${ly.toFixed(1)}Z`}
+
+/* ───────── the notch orbit (idle mode) ───────── */
+const bs=34;let PATH=[],SEG=[],PL=0,STOPS=[0,0,0,0,0,0,0];
+const idle={s:0,ts:0,vs:0,wait:2,px:60,py:20,vx:0};
+function buildPath(){
+ const stR=$('stage').getBoundingClientRect();W=stR.width||400;H=stR.height||400;
+ const nw=geo.notchW||0,bar=geo.h||30,cx=W/2,m=bs/2+4;
+ const Lx=cx-nw/2-m,Rx=cx+nw/2+m,topY=Math.min(bar/2,bs/2+2),botY=bar+m-2,ext=Math.max(24,Lx-bs/2-3);
+ PATH=[[Lx-ext,topY],[Lx,topY],[Lx,botY],[Rx,botY],[Rx,topY],[Rx+ext,topY]];
+ SEG=[];PL=0;for(let i=0;i<PATH.length-1;i++){const d=Math.hypot(PATH[i+1][0]-PATH[i][0],PATH[i+1][1]-PATH[i][1]);SEG.push(d);PL+=d}
+ const c=[0];let a=0;for(const d of SEG){a+=d;c.push(a)}
+ STOPS=[0,c[1],c[2],(c[2]+c[3])/2,c[3],c[4],PL];
+}
+function pathAt(s){s=Math.max(0,Math.min(PL,s));for(let i=0;i<SEG.length;i++){if(s<=SEG[i]||i===SEG.length-1){const f=SEG[i]?s/SEG[i]:0;return [PATH[i][0]+(PATH[i+1][0]-PATH[i][0])*f,PATH[i][1]+(PATH[i+1][1]-PATH[i][1])*f]}s-=SEG[i]}return PATH[0]}
+function idleTick(dt,t){
+ if(!PATH.length)buildPath();
+ const busy=state!=='idle'||hoverOn;
+ if(busy)idle.ts=idle.s;
+ idle.wait-=dt;
+ if(!busy&&idle.wait<=0&&Math.abs(idle.ts-idle.s)<6){
+  idle.ts=pick(STOPS.filter(x=>Math.abs(x-idle.s)>40));idle.wait=rnd(2.5,7);
+  const r=Math.random();
+  if(r<.32)applyEmo(pick(['happy','sleepy','curious','smug','cool','silly','wink','bored','proud','neutral']));
+  else if(r<.5)V.fx(pick(['jump','wobble','spin','nod']));
+ }
+ const ds=idle.ts-idle.s;
+ const sp=Math.abs(ds)<2?0:Math.sign(ds)*Math.min(Math.abs(ds)*2.2+14,170);
+ idle.vs+=(sp-idle.vs)*(1-Math.exp(-dt*6));idle.s=Math.max(0,Math.min(PL,idle.s+idle.vs*dt));
+ const tp=pathAt(idle.s),ox=idle.px,oy=idle.py,kk=1-Math.exp(-dt*16);
+ idle.px+=(tp[0]-idle.px)*kk;idle.py+=(tp[1]-idle.py)*kk;
+ idle.vx=(idle.px-ox)/Math.max(dt,.001);
+ const side=idle.px<W/2?-1:1;
+ rollA+=((idle.px-ox)+side*(idle.py-oy)*(Math.abs(idle.px-ox)<.5?1:.3))/(bs/2)*57.3;
+}
+
+/* ───────── per-frame render ───────── */
+let hoverOn=false,hoverT=0,petted=false,cursorSpeed=0,dizzyAcc=0,lastRect=0;
+function frame(ts){
+ const gap=(mode==='idle'&&state==='idle'&&!hoverOn&&!fx)?33:16;
+ if(frame.l&&ts-frame.l<gap-2){requestAnimationFrame(frame);return}
+ const now=performance.now(),t=ts/1000,dt=Math.min(.06,(ts-(frame.l||ts))/1000);frame.l=ts;
+ const stR=$('stage').getBoundingClientRect();W=stR.width||400;H=stR.height||400;
+ const k=1-Math.exp(-dt*9);
+ for(const key in tgt){if(typeof tgt[key]==='number')cur[key]+=(tgt[key]-cur[key])*k}
+ /* mood settles; boredom; sleep */
+ if(state==='idle'&&emo!=='neutral'&&now-emoT>(mode==='idle'?9000:16000)){applyEmo(now-lastAct>240000&&mode==='stage'?'sleepy':'neutral')}
+ if(mode==='stage'&&state==='idle'&&now-lastAct>boredAt){doBored();lastAct=now-5000;boredAt=rnd(40000,90000)}
+ if(hoverOn&&mode==='stage'&&state==='idle'){
+  if(!petted&&now-hoverT>1500&&cursorSpeed<1.5){petted=true;applyEmo(pick(['love','grateful','shy','happy']));V.fx('wobble')}
+  if(cursorSpeed>6)dizzyAcc+=dt;else dizzyAcc=Math.max(0,dizzyAcc-dt*.6);
+  if(dizzyAcc>2.2){dizzyAcc=0;applyEmo('dizzy');V.fx('spin')}
+ }
+ cursorSpeed*=Math.exp(-dt*3);
+ /* blink */
+ blinkT-=dt;if(blinkT<=0){blink=.14;blinkT=2+Math.random()*4}
+ if(blink>0)blink-=dt;const blinkMul=blink>0?Math.max(.08,Math.abs(blink-.07)/.07):1;
+ /* mood modifiers from state */
+ let eo0=cur.eo,blY=cur.blY,brY=cur.brY,tilt0=cur.tilt;
+ if(state==='listening'){eo0+=.14;blY-=5;brY-=5;tilt0+=5}
+ tilt0+=Math.sin(t*3.5)*9*cur.dizzy;
+ /* gaze */
+ wander.t-=dt;if(wander.t<=0){wander.x=(Math.random()-.5)*.6;wander.y=(Math.random()-.5)*.4;wander.t=1.2+Math.random()*2.5}
+ let gx=gaze.x*.9+wander.x*.4+cur.gox,gy=gaze.y*.7+wander.y*.4+cur.goy;
+ if(state==='thinking'){gx=.7;gy=-.8}
+ if(mode==='idle'&&!hoverOn){gx=gaze.x*.6+Math.max(-1,Math.min(1,idle.vx/80))*.4;gy=gaze.y*.5+.1}
+ cg.x+=(gx-cg.x)*(1-Math.exp(-dt*10));cg.y+=(gy-cg.y)*(1-Math.exp(-dt*10));
+ /* mouth */
+ mouthE*=Math.exp(-dt*7);
+ const talk=state==='speaking'?(mouthE*(.55+.45*Math.sin(t*22))):0;
+ mouthOpen+=((cur.mo+talk)-mouthOpen)*(1-Math.exp(-dt*22));
+ /* body + fx */
+ const f=fxCalc(now);
+ const bounce=Math.sin(t*2.2*cur.bounce)*(state==='speaking'?7:5);
+ const sq=1+Math.sin(t*2.2*cur.bounce+1)*.018+lvl*.03;
+ const jx=cur.jit?(Math.random()-.5)*cur.jit*5:0,jy=cur.jit?(Math.random()-.5)*cur.jit*3:0;
+ const lean=(mode==='stage'&&state!=='thinking')?cg.x*10:0;
+ $('body').setAttribute('transform',`translate(${(jx+f.x+lean).toFixed(1)} ${(bounce+jy+f.y).toFixed(1)}) rotate(${(tilt0+f.rot+(mode==='idle'?idle.vx*.04:0)).toFixed(1)} 200 200) translate(200 200) scale(${(f.sx/sq).toFixed(3)} ${(f.sy*sq).toFixed(3)}) translate(-200 -200)`);
+ $('shadow').setAttribute('rx',(120-bounce*2).toFixed(1));$('shadow').setAttribute('opacity',(.16-bounce*.004).toFixed(3));
+ if(curChar==='yellow'){
+ rollA+=f.roll*dt*3;
+ $('Y_facets').setAttribute('transform',`rotate(${rollA.toFixed(1)} 200 200)`);
+ /* eyes */
+ const eo=Math.max(.04,eo0*blinkMul);
+ const arcL=Math.max(cur.arc,cur.wink),vis=(1-cur.dizzy)*(1-cur.shades);
+ $('Y_eLs').setAttribute('transform',`scale(1 ${eo.toFixed(3)})`);$('Y_eRs').setAttribute('transform',`scale(1 ${(eo*1.04).toFixed(3)})`);
+ $('Y_eLs').style.opacity=(1-arcL)*vis;$('Y_eRs').style.opacity=(1-cur.arc)*vis;
+ $('Y_aL').style.opacity=arcL*vis;$('Y_aR').style.opacity=cur.arc*vis;
+ $('Y_sL').style.opacity=cur.dizzy*(1-cur.shades);$('Y_sR').style.opacity=cur.dizzy*(1-cur.shades);
+ $('Y_sL').setAttribute('transform',`rotate(${(t*420).toFixed(0)})`);$('Y_sR').setAttribute('transform',`rotate(${(-t*420).toFixed(0)})`);
+ const ps=cur.pup,pl=[cg.x*15,cg.y*9],pr=[cg.x*20,cg.y*11],pv=1-Math.max(cur.heart,cur.star);
+ $('Y_pL').setAttribute('r',13*ps);$('Y_pR').setAttribute('r',17*ps);
+ $('Y_pL').setAttribute('cx',pl[0]);$('Y_pL').setAttribute('cy',pl[1]);$('Y_pLh').setAttribute('cx',pl[0]+4);$('Y_pLh').setAttribute('cy',pl[1]-4);
+ $('Y_pR').setAttribute('cx',pr[0]);$('Y_pR').setAttribute('cy',pr[1]);$('Y_pRh').setAttribute('cx',pr[0]+5);$('Y_pRh').setAttribute('cy',pr[1]-5);
+ for(const id of ['pL','pLh','pR','pRh'])$('Y_'+id).style.opacity=pv;
+ $('Y_hL').setAttribute('transform',`translate(${pl[0]} ${pl[1]}) scale(${ps*.95})`);$('Y_hR').setAttribute('transform',`translate(${pr[0]} ${pr[1]}) scale(${ps*1.25})`);
+ $('Y_stL').setAttribute('transform',`translate(${pl[0]} ${pl[1]}) scale(${ps*.9}) rotate(${t*60})`);$('Y_stR').setAttribute('transform',`translate(${pr[0]} ${pr[1]}) scale(${ps*1.2}) rotate(${-t*60})`);
+ $('Y_hL').style.opacity=cur.heart;$('Y_hR').style.opacity=cur.heart;$('Y_stL').style.opacity=cur.star;$('Y_stR').style.opacity=cur.star;
+ $('Y_shades').style.opacity=cur.shades;
+ $('Y_nose').setAttribute('transform',`translate(${cg.x*5} ${cg.y*3})`);
+ $('Y_bL').setAttribute('transform',`translate(140 ${124+blY}) rotate(${cur.blR})`);
+ $('Y_bR').setAttribute('transform',`translate(284 ${90+brY}) rotate(${cur.brR})`);
+ $('Y_cL').setAttribute('opacity',cur.blush*.55);$('Y_cR').setAttribute('opacity',cur.blush*.55);
+ const ty=(t*14)%22;
+ $('Y_tear').setAttribute('opacity',cur.tear);$('Y_tear').setAttribute('transform',`translate(0 ${ty*cur.tear})`);
+ $('Y_tearR').setAttribute('opacity',cur.tear*.9);$('Y_tearR').setAttribute('transform',`translate(0 ${((t*14+9)%22)*cur.tear})`);
+ $('Y_sweat').setAttribute('opacity',cur.sweat);$('Y_sweat').setAttribute('transform',`translate(0 ${(t*10)%16*cur.sweat})`);
+ /* mouth */
+ const op=Math.max(0,Math.min(1,mouthOpen));
+ const m=$('Y_mouth');m.setAttribute('d',mouthPathY(cur.smile,op,cur.mw*(1-op*.18)));m.setAttribute('fill-opacity',Math.min(1,op*9));
+ $('Y_tongue').setAttribute('cy',290+cur.smile*20+op*54);$('Y_tongue').setAttribute('opacity',op>.35?.9:0);
+ $('Y_tongueOut').setAttribute('opacity',cur.tongue);$('Y_tongueOut').setAttribute('transform',`translate(${Math.sin(t*5)*4*cur.tongue} ${cur.smile*20-8+op*40})`);
+ if(ts-lastOutline>95){lastOutline=ts;const sd=Math.floor(t*10)*.9;$('Y_o1').setAttribute('d',blob(168,sd,1.6));$('Y_o2').setAttribute('d',blob(173,sd+4,2.4))}
+ } else {
+ /* face */
+ const C=CH[curChar];
+ const eo=Math.max(.04,eo0*blinkMul);
+ const arcL=Math.max(cur.arc,cur.wink),vis=(1-cur.dizzy)*(1-cur.shades);
+ const evs=`translate(0 ${C.pivot}) scale(1 ${eo.toFixed(3)}) translate(0 ${-C.pivot})`;
+ $('eLs').setAttribute('transform',evs);$('eRs').setAttribute('transform',evs);
+ $('eLs').style.opacity=(1-arcL)*vis;$('eRs').style.opacity=(1-cur.arc)*vis;
+ $('aL').style.opacity=arcL*vis;$('aR').style.opacity=cur.arc*vis;
+ $('sL').style.opacity=cur.dizzy*(1-cur.shades);$('sR').style.opacity=cur.dizzy*(1-cur.shades);
+ $('sL').setAttribute('transform',`rotate(${(t*420).toFixed(0)})`);$('sR').setAttribute('transform',`rotate(${(-t*420).toFixed(0)})`);
+ const ps=cur.pup,gxo=cg.x*9,gyo=cg.y*7,pv=1-Math.max(cur.heart,cur.star);
+ $('irL').setAttribute('transform',`translate(${gxo.toFixed(1)} ${gyo.toFixed(1)})`);
+ $('irR').setAttribute('transform',`translate(${(-gxo).toFixed(1)} ${gyo.toFixed(1)})`);
+ for(const sd of ['L','R']){
+  const p=$('p'+sd);p.setAttribute('rx',(C.prx*ps).toFixed(1));p.setAttribute('ry',(C.pry*ps).toFixed(1));p.style.opacity=pv;
+  $('h'+sd).setAttribute('transform',`translate(0 ${C.iy+2}) scale(${(ps*.95).toFixed(2)})`);$('h'+sd).style.opacity=cur.heart;
+  $('st'+sd).setAttribute('transform',`translate(0 ${C.iy+2}) scale(${(ps*.9).toFixed(2)}) rotate(${(t*60).toFixed(0)})`);$('st'+sd).style.opacity=cur.star;
+ }
+ $('shades').style.opacity=cur.shades;
+ $('nose').setAttribute('transform',`translate(${(cg.x*4).toFixed(1)} ${(cg.y*2).toFixed(1)})`);
+ $('bL').setAttribute('transform',`translate(142 ${C.browY+blY}) rotate(${cur.blR})`);
+ $('bR').setAttribute('transform',`translate(258 ${C.browY+brY}) rotate(${cur.brR})`);
+ const bl=Math.min(1,cur.blush+C.blushBase);
+ $('cL').setAttribute('opacity',(bl*.5).toFixed(2));$('cR').setAttribute('opacity',(bl*.5).toFixed(2));
+ const chk=Math.max(0,Math.min(1,cur.blush-.15)).toFixed(2);$('chL').setAttribute('opacity',chk);$('chR').setAttribute('opacity',chk);
+ const ty=(t*14)%22;
+ $('tear').setAttribute('opacity',cur.tear);$('tear').setAttribute('transform',`translate(0 ${ty*cur.tear})`);
+ $('tearR').setAttribute('opacity',cur.tear*.9);$('tearR').setAttribute('transform',`translate(0 ${((t*14+9)%22)*cur.tear})`);
+ $('sweat').setAttribute('opacity',cur.sweat);$('sweat').setAttribute('transform',`translate(0 ${(t*10)%16*cur.sweat})`);
+ $('ahoge').setAttribute('transform',`rotate(${(Math.sin(t*2.1)*5+cg.x*7+(state==='speaking'?Math.sin(t*9)*2:0)).toFixed(1)} 200 56)`);
+ /* mouth */
+ const op=Math.max(0,Math.min(1,mouthOpen));
+ const mdd=mouthPath(cur.smile,op,cur.mw*(1-op*.18));
+ $('mouth').setAttribute('d',mdd);$('mclipP').setAttribute('d',mdd);$('mouth').setAttribute('fill-opacity',Math.min(1,op*9));
+ $('tongue').setAttribute('cy',(302+cur.smile*9+op*18).toFixed(1));$('tongue').setAttribute('opacity',op>.35?.9:0);
+ $('tongueOut').setAttribute('opacity',cur.tongue);$('tongueOut').setAttribute('transform',`translate(${(Math.sin(t*5)*3*cur.tongue).toFixed(1)} ${(cur.smile*7-12+op*16).toFixed(1)})`);
+ }
+ /* glyph, orbit, halo */
+ const g=$('glyph');if(g.textContent!==glyphTxt)g.textContent=glyphTxt;g.setAttribute('opacity',glyphTxt?1:0);g.setAttribute('transform',`translate(0 ${Math.sin(t*3)*4})`);
+ orbA+=dt*(state==='thinking'?4:0);const oo=$('orbit').children;
+ for(let i=0;i<3;i++){const a=orbA+i*2.094;oo[i].setAttribute('cx',200+Math.cos(a)*196);oo[i].setAttribute('cy',200+Math.sin(a)*196*.5-40);oo[i].setAttribute('opacity',state==='thinking'?1:0)}
+ lvl*=Math.exp(-dt*4);
+ const hl=(mode==='stage')?(state==='listening'?.35+lvl*.65:(state==='idle'&&false?.12+lvl*.5:0)):0;
+ $('halo').setAttribute('opacity',hl);$('halo').setAttribute('r',186+lvl*22+Math.sin(t*3)*2);
+
+ /* layout */
+ let size,left,top;
+ if(mode==='idle'){idleTick(dt,t);size=bs;left=idle.px-bs/2;top=idle.py-bs/2+(Math.abs(idle.s-STOPS[3])<5?Math.sin(t*2)*1.2:0);
+  if(now-lastRect>100){lastRect=now;N({cmd:'ballRect',x:left,y:top,w:bs,h:bs})}}
+ else{size=Math.min(W,H)*.84;left=(W-size)/2+cg.x*5;top=(H-size)/2+cg.y*3}
+ const lk=1-Math.exp(-dt*(mode==='idle'?30:9));
+ L.size+=(size-L.size)*lk;L.left+=(left-L.left)*lk;L.top+=(top-L.top)*lk;
+ const b=$('ball');b.style.width=L.size+'px';b.style.height=L.size+'px';b.style.left=L.left+'px';b.style.top=L.top+'px';
+ requestAnimationFrame(frame);
+}
+function doBored(){
+ const a=pick([()=>applyEmo('bored'),()=>{applyEmo('sleepy');V.fx('nod')},()=>{applyEmo('happy');V.fx('wobble')},()=>{applyEmo('silly');V.fx('dance')},()=>{applyEmo('curious');wander.x=(Math.random()-.5)*1.6;wander.y=(Math.random()-.5)},()=>{applyEmo('proud');V.fx('jump')},()=>{applyEmo('cool')}]);a();
+}
+
+/* ───────── native hooks + physical interaction ───────── */
+V.setMode=m=>{
+ const was=mode;mode=m.mode;geo=m;W=innerWidth;H=innerHeight;lastAct=performance.now();
+ if(mode==='idle'){buildPath();idle.s=idle.ts=STOPS[3];const p=pathAt(idle.s);idle.px=p[0];idle.py=p[1];idle.wait=2;if(was==='stage')applyEmo('happy')}
+ else if(was==='idle'){applyEmo('excited');V.fx('jump')}
+ ui({type:'mode',mode});
+};
+addEventListener('resize',()=>{if(mode==='idle'&&PL){const fr=idle.s/PL;buildPath();idle.s=idle.ts=fr*PL}});
+V.gaze=g=>{const d=Math.hypot(g.x-gaze.x,g.y-gaze.y);cursorSpeed=cursorSpeed*.7+d*20*.3;gaze=g};
+V.hover=({on})=>{
+ hoverOn=on;hoverT=performance.now();petted=false;lastAct=hoverT;
+ if(on){if(mode==='idle'){applyEmo(pick(['happy','excited','curious','wink']));V.fx('jump')}else if(mode==='stage'&&state==='idle'&&Math.random()<.04){applyEmo('love')}else if(state==='idle'){applyEmo(emo==='sleepy'?'surprised':'curious')}}
+ else setTimeout(()=>{if(!hoverOn&&state==='idle'&&['love','dizzy','grateful','shy','curious'].includes(emo))applyEmo('neutral')},1800);
+};
+let pttOn=false;
+V.level=o=>{lvl=Math.max(lvl,Math.min(1,o.v*9));if(pttOn)V._lp=Date.now()};
+V.listenDenied=()=>{};
+let clicks=[],clickT=null;
+function poke(){
+ const now=performance.now();clicks=clicks.filter(c=>now-c<1800);clicks.push(now);const n=clicks.length;
+ if(n>=8){applyEmo('dizzy');V.fx('spin')}else if(n>=5){applyEmo('angry');V.fx('shake')}else if(n>=3){applyEmo('annoyed');V.fx('wobble')}
+ else{applyEmo(pick(['surprised','happy','laughing','silly','wink','shy']));V.fx(pick(['wobble','jump','nod','shake']))}
+ mouthE=.6;
+}
+$('stage').addEventListener('click',()=>{
+ lastAct=performance.now();
+ poke();
+});
+document.addEventListener('dblclick',()=>{});
+
+
+
+// Wire controls
+const dot=document.getElementById("dot");
+const badge=document.getElementById("badge");
+const setAccent=c=>{document.documentElement.style.setProperty("--accent",c);dot.style.background=c;dot.style.boxShadow="0 0 12px "+c};
+
+document.querySelectorAll("#chars button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#chars button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  const ch=b.dataset.char;
+  setChar(ch,false);
+  setAccent(CH[ch].accent);
+  applyEmo("excited");V.fx("jump");
+});
+
+document.querySelectorAll("#states button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#states button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  const st=b.dataset.st;
+  setState(st);
+  if(st==="speaking")mouthE=0.85;
+});
+
+const actBox=document.getElementById("acts");
+ACTS.forEach(a=>{
+  const b=document.createElement("button");
+  b.textContent=a;
+  b.onclick=()=>{V.fx(a);lastAct=performance.now()};
+  actBox.appendChild(b);
+});
+
+const emoBox=document.getElementById("emos");
+EMOS.forEach(e=>{
+  const b=document.createElement("button");
+  b.textContent=e;
+  if(e==="neutral")b.classList.add("on");
+  b.onclick=()=>{
+    document.querySelectorAll("#emos button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    applyEmo(e);
+    badge.textContent=e;
+  };
+  emoBox.appendChild(b);
+});
+
+// Smooth gaze tracking + speaking animation
+const stage=document.getElementById("stage");
+window.addEventListener("mousemove",e=>{
+  const r=stage.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const nx=Math.max(-1,Math.min(1,(e.clientX-cx)/(r.width*0.9)));
+  const ny=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height*0.9)));
+  V.gaze({x:nx,y:ny});
+});
+stage.addEventListener("mouseenter",()=>V.hover({on:true}));
+stage.addEventListener("mouseleave",()=>V.hover({on:false}));
+
+// Subtle voice level pulse while speaking or listening
+setInterval(()=>{
+  if(state==="speaking"){mouthE=0.35+Math.random()*0.6;lvl=0.4+Math.random()*0.5}
+  else if(state==="listening"){lvl=0.25+Math.random()*0.45;mouthE*=0.8}
+  else{lvl*=0.85;mouthE*=0.8}
+},90);
+
+// Sync emotion badge when poked
+const origApply=applyEmo;
+applyEmo=function(e){
+  origApply(e);
+  badge.textContent=emo;
+  document.querySelectorAll("#emos button").forEach(x=>x.classList.toggle("on",x.textContent===emo));
+};
+
+// Boot!
+setChar("sara",false);
+setAccent(CH.sara.accent);
+applyEmo("happy");
+layout();
+addEventListener("resize",layout);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orby — Resources & Interactive Demos</title>
+<style>
+:root{--bg:#090b12;--card:rgba(19,23,36,.8);--line:rgba(255,255,255,.1);--text:#eef2fb;--muted:rgba(238,242,251,.64);--gold:#ffd21f}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 25% 0%,#1c2442 0%,#090b12 55%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:56px 24px}
+h1{font-size:40px;margin:0 0 10px;letter-spacing:-.02em}
+p{color:var(--muted);line-height:1.6;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s}
+a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+a.card h2{margin:0 0 6px;font-size:18px}
+a.card p{margin:0;font-size:13.5px}
+.files{margin-top:34px;border-top:1px solid var(--line);padding-top:20px;font-size:13.5px;color:var(--muted)}
+.files code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Orby Resources</h1>
+  <p>Preview the interactive browser demos below, or double-click <code>Orby.command</code> on macOS to compile and launch the full native app.</p>
+  <div class="grid">
+    <a class="card" href="../docs/faces.html">
+      <h2>Orby Faces Demo →</h2>
+      <p>Interactive playground for Sara, Sha, and Yellow with 28 emotions, 7 motion effects, states, and gaze tracking.</p>
+    </a>
+    <a class="card" href="../docs/night-sky.html">
+      <h2>Spotify Night Sky Demo →</h2>
+      <p>Live constellation lyrics visualizer running in the browser with sample tracks and customizable color palettes.</p>
+    </a>
+  </div>
+  <div class="files">
+    <p><strong>App UI files in this folder:</strong></p>
+    <p><code>ball.html</code> — Animated personas + Ollama agent brain &nbsp;·&nbsp; <code>chat.html</code> — Chat &amp; settings panel &nbsp;·&nbsp; <code>spot.html</code> — Spotify night-sky overlay &nbsp;·&nbsp; <code>setup.html</code> — First-launch permissions window</p>
+  </div>
+</div>
+</body>
+</html>
